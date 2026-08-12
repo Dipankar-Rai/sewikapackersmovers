@@ -14,16 +14,16 @@ class Home extends MX_Controller
     }
     function search()
     {
-        $data['title'] = "Searching made easy by VP Max Packers and Movers";
-        $data['description'] = "Find the best Packers and Movers in your area with VP Max. Get instant quotes and reliable moving services across India.";
+        $data['title'] = "Search | Sewika Packers and Movers";
+        $data['description'] = "Find packing and moving services near you with Sewika. Get an instant quote and reliable relocation across India.";
         $data['module'] = "home";
         $data['view_file'] = "search";
         echo Modules::run('template/layout2', $data);
     }
     function index()
     {
-        $data['title'] = "VP Max Packers and Movers Indore | Trusted Relocation Experts";
-        $data['description'] = "Reliable and affordable packing and moving services in Indore. VP Max Packers and Movers ensures safe shifting of homes, offices, vehicles & more.";
+        $data['title'] = "Sewika Packers and Movers | Safe, On-Time Relocation Across India";
+        $data['description'] = "Household, office and vehicle relocation with professional packing, insured transit and fixed, itemised pricing. Get a free quote from Sewika Packers and Movers.";
         $data['keywords'] = "Packers and Movers, Moving Services, Relocation Services, Household Shifting, Office Relocation, Local Movers, Long-Distance Moving, Home Relocation, Professional Movers, Packing Services, Moving Company, Storage Services, Furniture Movers, Car Transportation, Bike Transportation, Movers Near Me, Affordable Moving Services, Residential Movers, Commercial Movers, Moving Solutions,Safe Relocation, Logistics Services, Reliable Movers";
         $data['module'] = "home";
         $data['view_file'] = "home";

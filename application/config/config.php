@@ -22,7 +22,8 @@
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'https://vpmaxpackersandmovers.com';
+// LOCAL DEVELOPMENT. Set this to the live domain before deploying.
+$config['base_url'] = 'http://localhost/courier/';
 
 /*
 |--------------------------------------------------------------------------

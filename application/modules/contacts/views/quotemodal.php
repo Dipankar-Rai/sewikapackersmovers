@@ -1,277 +1,99 @@
-<div class="modal fade container custom-modal" id="qteModal" tabindex="-1" role="dialog" aria-labelledby="qteModal" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content quote-modal-content">
+<?php
+/**
+ * "Get a Quote" modal — loaded once from template/views/navigation.php and
+ * opened by any link with  href="#qteModal" data-bs-toggle="modal".
+ *
+ * The field names below are what Contacts_mdl::bookings() reads, so they must
+ * not be renamed:
+ *   name, phone, message
+ *   mf1city / mf1state / mf1_address   (moving from)
+ *   mt1city / mt1state / mt1_address   (moving to)
+ *
+ * Submitting and the address autocomplete are handled in assets/js/sewika.js.
+ * The endpoints are passed as data attributes so no PHP is needed in that file.
+ */
+?>
+<div class="modal fade" id="qteModal" tabindex="-1" aria-labelledby="qteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 overflow-hidden">
 
-      <!-- Modal Header -->
-      <div class="contact-form-header mb-3">
-        <div class="row align-items-center">
-          <div class="col-10">
-            <span class="quote-title">📋 Get a Free Quote</span>
-          </div>
-          <div class="col-2 text-end">
-            <button type="button" class="close btn quote-close" data-bs-dismiss="modal" aria-label="Close" onclick="setClose()">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        </div>
+      <div class="sw-quote-card-head d-flex align-items-center justify-content-between">
+        <h3 id="qteModalLabel">Get a free quote</h3>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      <!-- Modal Form -->
-      <form method="post" id="quotemodal" onsubmit="return false">
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <div class="form-group position-relative">
-              <i class="fas fa-user-tie form-icon-top"></i>
-              <input type="text" class="form-control ps-5" name="name" placeholder="Your Name">
+      <div class="modal-body p-4">
+        <form id="quotemodal"
+              data-sw-quote-form
+              data-action="<?= site_url('contacts/booking') ?>"
+              data-autocomplete-url="<?= site_url('places/autocomplete') ?>"
+              data-place-details-url="<?= site_url('places/details') ?>"
+              novalidate>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label" for="qm-name">Your name</label>
+              <input type="text" class="form-control" id="qm-name" name="name"
+                     placeholder="Full name" required>
             </div>
-          </div>
 
-          <div class="col-md-6 mb-3">
-            <div class="form-group position-relative">
-              <i class="fa-solid fa-phone form-icon-top"></i>
-              <input type="tel" class="form-control ps-5" name="phone" placeholder="Mobile Number">
+            <div class="col-md-6">
+              <label class="form-label" for="qm-phone">Mobile number</label>
+              <input type="tel" class="form-control" id="qm-phone" name="phone"
+                     placeholder="10-digit mobile number"
+                     inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
             </div>
-          </div>
 
-          <div class="col-md-6 mb-3">
-            <div class="form-group position-relative">
-              <i class="fa-solid fa-location-dot form-icon-top"></i>
-        <?php
-        if (@$state == 'India') {
-          $state = '';
-        } else if (@$state == 'Delhi' || @$city == 'Delhi') {
-          $state = 'India';
-        } ?>
-              <!-- <input type="text" class="form-control ps-5" name="mfrom" placeholder="From"> -->
-          <input type="text" id="mf1_input" placeholder="Moving From" class="form-control ps-5" autocomplete="off"
-            >
-          <div id="mf1_suggestions" class="list-group" style="display:none;">
-          </div>
-          <input type="hidden" name="mf1city" value="<?= @$city ?>" id="mf1city">
-          <input type="hidden" name="mf1state" value="<?= @$state ?>" id="mf1state">
-          <input type="hidden" name="mf1_address" value="<?= @$city ?>, <?= @$state ?>" id="mf1_address">
-                      
+            <div class="col-md-6">
+              <label class="form-label" for="mf1_input">Moving from</label>
+              <div class="sw-autocomplete" data-sw-autocomplete="mf1">
+                <input type="text" class="form-control" id="mf1_input"
+                       placeholder="Start typing a city or address" autocomplete="off">
+                <div class="sw-suggestions" id="mf1_suggestions"></div>
+              </div>
+              <input type="hidden" name="mf1city"    id="mf1city"    value="<?= $city ?? '' ?>">
+              <input type="hidden" name="mf1state"   id="mf1state"   value="<?= $state ?? '' ?>">
+              <input type="hidden" name="mf1_address" id="mf1_address">
             </div>
-          </div>
 
-          <div class="col-md-6 mb-3">
-            <div class="form-group position-relative">
-              <i class="fas fa-solid fa-thumbtack form-icon-top"></i>
-              <!-- <input type="text" class="form-control ps-5" name="mto" placeholder="To"> -->
-          <input type="text" id="mt1_input" placeholder="Moving To" class="form-control ps-5" autocomplete="off">
-          <div id="mt1_suggestions" class="list-group" style="display:none;">
-          </div>
-          <input type="hidden" name="mt1city" id="mt1city">
-          <input type="hidden" name="mt1state" id="mt1state">
-          <input type="hidden" name="mt1_address" id="mt1_address">
+            <div class="col-md-6">
+              <label class="form-label" for="mt1_input">Moving to</label>
+              <div class="sw-autocomplete" data-sw-autocomplete="mt1">
+                <input type="text" class="form-control" id="mt1_input"
+                       placeholder="Start typing a city or address" autocomplete="off">
+                <div class="sw-suggestions" id="mt1_suggestions"></div>
+              </div>
+              <input type="hidden" name="mt1city"    id="mt1city">
+              <input type="hidden" name="mt1state"   id="mt1state">
+              <input type="hidden" name="mt1_address" id="mt1_address">
             </div>
-          </div>
 
-          <div class="col-12 mb-3">
-            <div class="form-group position-relative">
-              <i class="fas fa-comment form-icon-top"></i>
-              <textarea name="message" cols="30" rows="4" class="form-control ps-5" placeholder="Write Your Message"></textarea>
+            <div class="col-12">
+              <label class="form-label" for="qm-message">What are you moving?</label>
+              <textarea class="form-control" id="qm-message" name="message" rows="3"
+                        placeholder="e.g. 2 BHK household items, one car"></textarea>
             </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-accent btn-lg flex-grow-1">
+                Send my request
+              </button>
+              <button type="reset" class="btn btn-outline-secondary btn-lg">
+                Clear
+              </button>
+            </div>
+
           </div>
-        </div>
 
-        <div id="resultquotemodal" class="mb-3"></div>
+          <div id="resultquotemodal" class="mt-3" data-sw-quote-result></div>
 
-        <!-- Buttons -->
-        <div class="text-center">
-          <button id="submitbquotemodal" type="submit" class="theme-btn text-white quote-submit mb-2">
-            Submit <i class="far fa-paper-plane ms-1"></i>
-          </button>
-          <button onclick="$('#resultquotemodal').html('');" type="reset" class="theme-btn bg-white text-secondary quote-clear">
-            Clear <i class="far fa-trash-alt ms-1"></i>
-          </button>
-        </div>
-      </form>
+          <p class="small sw-text-muted text-center mb-0 mt-3">
+            <i class="fas fa-lock me-1"></i>Your details stay private. We never sell your data.
+          </p>
+        </form>
+      </div>
+
     </div>
   </div>
 </div>
-
-
-<script type="text/javascript">
-  $(function() {
-    $('#submitbquotemodal').click(function() {
-      $.ajax({
-        type: "POST",
-        url: "<?php echo site_url('contacts/booking') ?>",
-        data: $("#quotemodal").serialize(),
-        beforeSend: function() {
-          $('#resultquotemodal').html('<p style="color:red" class="bg-white">Please wait...</p>');
-        },
-        success: function(data) {
-          $('#resultquotemodal').empty();
-          if (data == '1') {
-            data = "<div class='alert alert-success'><p style='color:green;'>Thank you! Your quote request successfully submitted. We'll respond soon.</p></div>";
-            $("#quotemodal").trigger('reset');
-            gtag_report_conversion();
-          }
-          $('#resultquotemodal').html(data);
-        }
-      });
-    });
-  });
- 
-</script>
-<script type="text/javascript">
-  function showLoading(box) {
-    box
-      .html(`
-      <div class="list-group-item text-muted  text-center">
-        <span class="spinner-border spinner-border-sm"></span>
-        Loading...
-      </div>
-    `)
-      .show();
-  }
-
-  function initAutocomplete(prefix) {
-    let timer = null;
-
-    const input = $('#' + prefix + '_input');
-    const box = $('#' + prefix + '_suggestions');
-    console.log("called");
-    input.on('input', function () {
-      const q = this.value.trim();
-      clearTimeout(timer);
-
-      if (q.length < 2) {
-        box.hide();
-        return;
-      }
-      showLoading(box);
-      timer = setTimeout(() => {
-        $.post(
-          "<?= site_url('places/autocomplete') ?>",
-          { q },
-          function (list) {
-            renderSuggestions(list, prefix);
-          },
-          'json'
-        ).fail(() => {
-          box.html(`
-        <div class="list-group-item text-danger">
-          Failed to load suggestions
-        </div>
-      `);
-        });
-      }, 300);
-    });
-
-    function renderSuggestions(list, prefix) {
-      box.empty();
-
-      if (!Array.isArray(list) || !list.length) {
-        box.html(`
-          <div class="list-group-item text-muted">
-            No locations found
-          </div>
-        `);
-        return;
-      }
-
-      list.forEach(item => {
-        box.append(`
-<button type="button"
-        class="list-group-item list-group-item-action d-flex align-items-start gap-2"
-        data-id="${item.id}">
-
-    <i class="fa-solid fa-location-dot text-primary mt-1"></i>
-
-    <div class="text-start small">
-        ${item.text}
-    </div>
-
-</button>
-`);
-      });
-
-      box.show();
-    }
-
-
-    box.on('click', 'button', function () {
-      const placeId = $(this).data('id');
-      box.hide();
-
-      $.post(
-        "<?= site_url('places/details') ?>",
-        { id: placeId },
-        function (place) {
-          assignPlace(place, prefix);
-        },
-        'json'
-      );
-    });
-  }
-
-  function assignPlace(place, prefix) {
-    let city = "", state = "";
-    console.log(place);
-    console.log(prefix);
-
-    place.addressComponents.forEach(c => {
-      if (
-        c.types.includes("locality") ||
-        c.types.includes("administrative_area_level_2") ||
-        c.types.includes("postal_town") ||
-        c.types.includes("sublocality")
-      ) {
-        if (!city) city = c.longText;
-      }
-
-      if (c.types.includes("administrative_area_level_1")) {
-        state = c.longText;
-      }
-    });
-
-    $('#' + prefix + '_input').val(place.formattedAddress);
-    $('#' + prefix + 'city').val(city);
-    $('#' + prefix + 'state').val(state);
-    $('#' + prefix + '_address').val(place.formattedAddress);
-
-    console.log(prefix.toUpperCase(), { city, state });
-  }
-
-  // INIT BOTH
-  initAutocomplete('mf1');
-  initAutocomplete('mt1');
-</script>
-<style>
-  #mf1_suggestions,
-#mt1_suggestions{
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    z-index:999999;
-    background:#fff;
-    border:1px solid #dee2e6;
-    border-radius:.375rem;
-    max-height:250px;
-    overflow-y:auto;
-}
-
-#mf1_suggestions .list-group-item,
-#mt1_suggestions .list-group-item{
-    border:0;
-    border-bottom:1px solid #eee;
-    padding:.85rem 1rem;
-    white-space:normal;
-    word-break:break-word;
-}
-
-#mf1_suggestions .list-group-item:last-child,
-#mt1_suggestions .list-group-item:last-child{
-    border-bottom:0;
-}
-
-#mf1_suggestions button,
-#mt1_suggestions button{
-    width:100%;
-    text-align:left;
-}
-</style>

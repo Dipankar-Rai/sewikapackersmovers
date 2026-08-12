@@ -1,441 +1,584 @@
 <?php
-$data['city'] = 'Indore';
- $this->load->view('contacts/quoteform.php',$data); ?>
-<section id="about_us" class="py-5 bg-light">
+/**
+ * Homepage body.
+ *
+ * The hero above this is template/views/slider.php, and the closing call to
+ * action plus the footer are in template/views/footer.php — both rendered by
+ * Template::layout1().
+ *
+ * Section order:
+ *   1. Trust strip        4. Why choose us      7. FAQ
+ *   2. How it works       5. By the numbers
+ *   3. Services           6. What customers say
+ *
+ * All styling lives in assets/css/sewika.css. Prefer a Bootstrap utility here
+ * over adding new CSS.
+ */
+?>
+
+<!-- 1. Trust strip ------------------------------------------------------- -->
+<div class="sw-trust">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6 mb-4 mb-md-0 welcome city-info" data-aos="fade-right">
-        <h2 class="fw-light text-dark">Welcome To</h2>
-        <div class="mb-3">
-          <h3 class="fw-bold fs-8" style="color:#c12c19;">VP Max <span class="text-primary">Packers and Movers</span>
-            Indore</h3>
-          <hr class="mt-2 mb-3" style="width: 60px; border-top: 3px solid #c12c19;">
-        </div>
-        <p class="text-dark">Welcome to a relocation service designed for real Indore situations. From older areas near
-          Rajwada to developing zones like Nipania and Rau, from busy commercial belts to calm residential colonies, our
-          teams work daily across Indore city.</p>
-        <p class="text-dark">As Local <b>Packers and Movers in Indore</b>, we plan moves with area awareness. This
-          includes understanding:</p>
-        <ul>
-          <li>Parking constraints</li>
-          <li>Society permissions</li>
-          <li>Time restrictions</li>
-          <li>Road access</li>
-        </ul>
-        <p>Local knowledge saves time before packing even begins.</p>
-      </div>
-      <div class="col-md-6 mt-4">
-        <div class="image-hover-box">
-          <img src="<?= base_url('assets/images/service/service_6.webp') ?>" alt="About VP Max Packers and Movers Indore"
-            class="img-fluid rounded shadow" loading="lazy" />
+    <div class="row row-cols-2 row-cols-lg-4 g-0">
+
+      <div class="col">
+        <div class="sw-trust-item">
+          <i class="fas fa-certificate"></i>
+          <div><strong>IBA Approved</strong><span>Recognised carrier</span></div>
         </div>
       </div>
-    </div>
- <?php include 'icons_img.php'; ?>
-    <div class="row city-info">
-    <div class="col-12">
-        <div class="row">
-            <div class="col-lg-6">
-                <img src="<?= base_url('assets/images/service/vpmax.webp') ?>" alt="About VP Max Packers and Movers" class="img-fluid rounded " style="max-width: 100%; height: auto;">
-            </div>
-            <div class="col-lg-6">
-                <h3 class="text-danger">About VP Max Packers and Movers</h3>
-                <p>VP Max Packers and Movers is an IBA Approved, ISO Certified, and Government Authorized relocation service provider. We work as domestic and international packers and movers, dealing with household, office, vehicle and storage moves within Indore to all over the world.</p>
-                <span>We work with:</span>
-                <ul class="ms-4">
-                    <li>Trained packers</li>
-                    <li>Furniture movers</li>
-                    <li>Drivers familiar with long routes</li>
-                    <li>Coordinators managing communication</li>
-                    <li>Logistics specialists handling planning</li>
-                </ul>
-                <p>Each role stays defined. This avoids confusion and improves accountability.</p>
-                <a href="<?= site_url('about') ?>" class="btn btn-outline-danger mt-2">Know More</a>
-            </div>
-        </div>
-    </div>
 
-    <div class="col-12">
-        <h4 class="text-danger">Our Story</h4>
-        <p>VP Max Packers and Movers grew steadily, not suddenly. Early work involved local household shifting within Indore. With time, customers from Indore and from all over the country started trusting us with local moving, intercity relocation, office shifting and international moves.</p>
-        <p>Experience taught us that most relocation problems come from wrong decisions. So instead of speeding up execution, we improved preparation. That change shaped how we work today.</p>
-    </div>
-
-    <div class="col-12">
-        <div class="row">
-            <div class="col-lg-6">
-                <h3 class="text-danger">Why Choose VP Max Packers and Movers</h3>
-                <p>Customers from Indore choose us for practical reasons, not slogans.</p>
-                <ul class="ms-4">
-                    <li>IBA Approved and ISO Certified operations</li>
-                    <li>Government Authorized relocation services</li>
-                    <li>Dedicated Indore-based teams</li>
-                    <li>Domestic and international relocation experience</li>
-                    <li>Clear discussion before execution</li>
-                    <li>Realistic timelines</li>
-                </ul>
-                <p>As relocation experts, we focus on reducing stress, not adding pressure.</p>
-            </div>
-            <div class="col-lg-6">
-                <img src="<?= base_url('assets/images/service/our_team.jpg') ?> " class="img-fluid rounded" style="max-width: 100%; height: auto;">
-            </div>
+      <div class="col">
+        <div class="sw-trust-item">
+          <i class="fas fa-shield-halved"></i>
+          <div><strong>Insured Transit</strong><span>Full goods cover</span></div>
         </div>
+      </div>
+
+      <div class="col">
+        <div class="sw-trust-item">
+          <i class="fas fa-headset"></i>
+          <div><strong>Dedicated Support</strong><span>One point of contact</span></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="sw-trust-item">
+          <i class="fas fa-users-gear"></i>
+          <div><strong>Trained Crews</strong><span>In-house, not casual hire</span></div>
+        </div>
+      </div>
+
     </div>
+  </div>
 </div>
+
+
+<!-- 2. How it works ------------------------------------------------------ -->
+<section class="sw-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="sw-eyebrow mb-2">How it works</span>
+      <h2>Five steps, start to finish</h2>
+      <p class="sw-lead mx-auto">
+        You will know what happens next at every stage. No vague timelines,
+        no surprise charges on delivery day.
+      </p>
+    </div>
+
+    <div class="row sw-process g-4">
+
+      <div class="col-6 col-lg">
+        <div class="sw-step sw-reveal">
+          <div class="sw-step-badge">
+            <i class="fas fa-clipboard-list"></i>
+            <span class="sw-step-num">1</span>
+          </div>
+          <h3 class="h6">Share your details</h3>
+          <p class="small sw-text-muted mb-0">Tell us what you are moving and where.</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg">
+        <div class="sw-step sw-reveal">
+          <div class="sw-step-badge">
+            <i class="fas fa-calculator"></i>
+            <span class="sw-step-num">2</span>
+          </div>
+          <h3 class="h6">Free survey &amp; quote</h3>
+          <p class="small sw-text-muted mb-0">An itemised price, fixed in writing.</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg">
+        <div class="sw-step sw-reveal">
+          <div class="sw-step-badge">
+            <i class="fas fa-box-open"></i>
+            <span class="sw-step-num">3</span>
+          </div>
+          <h3 class="h6">Professional packing</h3>
+          <p class="small sw-text-muted mb-0">Multi-layer materials, labelled cartons.</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg">
+        <div class="sw-step sw-reveal">
+          <div class="sw-step-badge">
+            <i class="fas fa-truck-fast"></i>
+            <span class="sw-step-num">4</span>
+          </div>
+          <h3 class="h6">Tracked transit</h3>
+          <p class="small sw-text-muted mb-0">Follow your consignment the whole way.</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg">
+        <div class="sw-step sw-reveal">
+          <div class="sw-step-badge">
+            <i class="fas fa-house-circle-check"></i>
+            <span class="sw-step-num">5</span>
+          </div>
+          <h3 class="h6">Unpack &amp; arrange</h3>
+          <p class="small sw-text-muted mb-0">Placed where you want it, debris cleared.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
-<section class="main-services bg-light py-5">
+
+
+<!-- 3. Services ---------------------------------------------------------- -->
+<section class="sw-section sw-bg-soft">
   <div class="container">
-    <div class="row pb-4">
-      <div class="col-md-8 offset-md-2 text-center">
-        <h2 class="fw-bold mb-2" style="color:#c12c19;">Our Activity</h2>
-        <hr style="width: 80px; margin: auto; border: 2px solid #64cee9;">
-        <p>VP Max Packers and Movers provides flexible shifting services based on Indore and country requirement.</p>
-      </div>
+
+    <div class="text-center mb-5">
+      <span class="sw-eyebrow mb-2">What we move</span>
+      <h2>Services built around your move</h2>
+      <p class="sw-lead mx-auto">
+        From a single bike to a full office floor — one team handles the packing,
+        the paperwork and the delivery.
+      </p>
     </div>
+
     <div class="row g-4">
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("car-transportation-service") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/gallery/car.webp" alt="Car Transportation"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
-              <span class="service-title">Car Transportation</span>
-              <p>Maintain safety of the customers.We are Comprehensively using it to make our clients feel proud of it.
-                Avail of all our services at very affordable rated today.</p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-house"></i></div>
+          <h3>Household Shifting</h3>
+          <p class="mb-3">Full home relocation, packed room by room and inventoried.</p>
+          <a class="sw-link" href="<?= site_url('household-shifting') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("domestic-shifting") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/service/service_2.webp" alt="Domestic Shifting"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between">
-              <span class="service-title">Domestic Shifting</span>
-              <p>O ur Packers and Movers have been hand-picked for their moxie, professionalism, and courtesy.</p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-building"></i></div>
+          <h3>Office Shifting</h3>
+          <p class="mb-3">Planned around your downtime, usually over a weekend.</p>
+          <a class="sw-link" href="<?= site_url('office-shifting') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("household-shifting") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/service/houseshifting_service.webp" alt="Household Shifting"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between">
-              <span class="service-title">Household Shifting</span>
-              <p>Packers and Carriers have the moxie in offering Packaging services to our guests in the Indore.</p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-location-dot"></i></div>
+          <h3>Local Shifting</h3>
+          <p class="mb-3">Same-city moves, often completed within a single day.</p>
+          <a class="sw-link" href="<?= site_url('local-shifting') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("loading-and-unloading") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/service/service_4.webp" alt="Loading and Unloading"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between ">
-              <span class="service-title">Loading and Unloading</span>
-              <p>Packers and Carriers is engaged in offering Loading Services to guests. These are executed by our
-                professionals.</p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-road"></i></div>
+          <h3>Domestic Shifting</h3>
+          <p class="mb-3">Long-distance moves between cities and states.</p>
+          <a class="sw-link" href="<?= site_url('domestic-shifting') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("local-shifting") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/service/service_5.webp" alt="Local Shifting"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
-              <span class="service-title">Local Shifting</span>
-              <p>Carriers and Packers Provider offering Auto Carrier Service to our guests across all over the Indore.
-              </p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-earth-asia"></i></div>
+          <h3>International Shifting</h3>
+          <p class="mb-3">Door-to-door overseas moves with customs handled.</p>
+          <a class="sw-link" href="<?= site_url('international-shifting') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="500">
-        <div class="sub-service-card h-100 d-flex flex-column">
-          <a href="<?= site_url("office-shifting") ?>" class="d-flex flex-column h-100">
-            <img src="<?= base_url() ?>assets/images/service/service_6.webp" alt="Office Shifting"
-              class="img-fluid rounded-top" loading="lazy">
-            <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
-              <span class="service-title">Office Shifting</span>
-              <p>Packers and Carriers are give stylish commercial relocation services, office shifting services to
-                guests.</p>
-            </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-car-side"></i></div>
+          <h3>Car Transportation</h3>
+          <p class="mb-3">Enclosed and open carriers, insured door to door.</p>
+          <a class="sw-link" href="<?= site_url('car-transportation-service') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-motorcycle"></i></div>
+          <h3>Bike Transportation</h3>
+          <p class="mb-3">Crated and strapped, protected against scratches.</p>
+          <a class="sw-link" href="<?= site_url('bike-transportation-service') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="sw-card sw-reveal">
+          <div class="sw-card-icon"><i class="fas fa-warehouse"></i></div>
+          <h3>Warehouse &amp; Storage</h3>
+          <p class="mb-3">Clean, guarded short and long-term storage.</p>
+          <a class="sw-link" href="<?= site_url('warehouse-and-storage-services') ?>">
+            Learn more <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<?php
-include('coinflip.php');
-$this->load->view('template/charges.php'); ?>
-<section class="price-list-section py-5">
+
+<!-- 4. Why choose us ----------------------------------------------------- -->
+<section class="sw-section">
   <div class="container">
-    <div class="text-center mb-4">
-      <h3 class="fw-bold" style="color:#c12c19;">Rates, Charges for Packers and Movers in Indore</h3>
-      <hr>
-    </div>
-    <div class="table-responsive shadow rounded" style="overflow-x:auto;">
-      <table class="table table-bordered table-striped">
-        <thead class="text-white">
-          <tr class="text-center">
-            <th>Shifting Type</th>
-            <th>Up to 50 KM</th>
-            <th>Up to 500 KM</th>
-            <th>Up to 1000 KM</th>
-            <th>Up to 1500 KM</th>
-            <th>Within 2500 KM</th>
-          </tr>
-        </thead>
-        <tbody class="text-center">
-          <tr>
-            <th>1 BHK Home</th>
-            <td>Rs 7,000 - 11,000</td>
-            <td>Rs 12,000 - 16,000</td>
-            <td>Rs 20,000 - 25,000</td>
-            <td>Rs 26,000 - 32,000</td>
-            <td>Rs 30,000 - 35,000</td>
-          </tr>
-          <tr>
-            <th>2 BHK Home</th>
-            <td>Rs 12,000 - 15,000</td>
-            <td>Rs 20,000 - 23,000</td>
-            <td>Rs 25,000 - 30,000</td>
-            <td>Rs 32,000 - 40,000</td>
-            <td>Rs 40,000 - 45,000</td>
-          </tr>
-          <tr>
-            <th>3 BHK Home</th>
-            <td>Rs 15,000 - 18,000</td>
-            <td>Rs 25,000 - 30,000</td>
-            <td>Rs 35,000 - 40,000</td>
-            <td>Rs 45,000 - 50,000</td>
-            <td>Rs 50,000 - 65,000</td>
-          </tr>
-          <tr>
-            <th>4 BHK / Villa</th>
-            <td>Rs 25,000 - 30,000</td>
-            <td>Rs 35,000 - 40,000</td>
-            <td>Rs 50,000 - 60,000</td>
-            <td>Rs 55,000 - 65,000</td>
-            <td>Rs 70,000 - 90,000</td>
-          </tr>
-          <tr>
-            <th>Car Transportation</th>
-            <td>Rs 9,000 - 11,500</td>
-            <td>Rs 12,000 - 14,500</td>
-            <td>Rs 17,000 - 20,000</td>
-            <td>Rs 21,000 - 25,000</td>
-            <td>–</td>
-          </tr>
-          <tr>
-            <th>Bike Transportation</th>
-            <td>Rs 3,000 - 7,000</td>
-            <td>Rs 7,000 - 10,500</td>
-            <td>Rs 10,000 - 15,000</td>
-            <td>Rs 15,000 - 18,000</td>
-            <td>–</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <img src="<?= base_url('assets/images/about_1.webp') ?>"
+             class="img-fluid rounded-4 shadow-sm"
+             alt="Sewika crew packing household items into labelled cartons"
+             width="978" height="652" loading="lazy">
+      </div>
+
+      <div class="col-lg-6">
+        <span class="sw-eyebrow mb-2">Why Sewika</span>
+        <h2 class="mb-3">The move goes right because the details do</h2>
+        <p class="sw-lead mb-4">
+          Most moving complaints come down to three things: a price that changed,
+          a date that slipped, or damage nobody would own. We built our process
+          around removing all three.
+        </p>
+
+        <ul class="sw-checks mb-4">
+          <li><strong>A fixed, itemised quote.</strong> What we quote is what you pay.</li>
+          <li><strong>Trained in-house crews.</strong> Not casual labour hired on the day.</li>
+          <li><strong>Insured in transit.</strong> Full goods cover on every consignment.</li>
+          <li><strong>One point of contact.</strong> The same coordinator start to finish.</li>
+          <li><strong>Tracked delivery.</strong> Check where your consignment is, any time.</li>
+        </ul>
+
+        <a class="btn btn-primary btn-lg" href="<?= site_url('about') ?>">
+          More about us <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+
     </div>
   </div>
 </section>
-<?php $this->load->view('template/process.php'); ?>
-<?php $this->load->view('about/homecertificate.php'); ?>
-<?php $this->load->view('template/location.php'); ?>
-<style>
- .city-info-section{background-color:#f8f9fa;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.testimonial-card{border-left:4px solid #e21b22;transition:transform 0.2s ease,box-shadow 0.2s ease}.testimonial-card:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgb(0 0 0 / .05)!important}.qa-accordion .accordion-button:not(.collapsed){background-color:#e7f1ff;color:#0d6efd}.cta-card{background:linear-gradient(135deg,#22d9ea 0%,#22d9ea 100%)}
-</style>
-<section class="city-info-section py-5">
+
+
+<!-- 5. By the numbers ---------------------------------------------------- -->
+<section class="sw-stats sw-on-dark sw-section-tight">
   <div class="container">
-    <div class="row mb-5">
-      <div class="col-lg-8 mx-auto text-center mb-4">
-        <h3 class="fw-bold text-dark">What Customers Often Say</h3>
-        <p class="text-muted fs-5">Customers from Indore and all over the country often mention organized packing, calm behavior, timely updates, and careful unloading. These details define our service more than advertisements.</p>
-      </div>
-      <div class="col-12">
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="p-4 bg-white rounded shadow-sm h-100 testimonial-card">
-              <div class="d-flex align-items-center mb-3">
-                <div class="bg-danger text-primary rounded-circle p-2 me-3">
-                  <i class="bi bi-person-fill fs-5"></i>
-                </div>
-                <div>
-                  <h6 class="mb-0 fw-bold">Ravi Sharma</h6>
-                  <small class="text-muted">Vijay Nagar, Indore</small>
-                </div>
-              </div>
-              <p class="mb-0 text-secondary italic">"I shifted my house within Indore. The team arrived on time and worked patiently. Packing was neat, and unloading was done without rushing. Overall, the move felt organised."</p>
-            </div>
+    <div class="row row-cols-2 row-cols-lg-4 g-4">
+
+      <div class="col">
+        <div class="sw-stat">
+          <div class="sw-stat-value">
+            <span class="sw-count" data-count-to="12500">0</span><span class="sw-stat-suffix">+</span>
           </div>
-          <div class="col-md-6">
-            <div class="p-4 bg-white rounded shadow-sm h-100 testimonial-card">
-              <div class="d-flex align-items-center mb-3">
-                <div class="bg-danger text-primary rounded-circle p-2 me-3">
-                  <i class="bi bi-building fs-5"></i>
-                </div>
-                <div>
-                  <h6 class="mb-0 fw-bold">Neha Verma</h6>
-                  <small class="text-muted">Palasia, Indore</small>
-                </div>
-              </div>
-              <p class="mb-0 text-secondary">"Office shifting from Indore was planned properly. Files and systems were packed carefully, and work resumed the next day. Communication during the move helped a lot."</p>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="p-4 bg-white rounded shadow-sm h-100 testimonial-card">
-              <div class="d-flex align-items-center mb-3">
-                <div class="bg-danger text-primary rounded-circle p-2 me-3">
-                  <i class="bi bi-truck fs-5"></i>
-                </div>
-                <div>
-                  <h6 class="mb-0 fw-bold">Amit Jain</h6>
-                  <small class="text-muted">Indore to Pune</small>
-                </div>
-              </div>
-              <p class="mb-0 text-secondary">"I used their domestic shifting service. Updates were shared during transit, and delivery happened as discussed. No damage to furniture, which mattered to me."</p>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="p-4 bg-white rounded shadow-sm h-100 testimonial-card">
-              <div class="d-flex align-items-center mb-3">
-                <div class="bg-danger text-primary rounded-circle p-2 me-3">
-                  <i class="bi bi-car-front-fill fs-5"></i>
-                </div>
-                <div>
-                  <h6 class="mb-0 fw-bold">Pooja Malviya</h6>
-                  <small class="text-muted">Bengali Square, Indore</small>
-                </div>
-              </div>
-              <p class="mb-0 text-secondary">"Car transportation out of Indore was handled safely. The vehicle reached without scratches. The team explained the process clearly before starting."</p>
-            </div>
-          </div>
+          <div class="sw-stat-label">Families moved</div>
         </div>
       </div>
+
+      <div class="col">
+        <div class="sw-stat">
+          <div class="sw-stat-value">
+            <span class="sw-count" data-count-to="120">0</span><span class="sw-stat-suffix">+</span>
+          </div>
+          <div class="sw-stat-label">Cities served</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="sw-stat">
+          <div class="sw-stat-value">
+            <span class="sw-count" data-count-to="85">0</span><span class="sw-stat-suffix">+</span>
+          </div>
+          <div class="sw-stat-label">Vehicles owned</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="sw-stat">
+          <div class="sw-stat-value">
+            <span class="sw-count" data-count-to="21">0</span><span class="sw-stat-suffix">+</span>
+          </div>
+          <div class="sw-stat-label">Years in service</div>
+        </div>
+      </div>
+
     </div>
-    <hr class="my-5 text-muted opacity-25">
-    <div class="row g-5 align-items-start">
-      <div class="col-lg-7">
-        <h3 class="fw-bold text-dark mb-4">Indore Questions and Answers (Q&A)</h3>
-        <div class="accordion qa-accordion" id="indoreFAQ">
-          <div class="accordion-item border-0 shadow-sm mb-3 rounded overflow-hidden">
-            <h2 class="accordion-header">
-              <button class="accordion-button fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                Do you handle local shifting in Indore?
-              </button>
-            </h2>
-            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#indoreFAQ">
-              <div class="accordion-body text-secondary bg-white">
-                Yes, local shifting is handled daily across the city.
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item border-0 shadow-sm mb-3 rounded overflow-hidden">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                Are you IBA Approved Packers?
-              </button>
-            </h2>
-            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#indoreFAQ">
-              <div class="accordion-body text-secondary bg-white">
-                Yes, we are IBA Approved and ISO Certified.
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item border-0 shadow-sm mb-3 rounded overflow-hidden">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                Do you provide international relocation?
-              </button>
-            </h2>
-            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#indoreFAQ">
-              <div class="accordion-body text-secondary bg-white">
-                Yes, we handle international shifting.
-              </div>
-            </div>
-          </div>
-         <div class="accordion-item border-0 shadow-sm mb-3 rounded overflow-hidden">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                Is storage available?
-              </button>
-            </h2>
-            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#indoreFAQ">
-              <div class="accordion-body text-secondary bg-white">
-                Yes, storage services are available.
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item border-0 shadow-sm mb-3 rounded overflow-hidden">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                How cost is calculated?
-              </button>
-            </h2>
-            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#indoreFAQ">
-              <div class="accordion-body text-secondary bg-white">
-                Cost depends on volume, distance and services you select.
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Action Box / Contact details -->
-      <div class="col-lg-5">
-        <div class="p-4 p-xl-5 text-white rounded shadow-lg cta-card">
-          <h4 class="fw-bold mb-3">Ready to Move with Confidence?</h4>
-          <p class="small mb-4">
-            If you are searching for the <strong>Best Packers and Movers in Indore</strong> or <strong>Top Packers and Movers Indore</strong>, VP Max Packers and Movers is ready to assist. Discuss calmly. Plan properly. And move with confidence.
-          </p>
-          
-          <div class="d-grid gap-3">
-            <a href="<?= $phonehtml ?>" class="btn btn-light btn-lg fw-bold text-primary d-flex align-items-center justify-content-center gap-2 shadow-sm">
-              <i class="bi bi-telephone-fill"></i> <?= $phone ?>
-            </a>
-            <a href="<?= $mailhtml ?>" class="btn btn-outline-light d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-envelope-fill"></i> Email Us
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
-<div class="container mt-3">
-  <div class="row">
-    <div class="col-12">
-      <div class="card h-100 shadow border-0">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3678.5631140022515!2d75.88614617522754!3d22.781589179343403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396303c6274d888b%3A0x16c0c9598b0ea87b!2sVP%20Max%20Packers%20And%20Movers%20Indore%2C%20Packers%20And%20Movers%20Indore%2C%20Best%20Packers%20And%20Movers%20Indore%2C%20International%20Movers%20And%20Packers!5e0!3m2!1sen!2sin!4v1770292498357!5m2!1sen!2sin"
-          width="100%" height="450" style="border:0;" allowfullscreen=""
-          title="Google Map for VP Max Packers and Movers Indore" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <div class="mt-3">
-          <p class="fs-3 fw-bold text-center">Packers and Movers in Indore</p>
-          <p class="fs-5 fw-semibold text-center section-title">Office Address</p>
-          <p class="text-center">Phase No.1, RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010</p>
-          <p class="text-center"><span class="section-title fs-6">Contact Number :</span>
-            09669453460
-          </p>
+
+
+<!-- 6. What customers say ------------------------------------------------
+     Monogram avatars rather than stock portraits — the people are real
+     placeholders for real reviews, and fake faces read as dishonest.        -->
+<section class="sw-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="sw-eyebrow mb-2">Customer stories</span>
+      <h2>What people say after the truck leaves</h2>
+    </div>
+
+    <div id="swReviews" class="carousel slide" data-bs-ride="false">
+      <div class="carousel-inner pb-2">
+
+        <div class="carousel-item active">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★★</div>
+                <p>Everything arrived exactly as it left, down to the crockery.
+                   The crew labelled every carton by room, which made unpacking painless.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar">AS</span>
+                  <div>
+                    <div class="sw-review-name">Ananya Sharma</div>
+                    <div class="sw-review-route">Kolkata → Pune</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★★</div>
+                <p>The quote did not move by a rupee. I had been warned about
+                   hidden loading charges, and there were simply none.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar sw-avatar-navy">RK</span>
+                  <div>
+                    <div class="sw-review-name">Rahul Kapoor</div>
+                    <div class="sw-review-route">Delhi → Bengaluru</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★☆</div>
+                <p>Office move over a weekend and we were live on Monday morning.
+                   Two monitors needed re-cabling, handled without fuss.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar">MP</span>
+                  <div>
+                    <div class="sw-review-name">Meera Pillai</div>
+                    <div class="sw-review-route">Chennai → Hyderabad</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
+
+        <div class="carousel-item">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★★</div>
+                <p>My bike was crated properly rather than just strapped to a rail.
+                   It arrived without a single scratch.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar sw-avatar-navy">DN</span>
+                  <div>
+                    <div class="sw-review-name">Devansh Nair</div>
+                    <div class="sw-review-route">Mumbai → Jaipur</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★★</div>
+                <p>Same coordinator answered every call for three weeks. After
+                   dealing with call centres, that alone was worth it.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar">SG</span>
+                  <div>
+                    <div class="sw-review-name">Sneha Gupta</div>
+                    <div class="sw-review-route">Lucknow → Ahmedabad</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="sw-review-card">
+                <div class="sw-quote-mark">&ldquo;</div>
+                <div class="sw-review-stars mb-2">★★★★☆</div>
+                <p>Storage for six weeks between homes. Items came out clean and
+                   dry, which was my main worry going in.</p>
+                <div class="d-flex align-items-center gap-3 mt-3">
+                  <span class="sw-avatar sw-avatar-navy">VR</span>
+                  <div>
+                    <div class="sw-review-name">Vikram Reddy</div>
+                    <div class="sw-review-route">Bhopal → Indore</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
+
+      <div class="sw-carousel-nav d-flex justify-content-center gap-2 mt-4">
+        <button class="btn btn-primary" type="button" data-bs-target="#swReviews" data-bs-slide="prev"
+                aria-label="Previous reviews">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <button class="btn btn-primary" type="button" data-bs-target="#swReviews" data-bs-slide="next"
+                aria-label="Next reviews">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
     </div>
   </div>
-</div>
+</section>
 
-<?php
-$this->load->view('packers_movers/city_from_to_links.php', $data); ?>
+
+<!-- 7. FAQ --------------------------------------------------------------- -->
+<section class="sw-section sw-bg-soft">
+  <div class="container">
+    <div class="row g-5">
+
+      <div class="col-lg-4">
+        <span class="sw-eyebrow mb-2">Questions</span>
+        <h2 class="mb-3">Before you book</h2>
+        <p class="sw-lead">
+          Still unsure about something? Call us on
+          <a href="<?= $phonehtml ?>">+91 <?= $phone ?></a> — you will reach a
+          coordinator, not a queue.
+        </p>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="accordion sw-faq" id="swFaq">
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq1" aria-expanded="true">
+                How far in advance should I book?
+              </button>
+            </h3>
+            <div id="swFaq1" class="accordion-collapse collapse show" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                Seven to ten days is comfortable for a local move and two weeks for
+                a long-distance one. We do take same-week bookings when a vehicle
+                is free, so it is always worth asking.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq2" aria-expanded="false">
+                Do you supply the packing materials?
+              </button>
+            </h3>
+            <div id="swFaq2" class="accordion-collapse collapse" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                Yes, and the cost is already in your quote. That covers cartons,
+                bubble wrap, stretch film, corrugated sheets and tape. Fragile
+                items get multi-layer wrapping as standard.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq3" aria-expanded="false">
+                What happens if something is damaged?
+              </button>
+            </h3>
+            <div id="swFaq3" class="accordion-collapse collapse" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                Every consignment can be covered by goods-in-transit insurance.
+                Raise a claim with photographs within 48 hours of delivery and your
+                coordinator will process it with the insurer directly.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq4" aria-expanded="false">
+                Are there any hidden charges?
+              </button>
+            </h3>
+            <div id="swFaq4" class="accordion-collapse collapse" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                No. Your quote is itemised and fixed, including labour, materials,
+                transport and tolls. The only thing that changes the price is a
+                change you ask for — extra items or a different date.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq5" aria-expanded="false">
+                Can I track my consignment?
+              </button>
+            </h3>
+            <div id="swFaq5" class="accordion-collapse collapse" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                Yes. You get a tracking number when the vehicle is loaded — enter it
+                on our <a href="<?= site_url('track-shipment') ?>">tracking page</a>
+                for the current status and expected delivery date.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#swFaq6" aria-expanded="false">
+                Do you move cars and bikes too?
+              </button>
+            </h3>
+            <div id="swFaq6" class="accordion-collapse collapse" data-bs-parent="#swFaq">
+              <div class="accordion-body">
+                We do, either alongside your household goods or on their own.
+                Vehicles travel on dedicated carriers rather than being driven,
+                so no kilometres are added.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

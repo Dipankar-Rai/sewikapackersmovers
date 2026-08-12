@@ -1,12 +1,23 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
-  RewriteCond %{HTTPS} off
-  RewriteCond %{HTTPS_HOST} !^vpmaxpackersandmovers.com$ [NC]
-  RewriteRule ^(.*)$ https://vpmaxpackersandmovers.com/$1 [L,R=301]
-  RewriteCond %{HTTP_HOST} !^vpmaxpackersandmovers.com$ [NC]
-  RewriteRule ^(.*)$ https://vpmaxpackersandmovers.com/$1 [L,R=301]
-  
+
+  # LOCAL DEVELOPMENT: the site lives at http://localhost/courier/
+  RewriteBase /courier/
+
+  # ---------------------------------------------------------------------
+  # PRODUCTION ONLY — force HTTPS and the canonical host.
+  # These are commented out for local work: they redirect every request from
+  # a host that is not the live domain, which sends localhost to the live
+  # site. Re-enable BOTH blocks (and set RewriteBase back to /) before
+  # deploying.
+  #
+  # RewriteCond %{HTTPS} off
+  # RewriteCond %{HTTP_HOST} !^sewikapackers.com$ [NC]
+  # RewriteRule ^(.*)$ https://sewikapackers.com/$1 [L,R=301]
+  # RewriteCond %{HTTP_HOST} !^sewikapackers.com$ [NC]
+  # RewriteRule ^(.*)$ https://sewikapackers.com/$1 [L,R=301]
+  # ---------------------------------------------------------------------
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.*)$ index.php?/$1 [L]

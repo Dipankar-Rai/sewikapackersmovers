@@ -1,183 +1,132 @@
+<?php
+/**
+ * Document head — shared by every public page.
+ *
+ * The variables used below ($company3, $phone, $mail, …) come from the
+ * company details block in application/third_party/MX/Controller.php, which
+ * Template::layoutN() merges into the view data. Change a company detail
+ * there, not here.
+ *
+ * Page-level values ($title, $description, $module, $view_file) are set by
+ * the controller that rendered this page.
+ */
+
+// Fall back to a generic description when the controller did not supply one.
+if (empty($description)) {
+    $description = "$company3 provides safe, on-time household, office and vehicle "
+        . "relocation across India with professional packing and insured transit.";
+}
+
+// geo meta needs a city and state; use the company's own when the page has none.
+if (empty($city))  $city  = $addressRegion;
+if (empty($state)) $state = $companystate;
+
+// Open Graph image — pages may override with their own.
+if (empty($img)) $img = base_url('assets/images/brand/sewika-og.jpg');
+
+// Canonical URL. Follows the current protocol so it stays valid on localhost
+// as well as on the live HTTPS site.
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$url = $scheme . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+$url = ($url == site_url('home')) ? site_url() : strtolower($url);
+
+// Two-letter state codes for the geo.region meta tag.
+$stateCodes = [
+    'Andhra Pradesh' => 'AP', 'Arunachal Pradesh' => 'AR', 'Assam' => 'AS', 'Bihar' => 'BR',
+    'Chhattisgarh' => 'CG', 'Goa' => 'GA', 'Gujarat' => 'GJ', 'Haryana' => 'HR',
+    'Himachal Pradesh' => 'HP', 'Jharkhand' => 'JH', 'Karnataka' => 'KA', 'Kerala' => 'KL',
+    'Madhya Pradesh' => 'MP', 'Maharashtra' => 'MH', 'Manipur' => 'MN', 'Meghalaya' => 'ML',
+    'Mizoram' => 'MZ', 'Nagaland' => 'NL', 'Odisha' => 'OR', 'Punjab' => 'PB',
+    'Rajasthan' => 'RJ', 'Sikkim' => 'SK', 'Tamil Nadu' => 'TN', 'Telangana' => 'TG',
+    'Tripura' => 'TR', 'Uttar Pradesh' => 'UP', 'Uttarakhand' => 'UK', 'West Bengal' => 'WB',
+    'Delhi' => 'DL', 'Jammu and Kashmir' => 'JK', 'Ladakh' => 'LA', 'Puducherry' => 'PY',
+    'Chandigarh' => 'CH', 'Andaman and Nicobar Islands' => 'AN', 'Lakshadweep' => 'LD',
+    'Dadra and Nagar Haveli and Daman and Diu' => 'DN',
+];
+$stateShortCode = $stateCodes[$state] ?? $companystate;
+?>
 <!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  <title><?= $title ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <?php
-  if (!@$description) {
-    $description = "$company3 India offers reliable and efficient moving and storage solutions, ensuring your belongings are transported safely and securely to your new destination.";
-  }
-  if (!@$city)
-    $city = "$addressRegion";
-  if (!@$state)
-    $state = "$companystate";
-  if (!@$img)
-    $img = base_url('') . "assets/images/logo.webp";
-  $url = "https://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
-  $url = ($url == site_url('home')) ? site_url() : strtolower($url);
-  ?>
-  <meta name="description" content="<?= @$description ?>" />
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-  <link rel="canonical" href="<?= @$url ?>" />
-  <meta name="author" content="<?= $company3 ?>" />
-  <meta name="copyright" content="<?= $company3 ?>" />
-  <meta name="reply-to" content="<?= $replyToMail ?>" />
-  <meta name="expires" content="never" />
-  <meta name="og_title" property="og:title" content="<?= @$title ?>">
-  <meta property="og:type" content="website">
-  <meta name="og_site_name" property="og:site_name" content="<?= $company3 ?>" />
-  <meta property="og:image" content="<?= $img ?>" />
-  <meta name="og_url" property="og:url" content="<?= @$url ?>" />
-  <meta property="og:description" content="<?= @$description ?>" />
-  <meta name="coverage" content="Worldwide" />
-  <meta name="allow-search" content="yes" />
-  <meta name="robots" content="index, follow" />
-  <meta property="al:web:url" content="<?= $url ?>">
-  <meta name="theme-color" content="<?= $themeColor ?>">
-  <meta name="HandheldFriendly" content="True">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="<?= $themeColor ?>">
-  <meta name="allow-search" content="yes" />
-  <?php $stateCodes = ['Andhra Pradesh' => 'AP', 'Arunachal Pradesh' => 'AR', 'Assam' => 'AS', 'Bihar' => 'BR', 'Chhattisgarh' => 'CG', 'Goa' => 'GA', 'Gujarat' => 'GJ', 'Haryana' => 'HR', 'Himachal Pradesh' => 'HP', 'Jharkhand' => 'JH', 'Karnataka' => 'KA', 'Kerala' => 'KL', 'Madhya Pradesh' => 'MP', 'Maharashtra' => 'MH', 'Manipur' => 'MN', 'Meghalaya' => 'ML', 'Mizoram' => 'MZ', 'Nagaland' => 'NL', 'Odisha' => 'OR', 'Punjab' => 'PB', 'Rajasthan' => 'RJ', 'Sikkim' => 'SK', 'Tamil Nadu' => 'TN', 'Telangana' => 'TG', 'Tripura' => 'TR', 'Uttar Pradesh' => 'UP', 'Uttarakhand' => 'UK', 'West Bengal' => 'WB', 'Delhi' => 'DL', 'Jammu and Kashmir' => 'JK', 'Ladakh' => 'LA', 'Puducherry' => 'PY', 'Chandigarh' => 'CH', 'Andaman and Nicobar Islands' => 'AN', 'Lakshadweep' => 'LD', 'Dadra and Nagar Haveli and Daman and Diu' => 'DN',];
-  $stateName = "$state";
-  $stateShortCode = $stateCodes[$stateName] ?? $companystate;
-  ?>
+  <title><?= $title ?></title>
+
+  <!-- Search -->
+  <meta name="description" content="<?= $description ?>">
+  <link rel="canonical" href="<?= $url ?>">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="<?= $company3 ?>">
+  <meta name="reply-to" content="<?= $replyToMail ?>">
   <meta name="geo.region" content="IN-<?= $stateShortCode ?>">
-  <meta name="geo.placename" content="<?= @$city ?>">
-  <meta name="revisit-after" content="weekly" />
-  <meta name="distribution" content="global" />
-  <meta name="language" content="en" />
-  <link rel="apple-touch-icon" href="<?= base_url('assets/images/logo.webp') ?>">
-  <link rel="shortcut icon" href="<?= base_url('assets/images/logo.webp') ?>">
-  <link rel="apple-touch-icon" href="<?= base_url('assets/images/logo.webp') ?>">
+  <meta name="geo.placename" content="<?= $city ?>">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<?= $company3 ?>">
+  <meta property="og:title" content="<?= $title ?>">
+  <meta property="og:description" content="<?= $description ?>">
+  <meta property="og:image" content="<?= $img ?>">
+  <meta property="og:url" content="<?= $url ?>">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Browser chrome -->
+  <meta name="theme-color" content="<?= $themeColor ?>">
+  <link rel="icon" href="<?= base_url('assets/images/brand/sewika-icon.png') ?>" sizes="any">
+  <link rel="apple-touch-icon" href="<?= base_url('assets/images/brand/sewika-icon.png') ?>">
+
+  <!-- Fonts: Plus Jakarta Sans for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+
+  <!-- Stylesheets. sewika.css must load last — it themes everything above it. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/sewika.css') ?>">
+
+  <!-- jQuery is required by the existing form scripts, so it loads up front. -->
+  <script src="<?= base_url('assets/js/jquery-3.7.1.min.js') ?>"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "<?= $company3 ?>",
-      "url": "<?= $url ?>",
-      "logo": "<?= $img ?>"
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "<?= $company3 ?>",
+    "url": "<?= $url ?>",
+    "logo": "<?= base_url('assets/images/brand/sewika-logo.png') ?>",
+    "image": ["<?= $img ?>"],
+    "telephone": "+91<?= $phone ?>",
+    "email": "<?= $mail ?>",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "<?= $address1 ?>",
+      "addressLocality": "<?= $address2 ?>",
+      "postalCode": "<?= $postalCode ?>",
+      "addressRegion": "<?= $addressRegion ?>",
+      "addressCountry": "IN"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "<?= $ratingValue ?>",
+      "ratingCount": "<?= $ratingCount ?>",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [{
+      "@type": "Review",
+      "datePublished": "<?= $datePublished ?>",
+      "reviewBody": "<?= $reviewBody ?>",
+      "author": { "@type": "Person", "name": "<?= $reviewperson ?>" }
+    }]
+  }
   </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "<?= $company3 ?>",
-      "url": "<?= $url ?>",
-      "image": ["<?= $img ?>"],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "<?= $address1 ?> ",
-        "addressLocality": "<?= $address2 ?>",
-        "postalCode": "<?= $postalCode ?>",
-        "addressRegion": "<?= $addressRegion ?>",
-        "addressCountry": "India"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "<?= $ratingValue ?>",
-        "ratingCount": "<?= $ratingCount ?>",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [{
-        "@type": "Review",
-        "datePublished": "<?= $datePublished ?>",
-        "reviewBody": "<?= $reviewBody ?>",
-        "author": {
-          "@type": "Person",
-          "name": "<?= $reviewperson ?>"
-        }
-      }],
-      "paymentAccepted": ["Cash", "Master Card", "Visa Card", "Debit Cards", "Cheques", "Credit Card"],
-      "priceRange": "500 - 40000",
-      "telephone": "<?= $phone ?>",
-      "email": "<?= $mail ?>"
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "sku": "<?= $sku ?>",
-      "mpn": "<?= $mpn ?>",
-      "name": "Packers and Movers Services in <?= $city ?>",
-      "image": "<?= $img ?>",
-      "description": "<?= @$description ?>",
-      "url": "<?= $url ?>",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "<?= $ratingValue ?>",
-        "ratingCount": "<?= $ratingCount ?>"
-      },
-      "review": {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "<?= $ratingValue ?>",
-          "bestRating": "5"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "<?= $company3 ?>"
-        }
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "4999.00",
-        "priceCurrency": "INR",
-        "priceValidUntil": "<?= date('Y-m-t') ?>",
-        "availability": "https://schema.org/InStock",
-        "url": "<?= $url ?>"
-      },
-      "brand": {
-        "@type": "Brand",
-        "name": "<?= $company3 ?>",
-        "image": "<?= $img ?>"
-      }
-    }
-  </script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
-  <script src="<?= base_url() ?>assets/js/bootstrap.bundle.min.js"></script>
-  <style>
-    .social-icon {display: flex;padding-left: 30px;}.social-icon li a {padding: 8px;display: block; }
-  </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
-  <link href="<?= base_url() ?>assets/css/style.css?v=1.1" type="text/css" rel="stylesheet">
-  <script src="<?= base_url() ?>assets/js/jquery-3.7.1.min.js"></script>
-  <style>
-    a,b,body,div,h1,h2,h3,h4,h5,h6,html,p,span {font-family: "Nunito Sans", sans-serif}
-  </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17596273791">
-  </script>
-  <script>
-   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","AW-17596273791");function gtag_report_conversion(n){return gtag("event","conversion",{send_to:"AW-17596273791/cTQrCIS-tNQbEP-ox8ZB",value:1,currency:"INR",event_callback:function(){void 0!==n&&(window.location=n)}}),!1}
-  </script>
-<!-- Event snippet for Submit lead form conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18264708149/FgcYCJmb28QcELWopYVE',
-      'value': 1.0,
-      'currency': 'INR',
-      'event_callback': callback
-  });
-  return false;
-}
-</script>
 </head>
+
 <body>

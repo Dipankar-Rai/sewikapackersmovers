@@ -51,38 +51,57 @@ class MX_Controller
         $this->load = clone load_class('Loader');
         $this->load->initialize($this);
 
-        $this->comp['phone'] = '9905147891';
-        $this->comp['phonehtml'] = 'tel:+91 9905147891';
-        // $this->comp['supportmail'] = 'info@vpmaxpackersandmovers.com';
-        // $this->comp['replyToMail'] = 'info@vpmaxpackersandmovers.com';
-        // $this->comp['mail'] = 'info@vpmaxpackersandmovers.com';
-        // $this->comp['mailhtml'] = "mailto:info@vpmaxpackersandmovers.com";
-        $this->comp['company3'] = 'Shivam Packers and Movers';
-        $this->comp['companydomain'] = 'shivammoverspackers.com';
+        /* ------------------------------------------------------------------
+         * COMPANY DETAILS — single source of truth for the whole public site.
+         *
+         * Every key below is merged into the view data by Template::layoutN(),
+         * so it is available as a plain variable ($phone, $mail, …) in every
+         * view. To change a company detail anywhere on the site, change it
+         * HERE and nowhere else.
+         *
+         * !! PLACEHOLDER DATA !!  Everything below is dummy content for
+         * development. Replace with the real Sewika details before go-live —
+         * in particular the phone number, which is deliberately unusable.
+         * ---------------------------------------------------------------- */
 
-        // $this->comp['facebookhtml'] = "https://www.facebook.com/VPMAX.Packers.Movers.Madhya.Pradesh";
-        // $this->comp['youtubehtml'] = "https://youtube.com/@vpmaxpackersandmovers?si=w87nAct1AzxpiPWo";
-        // $this->comp['instagramhtml'] = "https://www.instagram.com/vpmaxpackersandmovers?igsh=MWg2dzcxd3BoZjc1eg==";
-        // $this->comp['twitterhtml'] = "https://x.com/vpmaxpackers?t=opooyR-BeqDQCXw8251aTA&s=09";
-        // $this->comp['linkedinhtml'] = "";
-        $this->comp['whatsapphtml'] = "https://wa.me/9905147891";
+        $this->comp['company3']      = 'Sewika Packers and Movers';
+        $this->comp['companydomain'] = 'sewikapackers.com';
 
-        $this->comp['address'] = "Mirjanhat Sarmaspur Near Khoraget, Goradi road, Bhagalpur, Bihar 812005";
-        // $this->comp['address1'] = "RH 517, Pink City";
-        // $this->comp['address2'] = "Scheme No.78 Phase No.1 Indore ";
-        $this->comp['addressRegion'] = "Sagar";
-        $this->comp['postalCode'] = "812005";
-        $this->comp['companystate'] = "Bihar";
-        $this->comp['themeColor'] = "#e21b22";
+        $this->comp['phone']       = '9000000000';
+        $this->comp['phonehtml']   = 'tel:+919000000000';
+        $this->comp['whatsapphtml'] = 'https://wa.me/919000000000';
 
-        // $this->comp['sku'] = "VPMP2789";
-        // $this->comp['mpn'] = "VPMP7864";
-        // Review
-        $this->comp['ratingValue'] = "4.8";
-        $this->comp['ratingCount'] = "247426";
-        $this->comp['datePublished'] = "15 july, 2025";
-        $this->comp['reviewBody'] = "Shivam Packers provided excellent service with their IBA-approved goods insurance. My items were securely moved, affordable, and stress-free.";
-        $this->comp['reviewperson'] = "Mohamad Ali";
+        $this->comp['mail']        = 'info@sewikapackers.com';
+        $this->comp['mailhtml']    = 'mailto:info@sewikapackers.com';
+        $this->comp['supportmail'] = 'support@sewikapackers.com';
+        $this->comp['replyToMail'] = 'info@sewikapackers.com';
+
+        $this->comp['address']       = 'Plot 14, Transport Nagar, Ring Road, Kolkata, West Bengal 700001';
+        $this->comp['address1']      = 'Plot 14, Transport Nagar';
+        $this->comp['address2']      = 'Ring Road, Kolkata';
+        $this->comp['addressRegion'] = 'Kolkata';
+        $this->comp['postalCode']    = '700001';
+        $this->comp['companystate']  = 'West Bengal';
+
+        /* Brand colour, taken from the logo artwork. Used for the browser
+           theme-color meta tag; the stylesheet reads it from sewika.css. */
+        $this->comp['themeColor'] = '#001845';
+
+        $this->comp['facebookhtml']  = '#';
+        $this->comp['instagramhtml'] = '#';
+        $this->comp['youtubehtml']   = '#';
+        $this->comp['linkedinhtml']  = '#';
+        $this->comp['twitterhtml']   = '#';
+
+        $this->comp['sku'] = 'SEW-REL-001';
+        $this->comp['mpn'] = 'SEW-REL-001';
+
+        /* Aggregate rating used by the JSON-LD schema in template/views/header.php */
+        $this->comp['ratingValue']   = '4.8';
+        $this->comp['ratingCount']   = '1240';
+        $this->comp['datePublished'] = '2026-07-15';
+        $this->comp['reviewBody']    = 'The team packed everything carefully and delivered on the promised date. Clear pricing with no surprises at the end.';
+        $this->comp['reviewperson']  = 'Ananya Sharma';
 
         /* autoload module items */
         $this->load->_autoloader($this->autoload);
