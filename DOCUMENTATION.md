@@ -908,11 +908,31 @@ they are regressions.**
 
 Add a row every time you intentionally change something, then re-baseline (§2.4).
 
+> **The project is now under Git** (`git init`, 2026-08-13). Git records the actual previous
+> contents, which the hash manifest cannot. Use `git log` / `git diff` in preference to §2.1;
+> the manifest is no longer regenerated after every change.
+>
+> - `1a4e42e` — Baseline: VP Max site as received
+> - `4771c0f` — Design: Sewika brand shell + homepage
+
 | Date | File(s) | What changed | Original value | Changed by |
 |---|---|---|---|---|
 | 2026-08-12 | — | Baseline snapshot created | — | — |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| 2026-08-13 | `.git/`, `.gitignore` | Project placed under version control | not tracked | Claude |
+| 2026-08-13 | `third_party/MX/Controller.php` | Company details replaced with Sewika **placeholder** data; the 13 commented-out keys uncommented, which fixes issue **K1** (blank email link sitewide). **Values only — no logic changed.** | See §5 | Claude |
+| 2026-08-13 | `assets/css/sewika.css` | **New.** Design system: tokens, Bootstrap variable bridge, components | did not exist | Claude |
+| 2026-08-13 | `assets/js/sewika.js` | **New.** Sticky header, counters, scroll reveal, quote-form submit, address autocomplete | did not exist | Claude |
+| 2026-08-13 | `assets/images/brand/*` | **New.** Logo, icon, OG image generated from the supplied artwork | did not exist | Claude |
+| 2026-08-13 | `template/views/header.php` | Rewritten. Meta + JSON-LD preserved; asset loading cleaned; canonical URL now protocol-aware; **VP Max Google Ads tracking removed** | see git | Claude |
+| 2026-08-13 | `template/views/navigation.php` | Rewritten as a Bootstrap navbar. VP Max's hardcoded social links removed. **Location/city menu item removed** | see git | Claude |
+| 2026-08-13 | `template/views/slider.php` | Rewritten as the split hero with an inline quote form | see git | Claude |
+| 2026-08-13 | `template/views/footer.php` | Rewritten. **Meta Pixel removed**; city-links column removed; AOS init and three inline scripts removed | see git | Claude |
+| 2026-08-13 | `template/views/call_widget.php` | Four overlapping floating widget systems replaced with one stack; hardcoded phone numbers now come from the branding block | see git | Claude |
+| 2026-08-13 | `home/views/home.php` | Rewritten: trust strip, process, services, why-us, stats, reviews, FAQ | see git | Claude |
+| 2026-08-13 | `contacts/views/quotemodal.php` | Restyled; inline `<style>` moved to `sewika.css`; JS moved to `sewika.js`; **removed the `gtag_report_conversion()` call**, which would have thrown a ReferenceError once the tracking was deleted. **Form field names unchanged.** | see git | Claude |
+| 2026-08-13 | `home/controllers/Home.php` | Page `title` / `description` **string literals only** for `index()` and `search()`. No logic changed. | "VP Max Packers and Movers Indore …" | Claude |
+| 2026-08-13 | **Deleted** | `assets/css/bootstrap.min.css`, `assets/css/all.min.css` (both superseded by CDN, referenced nowhere), `assets/js/jquery.min.js` (unreferenced), `home/views/home1.php`, `template/views/slider1.php` (dead duplicates) | see git | Claude |
+| 2026-08-13 | `.htaccess`, `application/config/config.php` | **LOCAL DEV.** Production host redirects commented out, `RewriteBase /courier/`, `base_url` → `http://localhost/courier/`. **Must be reverted before deploying.** | See §7, §4.1 | Claude |
 
 ---
 
