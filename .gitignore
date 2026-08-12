@@ -1,0 +1,23 @@
+# Local config — copy the .example files and fill in your own values
+application/config/database.php
+admin/config/database.php
+
+# Runtime
+application/logs/*.php
+application/cache/*
+!application/cache/index.html
+assets/temp/*
+!assets/temp/index.html
+
+# Uploads are user content, not source
+assets/uploads/
+
+# Archives
+oldwebsiteJuly2025.zip
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
