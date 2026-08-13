@@ -7,14 +7,17 @@ class Contacts_mdl extends CI_Model
     {
         parent::__construct();
         $this->load->database();
+        // PLACEHOLDER MAIL SETTINGS — replace with Sewika's own SMTP account
+        // before go-live. Enquiries are stored in the database regardless of
+        // whether mail can be sent, so a failing send never loses a lead.
         $this->config = array(
             'protocol' => 'smtp',
-            'smtp_host' => 'smtp.hostinger.com',
+            'smtp_host' => 'smtp.example.com',
             'smtp_port' => 587,
-            'smtp_user' => 'info@vpmaxpackersandmovers.com',
-            'smtp_pass' => 'tW6:Rr1v;rG8',
+            'smtp_user' => 'info@sewikapackers.com',
+            'smtp_pass' => 'CHANGE_ME',
             'mailtype' => 'html',
-            'charset' => 'iso-8859-1'
+            'charset' => 'utf-8'
         );
 
     }
@@ -51,32 +54,22 @@ class Contacts_mdl extends CI_Model
             "msg" => $msg
         ));
 
-        //API call
-        $api_url = "https://app.vpmaxpackersandmovers.com/contact/insert_enquiry";
+        // Bookings are stored in our own `bookings` table above — that is the
+        // single record of an enquiry. The previous version also POSTed every
+        // booking to an external CRM belonging to the former owner of this
+        // codebase; that call has been removed.
 
-        $response = $this->call_app_api($api_url, array(
-            "name" => $name,
-            "email" => $email,
-            "phone" => $phone,
-            "mfcity" => $mfrom,
-            "mfstate" => $mfstate,
-            "mf_address" => $mfaddress,
-            "mtcity" => $mto,
-            "mtstate" => $mtstate,
-            "mt_address" => $mtaddress,
-            "msg" => $msg
-        ));
         // Admin notification email
         $msgd = "Services Needed";
         $adminMessage = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$msgd</q></b><br><br>Client's Name:  <b>$name</b><br><br>From: <b>$mfrom</b><br><br>To: <b>$mto</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b><br><br>Client Msg: <b>$msg</b></div>";
 
         // $this->email->to("dipankarrai6@gmail.com");
-        $this->email->to("vpmaxpackersandmovers@gmail.com");
-        $this->email->from("info@vpmaxpackersandmovers.com");
+        $this->email->to("enquiries@sewikapackers.com");
+        $this->email->from("info@sewikapackers.com");
         if (@$email) {
             $this->email->reply_to(@$email);
         }
-        $this->email->subject('New Booking Enquiry Received VP Max Packers and Movers');
+        $this->email->subject('New booking enquiry - Sewika Packers and Movers');
         $this->email->message($adminMessage);
         $this->email->send();
 
@@ -125,29 +118,14 @@ class Contacts_mdl extends CI_Model
         $qry = $this->input->post('message');
         $this->db->insert('contacts', array("name" => $name, "phone" => $phone, "message" => $qry, "email" => $email));
         $message = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$qry</q></b><br><br>Client's Name:  <b>$name</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b></div>";
-        $this->email->to("vpmaxpackersandmovers@gmail.com");
-        $this->email->from("info@vpmaxpackersandmovers.com");
+        $this->email->to("enquiries@sewikapackers.com");
+        $this->email->from("info@sewikapackers.com");
         if (@$email)
             $this->email->reply_to(@$email);
-        $this->email->subject('New Contacts Enquiry Received VP Max Packers and Movers');
+        $this->email->subject('New contact enquiry - Sewika Packers and Movers');
         $this->email->message($message);
         $this->email->send();
         return true;
     }
 
-    function call_app_api($url, $data)
-    {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
-        $response = curl_exec($ch);
-        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
-        curl_close($ch);
-        return $response;
-    }
 }

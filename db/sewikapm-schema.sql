@@ -285,10 +285,12 @@ CREATE TABLE IF NOT EXISTS `logs` (
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------------------------------------------------------------------------
--- Seed: one admin account so the panel can be logged into.
+-- The one row the panel cannot be used without: an admin login.
 -- username: admin   password: admin123   (md5 = 0192023a7bbd73250516f069df18b500)
--- Change this immediately via Account > Change Password.
+-- Change it immediately via Account > Change Password.
+--
+-- Demo content for the public pages lives separately in db/seed-demo.sql.
 -- ---------------------------------------------------------------------------
 INSERT INTO `admin_profile` (`name`, `username`, `password`, `usertype`)
-SELECT 'Administrator', 'admin', '0192023a7bbd73250516f069df18b500', 'A'
+SELECT 'Local Admin', 'admin', '0192023a7bbd73250516f069df18b500', 'A'
 WHERE NOT EXISTS (SELECT 1 FROM `admin_profile` WHERE `username` = 'admin');
