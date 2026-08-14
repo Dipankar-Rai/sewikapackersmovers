@@ -17,7 +17,7 @@
                 <div class="city-info mb-4">
                     <h2 class="fw-bold mb-3 red-color">Pet Transport Service in <?= $city ?></h2>
 
-                    <p>Relocating to another city brings joy, new possibilities, and new beginnings, but when you have a loved pet, it also brings a layer of sentiments and responsibility. Your furry pet is not an item of luggage; they’re a beloved part of your family who needs the same level of relaxation and care that you do. That’s how VP Max Packers and Movers, the Best Pet Transportation Service in <?= $city ?>, comes in, turning what would be a challenging situation into a pleasant, safe, and caring ride for your pet.</p>
+                    <p>Relocating to another city brings joy, new possibilities, and new beginnings, but when you have a loved pet, it also brings a layer of sentiments and responsibility. Your furry pet is not an item of luggage; they’re a beloved part of your family who needs the same level of relaxation and care that you do. That’s how Sewika Packers and Movers, the Best Pet Transportation Service in <?= $city ?>, comes in, turning what would be a challenging situation into a pleasant, safe, and caring ride for your pet.</p>
 
                     <p>With years of experience and a dedicated staff, we know the sentimental connection you have with your pet. Our goal is clear: to move your pet securely, easily, and without stress. If you’re relocating within Maharashtra or to a different region, our Best Pet Transportation Service in <?= $city ?> offers personalized, vet-authorized travel plans customized to your pet’s individual requirements.</p>
 
@@ -94,7 +94,7 @@
                             <div class="col-md-4">
                                 <div class="card h-100 shadow-sm border-0">
                                     <div class="card-body">
-                                        <p class="card-text">“VP Max Packers and Movers made my pet moving from <?= $city ?> to Hyderabad a simple task! They treated my Labrador with such care, kept me inform constantly, and even gave him food pauses. The best choice I made!”</p>
+                                        <p class="card-text">“Sewika Packers and Movers made my pet moving from <?= $city ?> to Hyderabad a simple task! They treated my Labrador with such care, kept me inform constantly, and even gave him food pauses. The best choice I made!”</p>
                                         <span class="mt-3 mb-0 text-end text-muted">– Sneha T., Baner, <?= $city ?></span>
                                     </div>
                                 </div>
@@ -103,7 +103,7 @@
                             <div class="col-md-4">
                                 <div class="card h-100 shadow-sm border-0">
                                     <div class="card-body">
-                                        <p class="card-text">“I was so worried about shifting my Persian cat, but the VP Max members comforted me with live updates every time. They actually provide the best pet transportation service in <?= $city ?>, entirely hassle-free!”</p>
+                                        <p class="card-text">“I was so worried about shifting my Persian cat, but the Sewika members comforted me with live updates every time. They actually provide the best pet transportation service in <?= $city ?>, entirely hassle-free!”</p>
                                         <span class="mt-3 mb-0 text-end text-muted">– Rahul M., Kharadi</span>
                                     </div>
                                 </div>
@@ -121,7 +121,7 @@
                     </div>
 
                     <h5 class="fw-bold mt-4 red-color">Conclusion</h5>
-                    <p>At VP Max Packers and Movers, your pet’s move is more than just a shifting; it’s a commitment of secure, cozy, and absolute care. We handle every pet as our own, making sure they travel in a calm, well-known, and supportive surrounding, no matter the distance.</p>
+                    <p>At Sewika Packers and Movers, your pet’s move is more than just a shifting; it’s a commitment of secure, cozy, and absolute care. We handle every pet as our own, making sure they travel in a calm, well-known, and supportive surrounding, no matter the distance.</p>
 
                     <p>As the Best Pet Transportation Service in <?= $city ?>, we provide combined modern logistics, kindly handling, and reasonable pricing to give you the exact balance of quality and cost-effectiveness. Whether you’re relocating within or intracity, you can rely on us for a secure, loving, and well-organized moving journey.</p>
 

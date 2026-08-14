@@ -16,8 +16,8 @@
             <!-- Image 1 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/about1.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 1">
-                        <img src="<?= base_url('assets/images/gallery/about1.webp')?>" alt="Gallery Image 1" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/aboutcompay.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 1">
+                        <img src="<?= base_url('assets/images/aboutcompay.webp')?>" alt="Gallery Image 1" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>
@@ -28,8 +28,8 @@
             <!-- Image 2 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/car.jpg')?>" data-fancybox="gallery" data-caption="Gallery Image 2">
-                        <img src="<?= base_url('assets/images/gallery/car.jpg')?>" alt="Gallery Image 2" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/stock/night-haul.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 2">
+                        <img src="<?= base_url('assets/images/stock/night-haul.webp')?>" alt="Gallery Image 2" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>
@@ -40,8 +40,8 @@
             <!-- Image 3 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/about2.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 3">
-                        <img src="<?= base_url('assets/images/gallery/about2.webp')?>" alt="Gallery Image 3" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/stock/warehouse-racking.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 3">
+                        <img src="<?= base_url('assets/images/stock/warehouse-racking.webp')?>" alt="Gallery Image 3" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>
@@ -52,8 +52,8 @@
             <!-- Image 4 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/gallery1.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 4">
-                        <img src="<?= base_url('assets/images/gallery/gallery1.webp')?>" alt="Gallery Image 4" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/loading.jpg')?>" data-fancybox="gallery" data-caption="Gallery Image 4">
+                        <img src="<?= base_url('assets/images/loading.jpg')?>" alt="Gallery Image 4" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>
@@ -64,8 +64,8 @@
             <!-- Image 5 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/gallery2.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 5">
-                        <img src="<?= base_url('assets/images/gallery/gallery2.webp')?>" alt="Gallery Image 5" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/project_1.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 5">
+                        <img src="<?= base_url('assets/images/project_1.webp')?>" alt="Gallery Image 5" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>
@@ -76,8 +76,8 @@
             <!-- Image 6 -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="project-box position-relative overflow-hidden rounded shadow-sm">
-                    <a href="<?= base_url('assets/images/gallery/gallery3.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 6">
-                        <img src="<?= base_url('assets/images/gallery/gallery3.webp')?>" alt="Gallery Image 6" class="img-fluid w-100 rounded project-img" loading="lazy">
+                    <a href="<?= base_url('assets/images/stock/highway-transport.webp')?>" data-fancybox="gallery" data-caption="Gallery Image 6">
+                        <img src="<?= base_url('assets/images/stock/highway-transport.webp')?>" alt="Gallery Image 6" class="img-fluid w-100 rounded project-img" loading="lazy">
                         <div class="project-overlay d-flex align-items-center justify-content-center">
                             <i class="fa fa-search-plus fa-2x text-white"></i>
                         </div>

@@ -16,7 +16,7 @@
         <div class="service-content">
           <h2 class="section-title themed-heading">Warehouse & <span>Storage Services</span></h2>
 
-          <p>VP Max Packers and Movers offers secure and reliable <b>Storage and Warehouse Services</b> tailored to client needs. Our facilities are well-equipped to withstand natural disasters and ensure round-the-clock security.</p>
+          <p>Sewika Packers and Movers offers secure and reliable <b>Storage and Warehouse Services</b> tailored to client needs. Our facilities are well-equipped to withstand natural disasters and ensure round-the-clock security.</p>
 
           <p>We maintain hygienic and pest-controlled spaces to protect goods from any kind of damage. Our warehouses are segmented into various divisions, allowing systematic storage based on category and sensitivity of items.</p>
 

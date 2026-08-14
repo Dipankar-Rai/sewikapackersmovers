@@ -16,7 +16,7 @@ class Home_mdl extends CI_Model{
 	        $message="Urgent Quotation Required !!! <br><font color='red'>Email : $client_email </font><br><br><h3>Phone Number: $client_phone</h3>Message: <b> $client_message</b>";
 	
 	        //clients mail
-	        $admin_email="niram@gmail.com";
+	        $admin_email=MX_Controller::company('mailfrom');
 	        $this->email->to($client_email);
 	        $this->email->from($admin_email);
 	        $this->email->subject('Thanks for requesting a Quotation');

@@ -16,11 +16,11 @@
         <div class="service-content">
           <h2 class="section-title themed-heading">Office <span>Shifting</span></h2>
 
-          <p>VP Max Packers and Movers offers top-tier office relocation services tailored to your business needs. Whether it’s a small-scale move or an entire corporate relocation, our experienced professionals handle everything with utmost care and efficiency.</p>
+          <p>Sewika Packers and Movers offers top-tier office relocation services tailored to your business needs. Whether it’s a small-scale move or an entire corporate relocation, our experienced professionals handle everything with utmost care and efficiency.</p>
 
           <p>Our transportation fleet is specially designed to safely carry furniture, equipment, documents, and office electronics. We guarantee zero damage with systematic packing, organized loading, and precise setup at the new location.</p>
 
-          <p>With access to premium packing materials and expert manpower, <b>VP Max Packers and Movers</b> ensures your office shifting experience is smooth, fast, and stress-free—minimizing downtime and maximizing satisfaction.</p>
+          <p>With access to premium packing materials and expert manpower, <b>Sewika Packers and Movers</b> ensures your office shifting experience is smooth, fast, and stress-free—minimizing downtime and maximizing satisfaction.</p>
 
           <div class="service-image mt-4">
             <img src="<?= base_url() ?>assets/images/service/service_6.webp" alt="Office Shifting Services" loading="lazy" class="serimg service-img-hover" />

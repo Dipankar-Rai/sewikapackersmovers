@@ -1,58 +1,93 @@
- <div class="heading">
-    <ol class="breadcrumb">
-      <li><a href="#/">Dashboard</a></li> 
-      <li><a href="javascript:void(0)">Reviews</a></li>
-    </ol>
+<div class="sa-page-head">
+	<div>
+		<ol class="breadcrumb">
+			<li><a href="#/home">Dashboard</a></li>
+			<li class="active">Reviews</li>
+		</ol>
+		<h1 class="sa-page-title">Reviews</h1>
+		<p class="sa-page-sub">
+			Customer reviews shown on the website. Set a review to <em>Hidden</em> to take it down.
+		</p>
+	</div>
+	<div class="sa-page-actions">
+		<span class="sa-badge sa-badge--muted" ng-if="datadb.length">{{datadb.length}} total</span>
+	</div>
 </div>
 
-<div class="col-sm-12 well">
-    <div class="table-responsive">
-		<div class="input-group custom_addon">
-            <div class="input-group-addon"  style="box-shadow:none; -webkit-box-shadow:none;"><i class="fa fa-search"></i></div>
-				<input type="text" ng-model="search_text" placeholder="Search here...">
-			</div>
+<div class="sa-card">
+	<div class="sa-card-head">
+		<div class="input-group custom_addon sa-mb-0">
+			<div class="input-group-addon"><i class="fa fa-search"></i></div>
+			<input type="text" ng-model="search_text" placeholder="Search reviews…">
 		</div>
-		<div class="table-data">
-			<table class="table table-hover">
-				<thead>
-					<tr class="active">
-						<th>Review ID</th>
-						<th>User</th>
-						<th>Email</th>
-						<th>Rating</th>
-						<th>Comment</th>
-						<th>Posted on</th>
-						<th>Status</th>
-						<th style="width:100px">Timestamp</th>
-						<th style="width:85px">Action</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr dir-paginate="y in datadb | filter: search_text | itemsPerPage: 10" >
-						<td>{{y.r_id}}</td>
-						<td>{{y.name}}</td>
-						<td>{{y.email}}</td>
-						<td ng-if="y.stars>3" class='success'>{{y.stars}}/5</td>
-						<td ng-if="y.stars==3" class='warning'>{{y.stars}}/5</td>
-						<td ng-if="y.stars<3" class='danger'>{{y.stars}}/5</td>
-						<td>{{y.r_desc}} <img style="width:100px;height:100px;" ng-if="y.img" ng-src="<?=base_url('assets/uploads/reviewimg/thumb')?>/{{y.img}}"></td>
-						<td>{{y.posted_date}}</td>
-						<td>
-						  <div style="height:25px;width:25px;border-radius:50%;background:red" ng-if="y.status=='0'"></div>
-	            		  <div style="height:25px;width:25px;border-radius:50%;background:green" ng-if="y.status=='1'"></div>
-						</td>
-						<td>{{y.timestamp}}</td>
-						<td>
-						  <select ng-model='y.status' ng-change='update(y.r_id,y.status)'>
-						      <option value='0'>Hide</option>
-						      <option value='1'>Show</option>
-						  </select>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-        </div>
-        <div class="col-sm-12">
-            <dir-pagination-controls boundary-links="true" on-page-change="pageChangeHandler(newPageNumber)" template-url="app/pagination"></dir-pagination-controls>
-        </div>
-   </div>
+	</div>
+
+	<div class="table-data" ng-if="datadb.length">
+		<table class="table table-hover">
+			<thead>
+				<tr class="active">
+					<th class="sa-cell-nowrap">ID</th>
+					<th>Reviewer</th>
+					<th class="sa-cell-nowrap">Rating</th>
+					<th>Comment</th>
+					<th class="sa-cell-nowrap">Posted on</th>
+					<th class="sa-cell-nowrap">Status</th>
+					<th class="sa-cell-nowrap">Visibility</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr dir-paginate="y in datadb | filter: search_text | itemsPerPage: 10">
+
+					<td class="sa-muted">{{y.r_id}}</td>
+
+					<td>
+						<span class="sa-cell-name">{{y.name}}</span>
+						<span class="sa-cell-meta">{{y.email}}</span>
+					</td>
+
+					<td ng-class="y.stars > 3 ? 'success' : (y.stars == 3 ? 'warning' : 'danger')"
+						class="sa-cell-nowrap">
+						{{y.stars}}/5
+					</td>
+
+					<td>
+						<span class="sa-cell-clamp">{{y.r_desc}}</span>
+						<img ng-if="y.img" class="sa-cell-thumb"
+							 ng-src="<?= base_url('assets/uploads/reviewimg/thumb') ?>/{{y.img}}"
+							 alt="">
+					</td>
+
+					<td class="sa-cell-nowrap sa-muted">{{y.posted_date}}</td>
+
+					<td class="sa-cell-nowrap">
+						<span class="sa-badge sa-badge--dot"
+							  ng-class="y.status == '1' ? 'sa-badge--success' : 'sa-badge--muted'">
+							{{y.status == '1' ? 'Live' : 'Hidden'}}
+						</span>
+					</td>
+
+					<td class="sa-cell-nowrap">
+						<select class="form-control input-sm" ng-model="y.status"
+								ng-change="update(y.r_id, y.status)"
+								aria-label="Review visibility">
+							<option value="1">Show on site</option>
+							<option value="0">Hide</option>
+						</select>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="sa-empty" ng-if="!datadb.length">
+		<i class="fa fa-star-o"></i>
+		<h4>No reviews yet</h4>
+		<p>Reviews submitted from the website will appear here for approval.</p>
+	</div>
+
+	<div class="sa-card-foot" ng-if="datadb.length">
+		<dir-pagination-controls boundary-links="true"
+								 on-page-change="pageChangeHandler(newPageNumber)"
+								 template-url="app/pagination"></dir-pagination-controls>
+	</div>
+</div>

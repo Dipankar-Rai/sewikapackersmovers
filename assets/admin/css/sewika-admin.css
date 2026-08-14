@@ -1,0 +1,2383 @@
+/* ==========================================================================
+   Sewika Packers and Movers — admin panel theme
+   --------------------------------------------------------------------------
+   Loads LAST, after main.css (which pulls in bootstrap 3, hoe.css, extra.css,
+   custom.css, summernote and font-awesome). Everything here wins.
+
+   The panel it sits on top of is a 2015-era "HOE" template: Bootstrap 3 grid,
+   AngularJS 1.x routing, 13px Lato, 50px chrome, grey-on-grey surfaces. This
+   file re-skins that shell to the same design language as the public site —
+   navy + orange from the logo artwork, Plus Jakarta Sans / Inter, generous
+   spacing, one consistent card surface — without touching the layout
+   mechanics the old JS depends on.
+
+   How this file is organised
+     1.  Design tokens
+     2.  Base + typography
+     3.  App shell            header, sidebar, content column
+     4.  Top bar              brand, icon buttons, user menu
+     5.  Sidebar navigation
+     6.  Page header + breadcrumb
+     7.  Surfaces             panels, wells, cards
+     8.  Stat + action cards  (dashboard)
+     9.  Tables + toolbars
+     10. Forms
+     11. Buttons
+     12. Labels, badges, alerts
+     13. Pagination
+     14. Modals + dropdowns
+     15. Editor (summernote) + pickers
+     16. Gallery grid
+     17. Login screen
+     18. Utilities
+     19. Responsive
+     20. Scrollbars, motion, print
+
+   Conventions
+     - New classes are prefixed  .sa-   (sewika admin) so they can never
+       collide with Bootstrap 3, hoe.css or the old custom.css.
+     - Legacy selectors are overridden in place, matching their specificity,
+       so existing module markup inherits the new look with no edits.
+     - Colours come from the tokens in section 1. No hard-coded hex below it.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+
+/* 1. Design tokens =========================================================
+   Sampled from the logo artwork, identical to assets/css/sewika.css so the
+   admin and the public site are the same colour.
+   ------------------------------------------------------------------------ */
+:root {
+  /* brand */
+  --sa-navy:        #001845;
+  --sa-navy-900:    #00102f;
+  --sa-navy-800:    #0a2559;
+  --sa-navy-700:    #143166;
+  --sa-navy-100:    #dbe3f2;
+  --sa-navy-050:    #eef2fa;
+
+  --sa-orange:      #f0600c;
+  --sa-orange-700:  #c94d07;
+  --sa-orange-100:  #ffdcc7;
+  --sa-orange-050:  #fff3ec;
+
+  /* neutrals */
+  --sa-ink:         #10182b;
+  --sa-body:        #414b60;
+  --sa-muted:       #6b7488;
+  --sa-faint:       #98a1b3;
+  --sa-line:        #e3e8f0;
+  --sa-line-soft:   #eef1f6;
+  --sa-surface:     #f5f7fb;
+  --sa-white:       #ffffff;
+
+  /* status */
+  --sa-success:     #17935a;
+  --sa-success-bg:  #e7f6ee;
+  --sa-warning:     #b7791f;
+  --sa-warning-bg:  #fdf4e3;
+  --sa-danger:      #d92d20;
+  --sa-danger-bg:   #fdecea;
+  --sa-info:        #1266c9;
+  --sa-info-bg:     #e8f1fd;
+
+  /* type */
+  --sa-font-head:   "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sa-font-body:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* radii */
+  --sa-radius-sm:   .375rem;
+  --sa-radius:      .625rem;
+  --sa-radius-lg:   .875rem;
+  --sa-radius-pill: 50rem;
+
+  /* elevation */
+  --sa-shadow-xs:   0 1px 2px rgba(16, 24, 43, .06);
+  --sa-shadow-sm:   0 1px 2px rgba(16, 24, 43, .06), 0 2px 8px rgba(16, 24, 43, .04);
+  --sa-shadow:      0 4px 12px rgba(16, 24, 43, .08), 0 12px 32px rgba(16, 24, 43, .06);
+  --sa-shadow-lg:   0 12px 28px rgba(16, 24, 43, .12), 0 32px 64px rgba(16, 24, 43, .10);
+
+  /* chrome geometry — the old theme used 50px / 230px */
+  --sa-header-h:    64px;
+  --sa-rail:        264px;
+  --sa-rail-min:    72px;
+
+  --sa-ease:        cubic-bezier(.4, 0, .2, 1);
+}
+
+
+/* 2. Base + typography =====================================================
+   hoe.css sets 13px Lato on #hoeapp-wrapper and hides overflow-y, which
+   clipped long pages. Both are corrected here.
+   ------------------------------------------------------------------------ */
+/* Bootstrap 3's reset sets `html { font-size: 10px }`. Bootstrap itself is
+   sized entirely in px so it never noticed, but it silently renders every rem
+   below at 62.5% — a 1.5rem heading came out at 15px instead of 24px. None of
+   the legacy sheets (bootstrap, hoe, extra, custom, summernote, datepicker,
+   font-awesome) use rem at all, so restoring the browser default is safe and
+   is what makes the type scale in this file mean what it says. */
+html { font-size: 16px; }
+
+body {
+  font-family: var(--sa-font-body);
+  background: var(--sa-surface);
+  color: var(--sa-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hoeapp-wrapper {
+  font-family: var(--sa-font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sa-body);
+  background: var(--sa-surface);
+  overflow-y: visible;
+  height: auto;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--sa-font-head);
+  color: var(--sa-ink);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+h1, .h1 { font-size: 1.75rem; }
+h2, .h2 { font-size: 1.375rem; }
+h3, .h3 { font-size: 1.1875rem; }
+h4, .h4 { font-size: 1.0625rem; }
+h5, .h5 { font-size: .9375rem; }
+h6, .h6 { font-size: .875rem; }
+
+a {
+  color: var(--sa-navy-700);
+  text-decoration: none;
+  transition: color .15s var(--sa-ease);
+}
+a:hover,
+a:focus {
+  color: var(--sa-orange);
+  text-decoration: none;
+}
+
+hr {
+  border-top: 1px solid var(--sa-line);
+  margin: 20px 0;
+}
+
+code, pre, .sa-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .8125rem;
+}
+
+pre {
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  color: var(--sa-body);
+}
+
+/* A visible focus ring for keyboard users — the old theme removed it
+   outright, which made the panel impossible to navigate without a mouse. */
+#hoeapp-wrapper a:focus,
+.btn:focus,
+.form-control:focus,
+button:focus,
+[tabindex]:focus {
+  outline: none;
+}
+#hoeapp-wrapper a:focus-visible,
+.btn:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sa-orange);
+  outline-offset: 2px;
+  border-radius: var(--sa-radius-sm);
+}
+
+::selection {
+  background: var(--sa-orange-100);
+  color: var(--sa-ink);
+}
+
+
+/* 3. App shell =============================================================
+   The chrome becomes fixed: the top bar and the nav rail stay put while the
+   content column scrolls. On a data-entry panel that removes a scroll-to-top
+   round trip on every navigation.
+   ------------------------------------------------------------------------ */
+#hoe-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sa-header-h);
+  background: var(--sa-white);
+  border-bottom: 1px solid var(--sa-line);
+  box-shadow: var(--sa-shadow-xs);
+  z-index: 1030;
+}
+
+#hoeapp-container {
+  padding-top: var(--sa-header-h);
+}
+
+#hoe-left-panel,
+#hoe-left-panel[hoe-position-type="absolute"] {
+  position: fixed;
+  top: var(--sa-header-h);
+  bottom: 0;
+  left: 0;
+  width: var(--sa-rail);
+  height: auto;
+  min-height: 0;
+  /* The markup carried an inline `height:50px; overflow:scroll` that clipped
+     the menu to one row. navigation.php drops it; this backs it out for any
+     cached copy. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--sa-navy);
+  background-image: linear-gradient(180deg, var(--sa-navy) 0%, var(--sa-navy-900) 100%);
+  border-right: 0;
+  box-shadow: none;
+  color: rgba(255, 255, 255, .72);
+  z-index: 1020;
+  transition: width .22s var(--sa-ease);
+  /* Column layout so the "view live site" footer can sit at the bottom. */
+  display: flex;
+  flex-direction: column;
+}
+#hoe-left-panel ul.panel-list { flex: 1 1 auto; }
+
+#main-content,
+#hoeapp-container #main-content {
+  margin-left: var(--sa-rail);
+  min-height: calc(100vh - var(--sa-header-h));
+  background: var(--sa-surface);
+  transition: margin-left .22s var(--sa-ease);
+}
+
+.inner-content {
+  padding: 24px 28px 40px;
+}
+
+/* Module views mount straight into <div ui-view> with a bare .heading and
+   grid columns, so the routed page gets the same gutter as .inner-content. */
+[ui-view] > .heading:first-child,
+[ui-view] > .sa-page-head:first-child {
+  margin-top: 0;
+}
+[ui-view] {
+  display: block;
+  padding: 24px 28px 40px;
+}
+[ui-view] > .inner-content {
+  padding: 0;
+}
+
+/* Collapsed rail — hoe.js puts .hoe-minimized-lpanel on #hoe-header and
+   #hoeapp-container. Icons only, labels fly out on hover. */
+.hoe-minimized-lpanel #hoe-left-panel {
+  width: var(--sa-rail-min);
+}
+.hoe-minimized-lpanel #main-content,
+#hoeapp-container.hoe-minimized-lpanel #main-content {
+  margin-left: var(--sa-rail-min);
+}
+#hoe-header.hoe-minimized-lpanel > .hoe-left-header {
+  width: var(--sa-rail-min);
+}
+#hoe-header.hoe-minimized-lpanel > .hoe-right-header {
+  margin-left: var(--sa-rail-min);
+  padding-right: 0;
+}
+.hoe-minimized-lpanel #hoe-left-panel .sa-nav-group-label {
+  opacity: 0;
+  height: 8px;
+  margin: 8px 0 0;
+  overflow: hidden;
+}
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li > a {
+  padding-left: 0;
+  padding-right: 0;
+  justify-content: center;
+}
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li > a > i {
+  padding: 0;
+  margin: 0;
+  font-size: 17px;
+}
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li:hover > a,
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li:focus > a {
+  width: calc(var(--sa-rail) - 8px);
+  justify-content: flex-start;
+  padding-left: 26px;
+  border-radius: 0 var(--sa-radius) var(--sa-radius) 0;
+  background: var(--sa-navy-700);
+  box-shadow: var(--sa-shadow);
+  z-index: 5;
+}
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li:hover > a span.menu-text,
+.hoe-minimized-lpanel #hoe-left-panel .panel-list > li:focus > a span.menu-text {
+  position: static;
+  left: auto;
+  display: inline-block;
+}
+.hoe-minimized-lpanel #hoe-left-panel .sa-profile,
+.hoe-minimized-lpanel #hoe-left-panel .sa-rail-foot {
+  display: none;
+}
+
+
+/* 4. Top bar ===============================================================
+   ------------------------------------------------------------------------ */
+.hoe-left-header {
+  width: var(--sa-rail);
+  height: var(--sa-header-h);
+  line-height: var(--sa-header-h);
+  background: transparent;
+  border-right: 1px solid var(--sa-line);
+  text-align: left;
+  padding-left: 24px;
+  transition: width .22s var(--sa-ease);
+}
+.hoe-left-header a,
+.hoe-left-header a:hover,
+.hoe-left-header a:focus {
+  display: inline-flex;
+  align-items: center;
+  height: var(--sa-header-h);
+  color: var(--sa-ink);
+  text-decoration: none;
+}
+
+/* The logo is a wide horizontal lockup; cap it by height and let width follow
+   so it never distorts, and swap to the square mark when the rail collapses. */
+.sa-brand-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: 100%;
+}
+.sa-brand-mark {
+  display: none;
+  height: 30px;
+  width: auto;
+}
+#hoe-header.hoe-minimized-lpanel .sa-brand-logo { display: none; }
+#hoe-header.hoe-minimized-lpanel .sa-brand-mark { display: block; }
+#hoe-header.hoe-minimized-lpanel > .hoe-left-header { padding-left: 0; text-align: center; }
+#hoe-header.hoe-minimized-lpanel > .hoe-left-header a { justify-content: center; width: 100%; }
+
+.hoe-right-header {
+  height: var(--sa-header-h);
+  line-height: var(--sa-header-h);
+  margin-left: var(--sa-rail);
+  background: transparent;
+  padding: 0 20px 0 8px;
+  transition: margin-left .22s var(--sa-ease);
+}
+.hoe-right-header .right-navbar {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--sa-header-h);
+  padding-right: 0 !important;
+  margin: 0;
+  list-style: none;
+}
+.hoe-right-header .right-navbar > li {
+  display: flex;
+  align-items: center;
+  float: none;
+}
+
+/* Rail toggle — a real 40px button, replacing the theme's two overlapping
+   zero-height pseudo-element hamburgers. */
+.sa-rail-toggle {
+  float: left;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 12px 8px 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sa-radius);
+  background: transparent;
+  color: var(--sa-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .15s var(--sa-ease), color .15s var(--sa-ease);
+}
+.sa-rail-toggle:hover,
+.sa-rail-toggle:focus {
+  background: var(--sa-navy-050);
+  color: var(--sa-navy);
+}
+/* Any leftover markup using the old toggle stays out of the way. */
+.hoe-sidebar-toggle { display: none !important; }
+
+/* Drawer scrim, phone only. */
+.sa-rail-scrim {
+  position: fixed;
+  inset: var(--sa-header-h) 0 0 0;
+  background: rgba(16, 24, 43, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s var(--sa-ease);
+  z-index: 1010;
+}
+.sa-rail-scrim[hidden] { display: block; }
+
+/* Icon button — used for refresh, view-site and anything else in the bar. */
+.sa-icon-btn,
+.hoe-right-header .btn-default {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  background: var(--sa-white);
+  color: var(--sa-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  transition: all .15s var(--sa-ease);
+}
+.sa-icon-btn:hover,
+.sa-icon-btn:focus,
+.hoe-right-header .btn-default:hover,
+.hoe-right-header .btn-default:focus {
+  background: var(--sa-navy-050);
+  border-color: var(--sa-navy-100);
+  color: var(--sa-navy);
+}
+.sa-icon-btn .fa { font-size: 15px; }
+
+/* Header search — optional, kept narrow so it never crowds the user menu. */
+.sa-head-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sa-head-search .fa {
+  position: absolute;
+  left: 12px;
+  color: var(--sa-faint);
+  font-size: 13px;
+  pointer-events: none;
+}
+.sa-head-search input {
+  height: 38px;
+  width: 260px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  background: var(--sa-surface);
+  font-size: 13.5px;
+  color: var(--sa-ink);
+  transition: all .15s var(--sa-ease);
+}
+.sa-head-search input:focus {
+  background: var(--sa-white);
+  border-color: var(--sa-orange);
+  box-shadow: 0 0 0 3px var(--sa-orange-050);
+  outline: none;
+}
+.sa-head-search input::placeholder { color: var(--sa-faint); }
+
+/* User chip — an avatar initial, the name and the role, then a caret. Reads
+   as a single control instead of the old bare user glyph. */
+.hoe-header-profile > .dropdown-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px 0 6px !important;
+  border-radius: var(--sa-radius-pill);
+  transition: background .15s var(--sa-ease);
+}
+.hoe-header-profile > .dropdown-toggle:hover,
+.hoe-header-profile.open > .dropdown-toggle {
+  background: var(--sa-navy-050);
+}
+.sa-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--sa-navy);
+  color: var(--sa-white);
+  font-family: var(--sa-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.sa-avatar--accent { background: var(--sa-orange); }
+.sa-user-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+  text-align: left;
+}
+.sa-user-name {
+  font-family: var(--sa-font-head);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sa-ink);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sa-user-role {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sa-muted);
+}
+.hoe-header-profile .fa-angle-down {
+  color: var(--sa-faint);
+  font-size: 14px;
+}
+
+
+/* 5. Sidebar navigation ====================================================
+   ------------------------------------------------------------------------ */
+#hoe-left-panel .profile-box,
+#hoe-left-panel .sa-profile {
+  flex: 0 0 auto;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  padding: 18px 20px;
+  min-height: 0;
+}
+#hoe-left-panel .sa-profile > a,
+#hoe-left-panel .sa-profile > a:hover,
+#hoe-left-panel .sa-profile > a:focus {
+  display: block;
+  text-decoration: none;
+}
+.sa-profile-greet {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+  margin-bottom: 4px;
+}
+.sa-profile-name {
+  display: block;
+  font-family: var(--sa-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sa-white);
+  letter-spacing: -.01em;
+}
+.sa-profile-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border-radius: var(--sa-radius-pill);
+  background: rgba(240, 96, 12, .18);
+  color: #ffb98c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+#hoe-left-panel ul.panel-list {
+  padding: 12px 12px 24px;
+}
+
+/* Group label — breaks a flat 11-item list into scannable sets. */
+.sa-nav-group-label {
+  display: block;
+  padding: 16px 12px 6px;
+  font-family: var(--sa-font-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .38);
+  transition: opacity .18s var(--sa-ease);
+}
+.sa-nav-group-label:first-child { padding-top: 4px; }
+
+#hoe-left-panel .panel-list > li {
+  list-style: none;
+  margin-bottom: 2px;
+}
+#hoe-left-panel .panel-list > li > a,
+#hoe-left-panel .panel-list > li:first-child > a,
+#hoe-left-panel .panel-list > li:last-child > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--sa-radius);
+  background: transparent;
+  color: rgba(255, 255, 255, .74);
+  font-family: var(--sa-font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  transition: background .15s var(--sa-ease), color .15s var(--sa-ease);
+}
+#hoe-left-panel .panel-list > li > a > i,
+#hoe-left-panel .panel-list > li > a .fa {
+  width: 20px;
+  padding: 0;
+  font-size: 15px;
+  text-align: center;
+  opacity: 1;
+  color: rgba(255, 255, 255, .55);
+  transition: color .15s var(--sa-ease);
+}
+#hoe-left-panel .panel-list > li > a:hover,
+#hoe-left-panel .panel-list > li > a:focus {
+  background: rgba(255, 255, 255, .07);
+  color: var(--sa-white);
+}
+#hoe-left-panel .panel-list > li > a:hover .fa,
+#hoe-left-panel .panel-list > li > a:focus .fa {
+  color: var(--sa-white);
+}
+
+/* Active item — orange wash plus a solid left marker, so the current section
+   is legible at a glance and does not rely on colour alone. */
+#hoe-left-panel .panel-list > li.active > a,
+#hoe-left-panel .panel-list > li.sa-active > a {
+  background: var(--sa-orange);
+  border: 0;
+  color: var(--sa-white);
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(240, 96, 12, .32);
+}
+#hoe-left-panel .panel-list > li.active > a .fa,
+#hoe-left-panel .panel-list > li.sa-active > a .fa {
+  color: var(--sa-white);
+}
+/* The orange fill carries the active state on its own. An extra edge marker
+   only showed as a sliver bleeding past the panel's left edge. */
+/* hoe.css draws its own right-edge marker through this span; it is dropped. */
+#hoe-left-panel .panel-list li a .selected,
+#hoe-left-panel .panel-list li.active > a .selected {
+  display: none;
+}
+
+#hoe-left-panel .panel-list > li > a span.menu-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The accesskey underlines from the old markup read as broken links. */
+#hoe-left-panel .panel-list > li > a u { text-decoration: none; }
+
+/* Count pill on the right of a nav row. */
+.sa-nav-count {
+  flex: 0 0 auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--sa-radius-pill);
+  background: rgba(255, 255, 255, .14);
+  color: var(--sa-white);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+#hoe-left-panel .panel-list > li.active > a .sa-nav-count,
+#hoe-left-panel .panel-list > li.sa-active > a .sa-nav-count {
+  background: rgba(255, 255, 255, .26);
+}
+
+/* Rail footer — a quiet link back to the live site. */
+.sa-rail-foot {
+  margin-top: auto;
+  padding: 16px 24px 22px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.sa-rail-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, .6);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.sa-rail-foot a:hover { color: var(--sa-white); }
+.sa-rail-version {
+  display: block;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, .32);
+  font-size: 11px;
+}
+
+
+/* 6. Page header + breadcrumb ==============================================
+   Every module view opens with .heading > .breadcrumb. Restyled into a real
+   page header rather than a grey Bootstrap 3 pill.
+   ------------------------------------------------------------------------ */
+.heading {
+  margin: 0 0 20px;
+}
+.heading .breadcrumb,
+.breadcrumb {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 13px;
+}
+.breadcrumb > li {
+  color: var(--sa-muted);
+}
+.breadcrumb > li + li:before {
+  content: "\f105";
+  font-family: FontAwesome;
+  padding: 0 10px;
+  color: var(--sa-faint);
+}
+.breadcrumb > li > a {
+  color: var(--sa-muted);
+  font-weight: 500;
+}
+.breadcrumb > li > a:hover { color: var(--sa-orange); }
+.breadcrumb > li:last-child > a,
+.breadcrumb > .active {
+  color: var(--sa-ink);
+  font-weight: 600;
+}
+
+/* Optional richer header: title, sub, and actions on one baseline. */
+.sa-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sa-line);
+}
+.sa-page-head h1,
+.sa-page-title {
+  margin: 6px 0 0;
+  font-family: var(--sa-font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--sa-ink);
+  letter-spacing: -.02em;
+}
+.sa-page-sub {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--sa-muted);
+}
+.sa-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* 7. Surfaces ==============================================================
+   One card treatment used everywhere: white, hairline border, soft shadow.
+   .well and .panel are remapped onto it so old markup upgrades for free.
+   ------------------------------------------------------------------------ */
+.sa-card,
+.well,
+.panel {
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow-sm);
+  margin-bottom: 24px;
+}
+.well {
+  padding: 24px;
+  min-height: 0;
+}
+.well-sm { padding: 16px; }
+.well-lg { padding: 32px; }
+
+.panel { overflow: hidden; }
+.panel-heading,
+.theme-panel .panel-heading {
+  padding: 18px 24px;
+  background: var(--sa-white);
+  border-bottom: 1px solid var(--sa-line);
+  border-radius: 0;
+  text-align: left;
+}
+.panel-title,
+.theme-panel .panel-heading .panel-title {
+  font-family: var(--sa-font-head);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+.panel-title h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.panel-body { padding: 24px; }
+.panel-footer {
+  background: var(--sa-surface);
+  border-top: 1px solid var(--sa-line);
+  padding: 14px 24px;
+}
+.panel-default > .panel-heading { color: var(--sa-ink); }
+
+.sa-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--sa-line);
+}
+.sa-card-title {
+  margin: 0;
+  font-family: var(--sa-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+.sa-card-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--sa-muted);
+}
+.sa-card-body { padding: 22px; }
+.sa-card-foot {
+  padding: 12px 22px 16px;
+  border-top: 1px solid var(--sa-line);
+}
+.sa-card-foot .pagination { margin-top: 0; }
+/* dirPagination always renders its wrapper but omits the <ul> on a single
+   page, which left an empty strip under short tables. */
+.sa-card-foot:not(:has(.pagination)) {
+  display: none;
+}
+/* A card head holding only a search box needs no extra chrome above the table. */
+.sa-card-head > .input-group.custom_addon { box-shadow: none; }
+
+/* Bulleted guidance inside a card. */
+.sa-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.sa-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--sa-body);
+}
+.sa-tips .fa {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--sa-success);
+  font-size: 12px;
+}
+
+/* Section label above a group of cards. */
+.sa-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 14px;
+  font-family: var(--sa-font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+}
+.sa-section-label:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--sa-line);
+}
+
+
+/* 8. Stat + action cards ===================================================
+   ------------------------------------------------------------------------ */
+.sa-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.sa-stat {
+  position: relative;
+  display: block;
+  padding: 20px 22px;
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow-sm);
+  overflow: hidden;
+  transition: transform .18s var(--sa-ease), box-shadow .18s var(--sa-ease), border-color .18s var(--sa-ease);
+}
+a.sa-stat,
+.sa-stat[ui-sref] { cursor: pointer; }
+.sa-stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--sa-navy-100);
+  box-shadow: var(--sa-shadow);
+}
+/* Accent hairline along the top edge, revealed on hover. */
+.sa-stat:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--sa-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s var(--sa-ease);
+}
+.sa-stat:hover:after { transform: scaleX(1); }
+
+.sa-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sa-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--sa-radius);
+  background: var(--sa-navy-050);
+  color: var(--sa-navy);
+  font-size: 17px;
+}
+.sa-stat-icon--accent { background: var(--sa-orange-050); color: var(--sa-orange); }
+.sa-stat-icon--success { background: var(--sa-success-bg); color: var(--sa-success); }
+.sa-stat-icon--info    { background: var(--sa-info-bg);    color: var(--sa-info); }
+.sa-stat-icon--warning { background: var(--sa-warning-bg); color: var(--sa-warning); }
+
+.sa-stat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+  margin-bottom: 6px;
+}
+.sa-stat-value {
+  display: block;
+  font-family: var(--sa-font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--sa-ink);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.sa-stat-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--sa-muted);
+}
+.sa-stat-link {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sa-navy-700);
+}
+.sa-stat:hover .sa-stat-link { color: var(--sa-orange); }
+
+/* Quick actions — flat tiles for the tasks people open the panel to do. */
+.sa-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.sa-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  color: var(--sa-ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: var(--sa-shadow-xs);
+  transition: all .16s var(--sa-ease);
+}
+.sa-action:hover,
+.sa-action:focus {
+  border-color: var(--sa-orange);
+  background: var(--sa-orange-050);
+  color: var(--sa-ink);
+  transform: translateY(-1px);
+}
+.sa-action .fa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: var(--sa-radius-sm);
+  background: var(--sa-navy-050);
+  color: var(--sa-navy);
+  font-size: 14px;
+}
+.sa-action:hover .fa { background: var(--sa-orange); color: var(--sa-white); }
+
+/* Legacy .feature-box from the old dashboard, kept in sync with .sa-stat. */
+.feature-box {
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow-sm);
+  padding: 22px 20px;
+  transition: all .18s var(--sa-ease);
+}
+.feature-box:hover {
+  background: var(--sa-white);
+  color: var(--sa-body);
+  border-color: var(--sa-navy-100);
+  box-shadow: var(--sa-shadow);
+  transform: translateY(-2px);
+}
+.feature-box .fa { color: var(--sa-orange); }
+.feature-box:hover .fa { color: var(--sa-orange); }
+.feature-icon i { font-size: 30px; }
+.feature-box h5 {
+  margin: 12px 0 4px;
+  font-family: var(--sa-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+.feature-box label {
+  font-weight: 500;
+  color: var(--sa-muted);
+  font-size: 13px;
+}
+
+
+/* 9. Tables + toolbars =====================================================
+   ------------------------------------------------------------------------ */
+.table_horizontal {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Search box above each table. The old markup wraps a bare <input> in
+   .input-group > .input-group-addon; restyled into one pill control. */
+.table_horizontal .input-group.custom_addon,
+.input-group.custom_addon,
+.input-group.custom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  height: 40px;
+  margin-bottom: 16px;
+  padding: 0 14px;
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  box-shadow: var(--sa-shadow-xs);
+  transition: border-color .15s var(--sa-ease), box-shadow .15s var(--sa-ease);
+}
+.input-group.custom_addon:focus-within,
+.input-group.custom:focus-within {
+  border-color: var(--sa-orange);
+  box-shadow: 0 0 0 3px var(--sa-orange-050);
+}
+.input-group.custom_addon .input-group-addon,
+.input-group.custom .input-group-addon {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--sa-faint);
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: none !important;
+}
+/* The search control already carries the border; a nested .form-control
+   would draw a second one inside it. */
+.input-group.custom_addon .form-control,
+.input-group.custom .form-control {
+  height: 38px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.table_horizontal input,
+.input-group.custom_addon input {
+  flex: 1;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--sa-ink);
+  box-shadow: none;
+}
+.table_horizontal input::placeholder { color: var(--sa-faint); }
+.table_horizontal input:focus { outline: 0; box-shadow: none; }
+
+/* Table shell. custom.css had this as an inline-block with a hard shadow. */
+.table-data,
+.table-responsive {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-data > .table,
+.table-responsive > .table { margin-bottom: 0; }
+
+/* Several views nest the table shell inside a .well, which drew a card inside
+   a card. Inside a surface, the inner shell keeps only its clipping. */
+.well .table-data,
+.well .table-responsive,
+.panel-body .table-data,
+.sa-card-body .table-data {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* …and a .table-responsive that only wraps the search box should not draw
+   anything at all. */
+.table-responsive:not(:has(table)) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.table {
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--sa-body);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table > thead > tr > th,
+.table > thead > tr.active > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 13px 16px;
+  background: var(--sa-surface);
+  border: 0;
+  border-bottom: 1px solid var(--sa-line);
+  font-family: var(--sa-font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.table > tbody > tr > td {
+  padding: 14px 16px;
+  border: 0;
+  border-top: 1px solid var(--sa-line-soft);
+  vertical-align: middle;
+  color: var(--sa-body);
+}
+.table > tbody > tr:first-child > td { border-top: 0; }
+.table > tbody > tr > td:first-child {
+  font-weight: 600;
+  color: var(--sa-ink);
+}
+.table-hover > tbody > tr:hover,
+.table-hover > tbody > tr:hover > td {
+  background: var(--sa-navy-050);
+}
+.table > tbody > tr.active > td,
+.table > tbody > tr > td.active {
+  background: var(--sa-orange-050);
+}
+
+/* Bootstrap 3's contextual cell classes (used by reviews for the rating and
+   by a few status columns). Retinted to the palette and given a coloured
+   value rather than a solid block of pastel. */
+.table > tbody > tr > td.success,
+.table > tbody > tr:hover > td.success {
+  background: var(--sa-success-bg);
+  color: var(--sa-success);
+  font-weight: 700;
+}
+.table > tbody > tr > td.warning,
+.table > tbody > tr:hover > td.warning {
+  background: var(--sa-warning-bg);
+  color: var(--sa-warning);
+  font-weight: 700;
+}
+.table > tbody > tr > td.danger,
+.table > tbody > tr:hover > td.danger {
+  background: var(--sa-danger-bg);
+  color: var(--sa-danger);
+  font-weight: 700;
+}
+.table > tbody > tr > td.info,
+.table > tbody > tr:hover > td.info {
+  background: var(--sa-info-bg);
+  color: var(--sa-info);
+  font-weight: 700;
+}
+
+/* Bare controls dropped straight into a cell — several views use a plain
+   <select> with no .form-control. */
+.table td select,
+.table td input[type="text"],
+.table td input[type="number"] {
+  height: 34px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-sm);
+  background: var(--sa-white);
+  color: var(--sa-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.table td select:focus,
+.table td input:focus {
+  border-color: var(--sa-orange);
+  box-shadow: 0 0 0 3px var(--sa-orange-050);
+  outline: 0;
+}
+.table img {
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-line);
+  object-fit: cover;
+}
+
+/* Long free-text cells (messages, addresses) must not stretch the row. */
+.sa-cell-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 340px;
+}
+.sa-cell-nowrap { white-space: nowrap; }
+.sa-cell-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Two-line identity cell: name on top, the quieter contact detail beneath. */
+.sa-cell-name {
+  display: block;
+  font-weight: 600;
+  color: var(--sa-ink);
+  white-space: nowrap;
+}
+.sa-cell-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--sa-muted);
+  white-space: nowrap;
+}
+.sa-cell-thumb {
+  display: block;
+  margin-top: 8px;
+  height: 56px;
+  width: auto;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-line);
+}
+
+/* Fixed-size row thumbnail, with a placeholder when there is no image, so the
+   column keeps its width whether or not a record has artwork. */
+.sa-list-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 42px;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-line);
+  object-fit: cover;
+  background: var(--sa-surface);
+}
+.sa-list-thumb--empty { color: var(--sa-navy-100); font-size: 15px; }
+
+/* Current-image preview under a file input. */
+.sa-thumb-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  background: var(--sa-surface);
+  font-size: 12.5px;
+}
+.sa-thumb-preview img {
+  height: 54px;
+  width: auto;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-line);
+}
+/* A link that is really an email or phone number. */
+.sa-cell-link { color: var(--sa-navy-700); font-weight: 500; }
+.sa-cell-link:hover { color: var(--sa-orange); }
+
+/* Origin → destination pair, the core fact of a moving booking. */
+.sa-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--sa-ink);
+}
+.sa-route .fa { color: var(--sa-orange); font-size: 12px; }
+.sa-route-to { color: var(--sa-navy-700); }
+
+/* Row actions — the old views used bare `fa-2x` glyph links, which gave no
+   hit target and no affordance. These are proper 32px icon buttons. */
+.table td .fa-pencil,
+.table td .fa-trash,
+.table td .fa-eye,
+.sa-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-line);
+  background: var(--sa-white);
+  color: var(--sa-muted);
+  font-size: 13px !important;
+  line-height: 1;
+  transition: all .15s var(--sa-ease);
+}
+.table td a:hover .fa-pencil,
+.table td .fa-pencil:hover,
+.sa-row-btn:hover {
+  border-color: var(--sa-navy);
+  background: var(--sa-navy);
+  color: var(--sa-white);
+}
+.table td a:hover .fa-trash,
+.table td .fa-trash:hover,
+.sa-row-btn--danger:hover {
+  border-color: var(--sa-danger);
+  background: var(--sa-danger);
+  color: var(--sa-white);
+}
+.sa-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Empty state — far better than a table with a blank body. */
+.sa-empty {
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--sa-muted);
+}
+.sa-empty .fa {
+  font-size: 34px;
+  color: var(--sa-navy-100);
+  margin-bottom: 14px;
+}
+.sa-empty h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+.sa-empty p { margin: 0; font-size: 13.5px; }
+
+
+/* 10. Forms ================================================================
+   ------------------------------------------------------------------------ */
+label,
+.control-label {
+  display: inline-block;
+  margin-bottom: 7px;
+  font-family: var(--sa-font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sa-ink);
+  letter-spacing: -.005em;
+}
+label u { text-decoration: none; }
+
+.form-group { margin-bottom: 18px; }
+
+.form-control {
+  height: 42px;
+  padding: 9px 14px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  background: var(--sa-white);
+  box-shadow: none;
+  font-size: 14px;
+  color: var(--sa-ink);
+  transition: border-color .15s var(--sa-ease), box-shadow .15s var(--sa-ease);
+}
+textarea.form-control { height: auto; min-height: 110px; }
+select.form-control { padding-right: 34px; }
+.form-control::placeholder { color: var(--sa-faint); }
+.form-control:focus {
+  border-color: var(--sa-orange);
+  box-shadow: 0 0 0 3px var(--sa-orange-050);
+  outline: 0;
+}
+.form-control[disabled],
+.form-control[readonly],
+fieldset[disabled] .form-control {
+  background: var(--sa-surface);
+  color: var(--sa-muted);
+  cursor: not-allowed;
+}
+
+/* Angular validation states, wired to ng-invalid on touched controls. */
+.form-control.ng-invalid.ng-touched,
+.form-control.ng-invalid.ng-dirty {
+  border-color: var(--sa-danger);
+}
+.form-control.ng-invalid.ng-touched:focus,
+.form-control.ng-invalid.ng-dirty:focus {
+  box-shadow: 0 0 0 3px var(--sa-danger-bg);
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px dashed var(--sa-navy-100);
+  border-radius: var(--sa-radius);
+  background: var(--sa-navy-050);
+  font-size: 13px;
+  color: var(--sa-muted);
+  cursor: pointer;
+  transition: all .15s var(--sa-ease);
+}
+input[type="file"]:hover {
+  border-color: var(--sa-orange);
+  background: var(--sa-orange-050);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sa-orange);
+  vertical-align: middle;
+}
+
+.help-block {
+  margin-top: 6px;
+  font-size: 12px !important;
+  color: var(--sa-muted);
+  line-height: 1.5;
+}
+
+/* Checkbox with its label as one hit target, rather than a bare box beside
+   a caption in a separate grid column. */
+.sa-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  background: var(--sa-surface);
+  font-weight: 500;
+  color: var(--sa-body);
+  cursor: pointer;
+  transition: border-color .15s var(--sa-ease), background .15s var(--sa-ease);
+}
+.sa-check:hover { border-color: var(--sa-navy-100); background: var(--sa-navy-050); }
+.sa-check input { flex: 0 0 auto; margin: 0; }
+.sa-check span { font-size: 13.5px; }
+
+.input-group-addon {
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  color: var(--sa-muted);
+  font-size: 13px;
+  padding: 6px 14px;
+}
+.input-group-addon.warning { background: var(--sa-orange); border-color: var(--sa-orange); color: var(--sa-white); font-weight: 700; }
+.input-group-addon.info    { background: var(--sa-info-bg); border-color: var(--sa-info-bg); color: var(--sa-info); font-weight: 700; }
+
+/* The module forms lay labels and fields out in .col-sm-2 / .col-sm-10 pairs
+   with no vertical rhythm. Give those pairs consistent spacing. */
+form [class*="col-sm-"] > label { margin-top: 10px; }
+form .col-sm-2,
+form .col-sm-10,
+form .col-sm-3,
+form .col-sm-4,
+form .col-sm-6 { margin-bottom: 12px; }
+
+/* Form actions row. */
+.sa-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  margin-top: 8px;
+  border-top: 1px solid var(--sa-line);
+}
+
+
+/* 11. Buttons ==============================================================
+   Orange is the commit action, matching the CTA colour on the public site.
+   Navy is the secondary/structural action. .btn-info is remapped because the
+   existing views use it for Save.
+   ------------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--sa-radius);
+  font-family: var(--sa-font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.005em;
+  box-shadow: none;
+  transition: all .15s var(--sa-ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn u { text-decoration: none; }
+.btn .fa { font-size: 13px; }
+
+.btn-primary,
+.btn-info {
+  background: var(--sa-orange);
+  border-color: var(--sa-orange);
+  color: var(--sa-white);
+  box-shadow: 0 1px 2px rgba(240, 96, 12, .28);
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.btn-info:hover, .btn-info:focus, .btn-info:active,
+.btn-primary.active, .btn-info.active,
+.open > .dropdown-toggle.btn-primary,
+.open > .dropdown-toggle.btn-info {
+  background: var(--sa-orange-700);
+  border-color: var(--sa-orange-700);
+  color: var(--sa-white);
+  box-shadow: 0 4px 12px rgba(240, 96, 12, .3);
+}
+
+.btn-default {
+  background: var(--sa-white);
+  border-color: var(--sa-line);
+  color: var(--sa-ink);
+}
+.btn-default:hover, .btn-default:focus, .btn-default:active,
+.open > .dropdown-toggle.btn-default {
+  background: var(--sa-navy-050);
+  border-color: var(--sa-navy-100);
+  color: var(--sa-navy);
+}
+
+.sa-btn-navy,
+.btn-navy {
+  background: var(--sa-navy);
+  border-color: var(--sa-navy);
+  color: var(--sa-white);
+}
+.sa-btn-navy:hover, .btn-navy:hover,
+.sa-btn-navy:focus, .btn-navy:focus {
+  background: var(--sa-navy-800);
+  border-color: var(--sa-navy-800);
+  color: var(--sa-white);
+}
+
+.btn-success { background: var(--sa-success); border-color: var(--sa-success); color: var(--sa-white); }
+.btn-success:hover, .btn-success:focus { background: #127a4a; border-color: #127a4a; color: var(--sa-white); }
+.btn-danger  { background: var(--sa-danger);  border-color: var(--sa-danger);  color: var(--sa-white); }
+.btn-danger:hover, .btn-danger:focus { background: #b8241a; border-color: #b8241a; color: var(--sa-white); }
+.btn-warning { background: var(--sa-warning); border-color: var(--sa-warning); color: var(--sa-white); }
+.btn-warning:hover, .btn-warning:focus { background: #9a6519; border-color: #9a6519; color: var(--sa-white); }
+.btn-link { color: var(--sa-navy-700); height: auto; padding: 0; }
+.btn-link:hover { color: var(--sa-orange); }
+
+.btn-sm, .btn-xs {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: var(--sa-radius-sm);
+}
+.btn-xs { height: 30px; padding: 0 10px; font-size: 12px; }
+.btn-lg { height: 48px; padding: 0 24px; font-size: 15px; }
+.btn-block { display: flex; width: 100%; }
+
+.btn[disabled],
+.btn.disabled,
+fieldset[disabled] .btn {
+  opacity: .5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn[disabled]:active { transform: none; }
+
+/* The round mobile action buttons from custom.css. */
+.btn-mobile {
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+
+/* 12. Labels, badges, alerts ===============================================
+   ------------------------------------------------------------------------ */
+.label,
+.sa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--sa-radius-pill);
+  font-family: var(--sa-font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.label-default, .sa-badge--muted   { background: var(--sa-navy-050);   color: var(--sa-muted); }
+.label-primary, .sa-badge--navy    { background: var(--sa-navy-050);   color: var(--sa-navy); }
+.label-success, .sa-badge--success { background: var(--sa-success-bg); color: var(--sa-success); }
+.label-info,    .sa-badge--info    { background: var(--sa-info-bg);    color: var(--sa-info); }
+.label-warning, .sa-badge--warning { background: var(--sa-warning-bg); color: var(--sa-warning); }
+.label-danger,  .sa-badge--danger  { background: var(--sa-danger-bg);  color: var(--sa-danger); }
+.sa-badge--accent { background: var(--sa-orange-050); color: var(--sa-orange-700); }
+
+/* Dot prefix for status pills. */
+.sa-badge--dot:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.alert {
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--sa-radius);
+  font-size: 13.5px;
+  box-shadow: none;
+}
+.alert-info    { background: var(--sa-info-bg);    border-color: #cfe1fa; color: #0d4f9e; }
+.alert-success { background: var(--sa-success-bg); border-color: #c4e8d5; color: #0f6b41; }
+.alert-warning { background: var(--sa-warning-bg); border-color: #f2e0b8; color: #8a5c14; }
+.alert-danger  { background: var(--sa-danger-bg);  border-color: #f8cfcb; color: #a3211a; }
+
+
+/* 13. Pagination ===========================================================
+   ------------------------------------------------------------------------ */
+.pagination {
+  display: inline-flex;
+  gap: 6px;
+  margin: 18px 0 0;
+  border-radius: 0;
+}
+.pagination > li { display: inline-flex; }
+.pagination > li > a,
+.pagination > li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-sm) !important;
+  background: var(--sa-white);
+  color: var(--sa-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all .15s var(--sa-ease);
+}
+.pagination > li > a:hover,
+.pagination > li > a:focus {
+  background: var(--sa-navy-050);
+  border-color: var(--sa-navy-100);
+  color: var(--sa-navy);
+}
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span {
+  background: var(--sa-orange);
+  border-color: var(--sa-orange);
+  color: var(--sa-white);
+}
+.pagination > .disabled > a,
+.pagination > .disabled > span {
+  background: var(--sa-surface);
+  border-color: var(--sa-line);
+  color: var(--sa-faint);
+  cursor: not-allowed;
+}
+
+
+/* 14. Modals + dropdowns ===================================================
+   ------------------------------------------------------------------------ */
+.modal { background: rgba(16, 24, 43, .55); }
+.modal-backdrop { background: rgba(16, 24, 43, .55); }
+.modal-backdrop.in { opacity: 1; }
+.modal-content {
+  border: 0;
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow-lg);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--sa-line);
+}
+.modal-title {
+  font-family: var(--sa-font-head);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--sa-line);
+  background: var(--sa-surface);
+}
+.modal-footer:empty { display: none; }
+.modal-header .close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sa-radius-sm);
+  opacity: .6;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--sa-muted);
+  text-shadow: none;
+  transition: all .15s var(--sa-ease);
+}
+.modal-header .close:hover {
+  opacity: 1;
+  background: var(--sa-danger-bg);
+  color: var(--sa-danger);
+}
+
+.dropdown-menu {
+  min-width: 208px;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  box-shadow: var(--sa-shadow);
+  background: var(--sa-white);
+}
+.dropdown-menu > li > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--sa-radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sa-body);
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: var(--sa-navy-050);
+  color: var(--sa-navy);
+}
+.dropdown-menu > li > a .fa {
+  width: 16px;
+  text-align: center;
+  color: var(--sa-faint);
+}
+.dropdown-menu > li > a:hover .fa { color: var(--sa-navy); }
+.dropdown-menu .divider {
+  margin: 6px 4px;
+  background: var(--sa-line);
+}
+.sa-menu-head {
+  padding: 10px 12px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sa-faint);
+}
+.sa-menu-danger > a { color: var(--sa-danger) !important; }
+.sa-menu-danger > a .fa { color: var(--sa-danger) !important; }
+.sa-menu-danger > a:hover { background: var(--sa-danger-bg) !important; }
+
+/* Bootstrap 3 tooltips/popovers, brought in line. */
+.tooltip-inner {
+  padding: 7px 11px;
+  border-radius: var(--sa-radius-sm);
+  background: var(--sa-ink);
+  font-size: 12px;
+}
+.tooltip.top .tooltip-arrow { border-top-color: var(--sa-ink); }
+.tooltip.bottom .tooltip-arrow { border-bottom-color: var(--sa-ink); }
+
+
+/* 15. Editor + pickers =====================================================
+   ------------------------------------------------------------------------ */
+.note-editor,
+.note-frame {
+  border: 1px solid var(--sa-line) !important;
+  border-radius: var(--sa-radius) !important;
+  overflow: hidden;
+}
+.note-toolbar,
+.note-editor .panel-heading {
+  background: var(--sa-surface) !important;
+  border-bottom: 1px solid var(--sa-line) !important;
+  padding: 8px 10px !important;
+}
+.note-editor .note-editable {
+  padding: 16px !important;
+  font-family: var(--sa-font-body);
+  font-size: 14px;
+  color: var(--sa-body);
+}
+.note-toolbar .btn {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  background: var(--sa-white);
+  border-color: var(--sa-line);
+  color: var(--sa-body);
+}
+.note-toolbar .btn:hover { background: var(--sa-navy-050); color: var(--sa-navy); }
+.note-statusbar { background: var(--sa-surface) !important; border-top: 1px solid var(--sa-line) !important; }
+
+.bootstrap-datetimepicker-widget,
+.datepicker,
+.ui-timepicker-list {
+  border-radius: var(--sa-radius) !important;
+  border: 1px solid var(--sa-line) !important;
+  box-shadow: var(--sa-shadow) !important;
+}
+.bootstrap-datetimepicker-widget td.active,
+.datepicker table tr td.active {
+  background: var(--sa-orange) !important;
+  background-image: none !important;
+  color: var(--sa-white) !important;
+}
+
+
+/* 16. Gallery grid =========================================================
+   ------------------------------------------------------------------------ */
+/* Uniform tiles regardless of how tall each photo is — the old markup used
+   Bootstrap columns with a fixed 240px height, so short images left holes. */
+.sa-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.gallery_delete {
+  position: relative;
+  padding: 8px;
+  background: var(--sa-white);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius);
+  box-shadow: var(--sa-shadow-xs);
+  transition: all .16s var(--sa-ease);
+}
+.gallery_delete:hover {
+  border-color: var(--sa-navy-100);
+  box-shadow: var(--sa-shadow);
+  transform: translateY(-2px);
+}
+.gallery_delete img {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--sa-radius-sm);
+  background: var(--sa-surface);
+}
+.gallery_delete label {
+  display: block;
+  margin: 8px 2px 2px;
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--sa-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery_delete .delete {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(217, 45, 32, .94);
+  color: var(--sa-white);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity .15s var(--sa-ease);
+}
+.gallery_delete:hover .delete,
+.gallery_delete .delete:focus-visible { opacity: 1; }
+
+/* A select with an adjacent "add" button. */
+.sa-select-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sa-select-add .form-control { flex: 1 1 auto; }
+.sa-select-add .sa-icon-btn { flex: 0 0 auto; height: 42px; width: 42px; padding: 0; }
+
+.list-group-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.list-group-horizontal .list-group-item {
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-pill) !important;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sa-body);
+  background: var(--sa-white);
+}
+.list-group-horizontal .list-group-item:hover {
+  border-color: var(--sa-orange);
+  background: var(--sa-orange-050);
+  color: var(--sa-orange-700);
+}
+
+
+/* 17. Login screen =========================================================
+   Standalone page, no app shell. Split layout: brand panel on the left,
+   form on the right, stacking to a single column on small screens.
+   ------------------------------------------------------------------------ */
+.sa-login {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+  background: var(--sa-white);
+}
+
+.sa-login-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px;
+  background: var(--sa-navy);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(240, 96, 12, .28) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(20, 49, 102, .9) 0%, transparent 55%),
+    linear-gradient(160deg, var(--sa-navy) 0%, var(--sa-navy-900) 100%);
+  color: rgba(255, 255, 255, .78);
+  overflow: hidden;
+}
+/* Faint grid, so the panel is not a flat block of navy. */
+.sa-login-brand:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+.sa-login-brand > * { position: relative; z-index: 1; }
+
+/* sewika-logo-reverse.png is already the white-ink variant — no filter. */
+.sa-login-logo img {
+  height: 46px;
+  width: auto;
+}
+.sa-login-pitch h1 {
+  margin: 0 0 14px;
+  font-family: var(--sa-font-head);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--sa-white);
+}
+.sa-login-pitch p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .7);
+}
+.sa-login-points {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.sa-login-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .82);
+}
+.sa-login-points .fa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: rgba(240, 96, 12, .22);
+  color: #ffb98c;
+  font-size: 12px;
+}
+.sa-login-foot {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .45);
+}
+
+.sa-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+.sa-login-form {
+  width: 100%;
+  max-width: 392px;
+}
+.sa-login-mark {
+  display: none;
+  margin-bottom: 26px;
+}
+.sa-login-mark img { height: 42px; width: auto; }
+.sa-login-form h2 {
+  margin: 0 0 6px;
+  font-family: var(--sa-font-head);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: var(--sa-ink);
+}
+.sa-login-form .sa-login-sub {
+  margin: 0 0 26px;
+  font-size: 14px;
+  color: var(--sa-muted);
+}
+.sa-login-form .form-group { margin-bottom: 16px; }
+.sa-login-form .form-control { height: 46px; }
+
+/* Password field with a reveal toggle. */
+.sa-field-wrap { position: relative; }
+.sa-field-wrap .form-control { padding-right: 44px; }
+.sa-reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--sa-radius-sm);
+  background: transparent;
+  color: var(--sa-faint);
+  cursor: pointer;
+  transition: all .15s var(--sa-ease);
+}
+.sa-reveal:hover { background: var(--sa-navy-050); color: var(--sa-navy); }
+
+.sa-login-form .btn {
+  height: 48px;
+  font-size: 15px;
+  margin-top: 6px;
+}
+.sa-login-note {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sa-line);
+  font-size: 12.5px;
+  color: var(--sa-muted);
+  text-align: center;
+}
+
+
+/* 18. Utilities ============================================================
+   ------------------------------------------------------------------------ */
+.sa-stack   { display: flex; flex-direction: column; gap: 16px; }
+.sa-row     { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sa-row-end { display: flex; align-items: center; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.sa-grow    { flex: 1 1 auto; min-width: 0; }
+.sa-muted   { color: var(--sa-muted) !important; }
+.sa-ink     { color: var(--sa-ink) !important; }
+.sa-accent  { color: var(--sa-orange) !important; }
+.sa-mt-0    { margin-top: 0 !important; }
+.sa-mb-0    { margin-bottom: 0 !important; }
+.sa-mb-16   { margin-bottom: 16px !important; }
+.sa-mb-24   { margin-bottom: 24px !important; }
+
+.img-responsive { border-radius: var(--sa-radius-sm); }
+
+/* The upload spinner GIFs sit awkwardly inline; centre and size them. */
+#webprogress img { height: 28px; width: auto; }
+
+/* The old views scatter <br> for spacing. Neutralise consecutive ones so the
+   new rhythm holds. */
+br + br { display: none; }
+
+
+/* 19. Responsive ===========================================================
+   Matched to the breakpoints hoe.js actually enforces in Handlelpanel():
+     >1024px  desktop — full rail, collapsible to icons
+     768-1024 tablet  — hoe.js forces .hoe-minimized-lpanel, so: icon rail
+     <768px   phone   — off-canvas drawer, closed state is .hoe-hide-lpanel
+   ------------------------------------------------------------------------ */
+@media (max-width: 1199px) {
+  .sa-head-search input { width: 190px; }
+}
+
+@media (max-width: 1024px) {
+  .sa-head-search { display: none; }
+  .inner-content,
+  [ui-view] { padding: 20px 18px 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --sa-header-h: 58px; }
+
+  /* Drawer. hoe.css hides the panel outright at this width; slide it instead
+     so the open/close reads as one continuous movement. */
+  #hoeapp-wrapper[hoe-device-type="phone"] #hoe-left-panel,
+  #hoeapp-wrapper[hoe-device-type="phone"].hoe-hide-lpanel #hoe-left-panel,
+  #hoe-left-panel[hoe-position-type="absolute"] {
+    display: flex;
+    width: min(84vw, var(--sa-rail));
+    transform: translateX(0);
+    box-shadow: var(--sa-shadow-lg);
+    transition: transform .24s var(--sa-ease);
+    z-index: 1024;
+  }
+  #hoeapp-wrapper.hoe-hide-lpanel #hoe-left-panel,
+  #hoeapp-wrapper[hoe-device-type="phone"].hoe-hide-lpanel #hoe-left-panel {
+    transform: translateX(-102%);
+  }
+  #hoeapp-wrapper:not(.hoe-hide-lpanel) .sa-rail-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Collapsed-rail rules must not leak into the drawer. */
+  .hoe-minimized-lpanel #hoe-left-panel { width: min(84vw, var(--sa-rail)); }
+  .hoe-minimized-lpanel #hoe-left-panel .sa-profile,
+  .hoe-minimized-lpanel #hoe-left-panel .sa-rail-foot { display: block; }
+  .hoe-minimized-lpanel #hoe-left-panel .sa-nav-group-label {
+    opacity: 1;
+    height: auto;
+    margin: 0;
+  }
+  .hoe-minimized-lpanel #hoe-left-panel .panel-list > li > a {
+    padding: 10px 14px;
+    justify-content: flex-start;
+  }
+  .hoe-minimized-lpanel #hoe-left-panel .panel-list > li:hover > a {
+    width: auto;
+    padding-left: 14px;
+    box-shadow: none;
+    border-radius: var(--sa-radius);
+  }
+
+  #main-content,
+  #hoeapp-container #main-content,
+  .hoe-minimized-lpanel #main-content,
+  #hoeapp-container.hoe-minimized-lpanel #main-content,
+  #hoeapp-wrapper[hoe-device-type="phone"] #main-content {
+    margin-left: 0;
+  }
+
+  /* Header reads left to right: toggle, logo, then the account menu.
+     The toggle lives inside .hoe-right-header in the DOM, so it is pinned to
+     the header's left edge and the logo is inset to clear it — reordering the
+     two blocks with flex would drag the whole action group across with it. */
+  .sa-rail-toggle {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    z-index: 3;
+  }
+  .hoe-left-header,
+  #hoe-header.hoe-minimized-lpanel > .hoe-left-header,
+  #hoeapp-wrapper[hoe-device-type="phone"] .hoe-left-header {
+    position: relative;
+    float: left;
+    width: auto;
+    max-width: 58%;
+    padding: 0 8px 0 52px;
+    border-right: 0;
+    text-align: left;
+  }
+  .hoe-right-header,
+  #hoe-header.hoe-minimized-lpanel > .hoe-right-header,
+  #hoeapp-wrapper[hoe-device-type="phone"] .hoe-right-header {
+    position: static;
+    float: right;
+    width: auto;
+    margin-left: 0;
+    padding: 0 8px 0 0;
+  }
+  #hoe-header.hoe-minimized-lpanel .sa-brand-logo { display: block; }
+  #hoe-header.hoe-minimized-lpanel .sa-brand-mark { display: none; }
+  .sa-brand-logo { height: 26px; }
+
+  .sa-user-meta { display: none; }
+  .hoe-header-profile > .dropdown-toggle { padding: 0 4px !important; }
+  .hoe-right-header .right-navbar { gap: 4px; }
+  .sa-icon-btn span { display: none; }
+
+  .sa-page-head { flex-direction: column; align-items: stretch; }
+  .sa-page-actions > .btn { flex: 1; }
+  .well, .panel-body, .sa-card-body, .modal-body { padding: 18px; }
+  .sa-stat-grid { grid-template-columns: 1fr; gap: 14px; }
+  .table > thead > tr > th,
+  .table > tbody > tr > td { padding: 11px 12px; }
+  .sa-cell-clamp { max-width: 200px; }
+
+  .sa-login { grid-template-columns: 1fr; }
+  .sa-login-brand { display: none; }
+  .sa-login-mark { display: block; }
+  .sa-login-panel { padding: 32px 20px; align-items: flex-start; }
+}
+
+
+/* 20. Scrollbars, motion, print ============================================
+   ------------------------------------------------------------------------ */
+#hoe-left-panel::-webkit-scrollbar { width: 6px; }
+#hoe-left-panel::-webkit-scrollbar-track { background: transparent; }
+#hoe-left-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .16);
+  border-radius: 3px;
+}
+#hoe-left-panel::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .3); }
+
+.table-data::-webkit-scrollbar { height: 8px; }
+.table-data::-webkit-scrollbar-track { background: var(--sa-surface); }
+.table-data::-webkit-scrollbar-thumb {
+  background: var(--sa-navy-100);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  #hoe-header,
+  #hoe-left-panel,
+  .sa-page-actions,
+  .pagination,
+  .table_horizontal .input-group {
+    display: none !important;
+  }
+  #main-content,
+  #hoeapp-container #main-content { margin-left: 0 !important; }
+  #hoeapp-container { padding-top: 0 !important; }
+  body, #hoeapp-wrapper { background: #fff !important; }
+  .sa-card, .well, .panel, .table-data {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+}

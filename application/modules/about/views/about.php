@@ -15,7 +15,7 @@
       <!-- Left Text Content -->
       <div class="col-lg-6 mb-4 mb-lg-0">
 
-        <h3 class="about-title">Welcome to VP Max <span>Packers and Movers</span></h3>
+        <h3 class="about-title">Welcome to Sewika <span>Packers and Movers</span></h3>
         <p class="about-text">
           Our Packers and Movers come with the top quality packing inventories to efficiently pack your manage goods to insure total security and safety of particulars. People can hire reputed Packers and Movers completely equipped with ultramodern tools and ways.
           This gate has tried to cover all the registered Packers & carriers in the entire recesses and corners of metropolitan metropolises.
@@ -33,10 +33,10 @@
       <div class="col-lg-6">
         <div class="row g-3">
           <div class="col-6">
-            <img src="<?=base_url()?>assets/images/gallery/about1.webp" alt="Packing team" class="img-fluid rounded shadow-sm" loading="lazy">
+            <img src="<?=base_url()?>assets/images/aboutcompay.webp" alt="Packing team" class="img-fluid rounded shadow-sm" loading="lazy">
           </div>
           <div class="col-6">
-            <img src="<?=base_url()?>assets/images/gallery/about2.webp" alt="Moving truck" class="img-fluid rounded shadow-sm" loading="lazy">
+            <img src="<?=base_url()?>assets/images/stock/warehouse-racking.webp" alt="Moving truck" class="img-fluid rounded shadow-sm" loading="lazy">
           </div>
         </div>
       </div>

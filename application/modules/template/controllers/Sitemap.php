@@ -103,7 +103,9 @@ class Sitemap extends MX_Controller
 
     private function generate_sitemap_xml()
     {
-        $base_url = 'https://vpmaxpackersandmovers.com';
+        /* Canonical host for the sitemap. Taken from the company details block so
+           it follows the domain if that ever changes. */
+        $base_url = 'https://' . $this->comp['companydomain'];
 
         $cities = [
                 ['slug' => 'mumbai', 'state' => 'maharashtra'],

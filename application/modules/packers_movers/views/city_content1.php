@@ -24,16 +24,16 @@ if (strtolower($city) == "") {
    
    ";
 } else {
-   $htmlcontent = "<h3>VP Max Packers & Movers - The Best $city Packers and Movers</h3>
+   $htmlcontent = "<h3>Sewika Packers & Movers - The Best $city Packers and Movers</h3>
 
 
-<p>The excitement of moving to a new place settles in the cold harsh reality of packing, transporting, and unpacking. We offer the perfect relocation support in $city is VP Max Packers and Movers. Any shift or movement of the household, office shifting, car transportation or warehousing needs are all handled by us in a complete relocation manner customized to your needs. With several years of experience working with the latest technology and maintaining excellence in customer satisfaction, VP Max Packers & Movers stand as one of the foremost trusted Packers & Movers of $city.</p>";
+<p>The excitement of moving to a new place settles in the cold harsh reality of packing, transporting, and unpacking. We offer the perfect relocation support in $city is Sewika Packers and Movers. Any shift or movement of the household, office shifting, car transportation or warehousing needs are all handled by us in a complete relocation manner customized to your needs. With several years of experience working with the latest technology and maintaining excellence in customer satisfaction, Sewika Packers & Movers stand as one of the foremost trusted Packers & Movers of $city.</p>";
    $htmlcontent1 = "<h3>Our Major Service</h3>
 
 
 
 <h4>Home Relocation Services in $city</h4>
-<p>Relocating your home is not merely moving objects; it’s relocating memories and comfort. At VP Max Packers & Movers, your belongings are treated like ours. We pack, handle, and deliver your furniture, kitchen items, electronics, and personal belongings safely and in a timely manner.</p>
+<p>Relocating your home is not merely moving objects; it’s relocating memories and comfort. At Sewika Packers & Movers, your belongings are treated like ours. We pack, handle, and deliver your furniture, kitchen items, electronics, and personal belongings safely and in a timely manner.</p>
 
 
 <h4>Office Relocation Service</h4>
@@ -57,9 +57,9 @@ if (strtolower($city) == "") {
 <p>Temporary storage of your goods? Our clean, secure and climate-controlled warehousing facilities in $city provide short-term and Long-term storage with 24/7 security monitoring.</p>";
    $htmlcontent2 = '
 <div class="p-4 bg-light rounded shadow-sm">
-    <h4 class="mb-4 fw-bold text-dark">Advantage of Availing VP Max Packers & Movers in ' . $city . '</h4>
+    <h4 class="mb-4 fw-bold text-dark">Advantage of Availing Sewika Packers & Movers in ' . $city . '</h4>
     
-    <p class="mb-3">Selecting a good Packers & Movers firm can make all the difference. Below are some of the key advantages of hiring <strong>VP Max</strong>:</p>
+    <p class="mb-3">Selecting a good Packers & Movers firm can make all the difference. Below are some of the key advantages of hiring <strong>Sewika</strong>:</p>
 
     <ul class="list-unstyled">
         <li class="mb-4">
@@ -89,7 +89,7 @@ $htmlcontent3 = '
   <p>We take pride in reaching every corner and niche of ' . $city . ', both in metropolitan areas and far-flung suburbs. Be it a high-rise building, a bungalow, or an industrial complex — we’ve got you covered. Our well-entrenched logistics network throughout the city means we’re never far from your reach and ready to serve.</p>
 
   <h5 class="fw-bold text-dark mt-4">Our Mission and Values</h5>
-  <p>At VP Max Packers & Movers, our vision is centered around redefining the relocation experience with innovation, transparency, and commitment. We see a world where every move — big or small — is executed with excellence and care.</p>
+  <p>At Sewika Packers & Movers, our vision is centered around redefining the relocation experience with innovation, transparency, and commitment. We see a world where every move — big or small — is executed with excellence and care.</p>
   
   <ul class="list-unstyled ps-3">
     <li class="mb-2"><strong>Integrity:</strong> We deliver on our commitments and maintain honesty in our transactions.</li>
@@ -100,9 +100,9 @@ $htmlcontent3 = '
 ';
 $htmlcontent4 = '
   <h4 class="fw-bold text-dark">Final Thoughts</h4>
-  <p>In a city as vibrant as ' . $city . ', you need a relocation partner who knows the neighbourhood, respects your time, and treats your belongings with the highest care. VP Max Packers & Movers is not a common moving company — we are your relocation partners committed to bringing smiles one move at a time.</p>
+  <p>In a city as vibrant as ' . $city . ', you need a relocation partner who knows the neighbourhood, respects your time, and treats your belongings with the highest care. Sewika Packers & Movers is not a common moving company — we are your relocation partners committed to bringing smiles one move at a time.</p>
 
-  <p>Therefore, the next time you look for <strong>“best Packers & Movers in ' . $city . '”</strong>, keep in mind that VP Max is only a call away!</p>
+  <p>Therefore, the next time you look for <strong>“best Packers & Movers in ' . $city . '”</strong>, keep in mind that Sewika is only a call away!</p>
 ';
 
 }

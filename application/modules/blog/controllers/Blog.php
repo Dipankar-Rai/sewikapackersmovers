@@ -42,8 +42,8 @@ class Blog extends MX_Controller {
 
     $data['pagination'] = $this->pagination->create_links();
 
-    $data['title'] = "Official Blog of VP Max Packers and Movers India";
-    $data['description'] = "Latest blog of VP Max Packers and Movers";
+    $data['title'] = "Official Blog of Sewika Packers and Movers India";
+    $data['description'] = "Latest blog of Sewika Packers and Movers";
     $data['module'] = "blog";
     $data['view_file'] = "blog";
 

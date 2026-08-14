@@ -1,49 +1,79 @@
-<style>
-	.panel-list li ul li {
-		padding: 5px 20px 5px 20px;
-	}
-</style>
+<?php
+/**
+ * Admin shell — left navigation rail.
+ *
+ * The menu was a flat 11-item list. It is grouped here by what the item is
+ * for — enquiries first, since that is what the panel is opened for daily,
+ * then operations, then content. Grouping is presentational only; every
+ * href and route name is unchanged.
+ *
+ * Note: the <aside> previously carried an inline `height:50px; overflow:scroll`
+ * that clipped the whole menu to a single row. It is gone.
+ */
+$admin_name = $this->session->userdata('name');
+?>
 <div id="hoeapp-container" hoe-lpanel-effect="default">
-	<aside id="hoe-left-panel" hoe-position-type="absolute" style="height: 50px; overflow: scroll">
-		<div class="profile-box">
-			<div class="media">
-				<a class="pull-left" href="#/home" style="text-decoration: none">
-					<div class="media-body">
-						<h5 class="media-heading">
-							Welcome! <b style="color: #06f"><?= $this->session->userdata('name'); ?></b>
-						</h5>
-						<small style="color: #06f">Administrator</small>
-					</div>
-				</a>
-			</div>
+	<aside id="hoe-left-panel" hoe-position-type="absolute">
+
+		<div class="profile-box sa-profile">
+			<a href="#/home">
+				<span class="sa-profile-greet">Signed in</span>
+				<span class="sa-profile-name"><?= html_escape($admin_name ?: 'Administrator') ?></span>
+				<span class="sa-profile-role"><i class="fa fa-shield"></i> Administrator</span>
+			</a>
 		</div>
+
 		<ul class="nav panel-list">
 
-			<li><a accesskey="h" href="#/home"><i class="fa fa-dashboard"></i>
-					<span class="menu-text">Das<u><b>h</b></u>board
-					</span><span class="selected"></span></a>
-			</li>
-			<li class="sidepadding"><a accesskey="m" href="#/blog"><i class="fa fa-bullhorn"></i><span
-						class="menu-text">Blog</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/booking"><i class="fa fa-list"></i><span
-						class="menu-text">Bookings</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/contact"><i class="fa fa-list"></i><span
-						class="menu-text">Contacts</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/newsletter"><i class="fa fa-list"></i><span
-						class="menu-text">Newsletter</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/reviews"><i class="fa fa-photo"></i><span
-						class="menu-text">Reviews</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/city"><i class="fa fa-photo"></i><span
-						class="menu-text">City</span><span class="selected"></span></a></li>
+			<li class="sa-nav-group-label">Overview</li>
 
-			<li class="sidepadding"><a accesskey="m" href="#/offers"><i class="fa fa-bullhorn"></i><span
-						class="menu-text">Offers</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/ship_main"><i class="fa fa-truck"></i><span
+			<li><a accesskey="h" href="#/home"><i class="fa fa-th-large"></i><span
+						class="menu-text">Dashboard</span><span class="selected"></span></a></li>
+
+			<li class="sa-nav-group-label">Enquiries</li>
+
+			<li class="sidepadding"><a href="#/booking"><i class="fa fa-calendar-check-o"></i><span
+						class="menu-text">Bookings</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/contact"><i class="fa fa-envelope-o"></i><span
+						class="menu-text">Contacts</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/newsletter"><i class="fa fa-paper-plane-o"></i><span
+						class="menu-text">Newsletter</span><span class="selected"></span></a></li>
+
+			<li class="sa-nav-group-label">Operations</li>
+
+			<li class="sidepadding"><a href="#/ship_main"><i class="fa fa-truck"></i><span
 						class="menu-text">Shipment Orders</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/ship_tracking"><i class="fa fa-arrows-alt"></i><span
+			<li class="sidepadding"><a href="#/ship_tracking"><i class="fa fa-location-arrow"></i><span
 						class="menu-text">Shipment Tracking</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a accesskey="m" href="#/gallery"><i class="fa fa-photo"></i><span
+
+			<li class="sa-nav-group-label">Content</li>
+
+			<li class="sidepadding"><a href="#/blog"><i class="fa fa-newspaper-o"></i><span
+						class="menu-text">Blog</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/reviews"><i class="fa fa-star-o"></i><span
+						class="menu-text">Reviews</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/offers"><i class="fa fa-tags"></i><span
+						class="menu-text">Offers</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/gallery"><i class="fa fa-picture-o"></i><span
 						class="menu-text">Gallery</span><span class="selected"></span></a></li>
+			<li class="sidepadding"><a href="#/city"><i class="fa fa-map-o"></i><span
+						class="menu-text">Cities</span><span class="selected"></span></a></li>
+
+			<li class="sa-nav-group-label">System</li>
+
+			<li class="sidepadding"><a href="#/logs"><i class="fa fa-history"></i><span
+						class="menu-text">Activity Logs</span><span class="selected"></span></a></li>
 		</ul>
+
+		<div class="sa-rail-foot">
+			<a href="<?= base_url() ?>" target="_blank" rel="noopener">
+				<i class="fa fa-external-link"></i> View live site
+			</a>
+			<span class="sa-rail-version">Sewika Packers and Movers</span>
+		</div>
 	</aside>
+
+	<?php /* Scrim behind the off-canvas drawer on phones. Inert on wider screens. */ ?>
+	<div class="sa-rail-scrim" hidden></div>
+
 	<section id="main-content">

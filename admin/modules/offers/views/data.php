@@ -1,45 +1,72 @@
- <div class="col-sm-5">
-    <div class="table_horizontal">
-		<div class="input-group custom_addon">
-            <div class="input-group-addon"  style="box-shadow:none; -webkit-box-shadow:none;"><i class="fa fa-search"></i></div>
-				<input type="text" ng-model="search_text" placeholder="Search here...">
-			</div>
+<?php
+/**
+ * Offers list. Included by form.php.
+ *
+ * As with blog and city, the image cell was a <td> wrapped in a grid <div>,
+ * which is invalid inside <tr>; and .table was nested inside .table-responsive
+ * that itself carried .table, so the grid classes fought each other.
+ */
+?>
+<div class="sa-card">
+	<div class="sa-card-head">
+		<div class="input-group custom_addon sa-mb-0">
+			<div class="input-group-addon"><i class="fa fa-search"></i></div>
+			<input type="text" ng-model="search_text" placeholder="Search offers…">
 		</div>
-		<div class="table-data">
-			<div class="table table-responsive">
-			<table class="table table-hover">
-				<thead>
-					<tr class="active">
-						<th>Title</th>
-						<th>End Date</th>
-                        <th>Image</th>
-						<th style="width:85px">Action</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr dir-paginate="y in datadb | filter: search_text | itemsPerPage: 6" >
-						<td>{{y.title}}</td>
-						<td>{{y.end_date}}</td>
-						<div class="col-sm-3" ng-show="x.image" >
-							<td class="img-responsive"class="text-center">
-        						<img ng-if="y.image" ng-src="<?=base_url()?>assets/uploads/offers/thumb/{{y.image}}" style="height: 50px" >
-        						<img ng-if="!y.image"  style="height: 50px" ng-src="<?=base_url()?>assets/uploads/images.jpg">
-    						</td>
-						</div>
-<!--<td>{{y.status}}</td> -->
-						<td>
-						  <a href="javascript:void(0)" ng-click="update_call(y)" data-toggle="modal" data-target=".bs-example-modal-sm">
-    						<span class="fa fa-pencil fa-2x"></span>
-    						</a>
-    						&nbsp;&nbsp;&nbsp;<a href="javascript:void(0)" ng-click="delete_data(y.id)">
-    						<span class="fa fa-trash"></span></a>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-			</div>
-        </div>
-        <div class="col-sm-12">
-            <dir-pagination-controls boundary-links="true" on-page-change="pageChangeHandler(newPageNumber)" template-url="app/pagination"></dir-pagination-controls>
-        </div>
-   </div>
+		<span class="sa-badge sa-badge--muted" ng-if="datadb.length">{{datadb.length}} offers</span>
+	</div>
+
+	<div class="table-data" ng-if="datadb.length">
+		<table class="table table-hover">
+			<thead>
+				<tr class="active">
+					<th style="width:70px">Image</th>
+					<th>Title</th>
+					<th class="sa-cell-nowrap">Ends</th>
+					<th class="sa-cell-nowrap" style="width:96px">Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr dir-paginate="y in datadb | filter: search_text | itemsPerPage: 8" pagination-id="offers">
+
+					<td>
+						<img ng-if="y.image" class="sa-list-thumb"
+							 ng-src="<?= base_url() ?>assets/uploads/offers/thumb/{{y.image}}" alt="">
+						<span ng-if="!y.image" class="sa-list-thumb sa-list-thumb--empty">
+							<i class="fa fa-tags"></i>
+						</span>
+					</td>
+
+					<td><span class="sa-cell-clamp">{{y.title}}</span></td>
+
+					<td class="sa-cell-nowrap sa-muted">{{y.end_date || '—'}}</td>
+
+					<td class="sa-cell-nowrap">
+						<span class="sa-row-actions">
+							<a href="javascript:void(0)" class="sa-row-btn" title="Edit offer"
+							   ng-click="update_call(y)" data-toggle="modal" data-target=".bs-example-modal-sm">
+								<i class="fa fa-pencil"></i>
+							</a>
+							<a href="javascript:void(0)" class="sa-row-btn sa-row-btn--danger" title="Delete offer"
+							   ng-click="delete_data(y.id)">
+								<i class="fa fa-trash"></i>
+							</a>
+						</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="sa-empty" ng-if="!datadb.length">
+		<i class="fa fa-tags"></i>
+		<h4>No offers running</h4>
+		<p>Publish an offer to show a promotion on the website.</p>
+	</div>
+
+	<div class="sa-card-foot" ng-if="datadb.length">
+		<dir-pagination-controls boundary-links="true" pagination-id="offers"
+								 on-page-change="pageChangeHandler(newPageNumber)"
+								 template-url="app/pagination"></dir-pagination-controls>
+	</div>
+</div>

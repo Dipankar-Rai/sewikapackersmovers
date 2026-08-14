@@ -23,7 +23,7 @@
 |
 */
 // LOCAL DEVELOPMENT. Set this to the live domain before deploying.
-$config['base_url'] = 'http://localhost/courier/';
+$config['base_url'] = 'http://localhost/sewikapackersmovers/';
 
 /*
 |--------------------------------------------------------------------------
@@ -35,7 +35,7 @@ $config['base_url'] = 'http://localhost/courier/';
 | variable so that it is blank.
 |
 */
-$config['index_page'] = '';
+$config['index_page'] = 'index.php';
 
 /*
 |--------------------------------------------------------------------------

@@ -19,7 +19,7 @@
 
                     <p>When you decide to shift, whether you’re shifting within the city or to a new location in a different state, searching for the best domestic service in <?= $city ?> can make all the difference between a difficult experience and a seamless, efficient move. Shifting is more than just moving items; it’s about moving your experiences, sentiments, and ease to a new place.</p>
 
-                    <p>At VP Max Packers and Movers, we understand that each move carries its own set of difficulties, from the worry of destruction to your precious possessions to additional hidden charges and the emotional stress of departing from a comfortable environment. That’s why our goal is to transform the shifting journey through expertise, honesty, and real care.</p>
+                    <p>At Sewika Packers and Movers, we understand that each move carries its own set of difficulties, from the worry of destruction to your precious possessions to additional hidden charges and the emotional stress of departing from a comfortable environment. That’s why our goal is to transform the shifting journey through expertise, honesty, and real care.</p>
 
                     <p>As a trustworthy name in the industry, we are proud of being known as the best domestic service in <?= $city ?>, continually providing security and effective service. Whether you’re seeking the top domestic service in <?= $city ?> near me or simply searching for a company that handles your belongings like their own. Our moving company is here to transform every shift into a hassle-free, organized experience.</p>
 
@@ -90,7 +90,7 @@
                             <div class="col-md-4">
                                 <div class="card h-100 shadow-sm border-0">
                                     <div class="card-body">
-                                        <p class="card-text">“VP Max Packers and Movers turned a stressful move into a smooth, hassle-free experience. Their crew came early, wrapped everything with care, and shipped in advance of the timetable. Truly the best domestic service in <?= $city ?>, highly recommended!”</p>
+                                        <p class="card-text">“Sewika Packers and Movers turned a stressful move into a smooth, hassle-free experience. Their crew came early, wrapped everything with care, and shipped in advance of the timetable. Truly the best domestic service in <?= $city ?>, highly recommended!”</p>
                                         <span class="mt-3 mb-0 text-end text-muted">– Radhika M., Kalyani Nagar</span>
                                     </div>
                                 </div>
@@ -99,7 +99,7 @@
                             <div class="col-md-4">
                                 <div class="card h-100 shadow-sm border-0">
                                     <div class="card-body">
-                                        <p class="card-text">“I looked for ‘top domestic service in <?= $city ?> near me’ and discovered VP Max. I’m so pleased I did. The cost was reasonable, the employees were polite, and they even reassembled my things without objections. Bravo!”</p>
+                                        <p class="card-text">“I looked for ‘top domestic service in <?= $city ?> near me’ and discovered Sewika. I’m so pleased I did. The cost was reasonable, the employees were polite, and they even reassembled my things without objections. Bravo!”</p>
                                         <span class="mt-3 mb-0 text-end text-muted">– Sameer P., Wakad</span>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
                             <div class="col-md-4">
                                 <div class="card h-100 shadow-sm border-0">
                                     <div class="card-body">
-                                        <p class="card-text">“In the past, I had a bad interaction with a mover who damaged my glass. But with VP Max, I was not worried at all. Their care to detail, secure packaging, and insurance coverage choice gave me assurance. I’ll appoint them again.”</p>
+                                        <p class="card-text">“In the past, I had a bad interaction with a mover who damaged my glass. But with Sewika, I was not worried at all. Their care to detail, secure packaging, and insurance coverage choice gave me assurance. I’ll appoint them again.”</p>
                                         <span class="mt-3 mb-0 text-end text-muted">– Neha S., Viman Nagar</span>
                                     </div>
                                 </div>
@@ -127,11 +127,11 @@
 
                     <h5 class="fw-bold mt-4 red-color">Final Words</h5>
 
-                    <p>Shifting doesn’t have to be a reason for worry or confusion, not when you have the right partner by your side. With the right moving partner, relocating is a breeze. VP Max Packers and Movers makes shifting easy, efficient, and hassle-free. Our mission is clear: to turn the difficulties of shifting into a trip of comfort, faith, and complete satisfaction.</p>
+                    <p>Shifting doesn’t have to be a reason for worry or confusion, not when you have the right partner by your side. With the right moving partner, relocating is a breeze. Sewika Packers and Movers makes shifting easy, efficient, and hassle-free. Our mission is clear: to turn the difficulties of shifting into a trip of comfort, faith, and complete satisfaction.</p>
 
                     <p>Whether you’re thinking about a short-distance house move inside <?= $city ?> or getting ready for an interstate shift, our crew guarantees every step is handled with precision, care, and honesty. As the best domestic service in <?= $city ?>, we blend professional handling, advanced packing techniques, and punctual shipping to make your move effortless. And if you’re looking for the top domestic service in <?= $city ?> near me, look no further; we stand ready to serve with exceptional expertise and trust.</p>
 
-                    <p>Why wait, then? Today, start down the path to a stress-free move. To find out why thousands of happy clients depend on VP Max Packers and Movers for all of their domestic moving needs, get your free quotation right now. Let our feedback, open pricing, and devoted crews prove that shifting can be easy, safe, and even satisfying when handled by our way.</p>
+                    <p>Why wait, then? Today, start down the path to a stress-free move. To find out why thousands of happy clients depend on Sewika Packers and Movers for all of their domestic moving needs, get your free quotation right now. Let our feedback, open pricing, and devoted crews prove that shifting can be easy, safe, and even satisfying when handled by our way.</p>
                 </div>
             </div>
         </div>

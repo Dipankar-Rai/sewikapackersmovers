@@ -17,7 +17,7 @@
           <p>Packers and Carriers have the moxie in offering Packaging services to our guests in theindia.These also include shifting services of thegoods.The door- to- door services include picking up goods from the office and safely delivering them to the destination address. <br>This process is rigorously conducted under the operation of people of our experts platoon. They insure Maintain safety of the customers. We are Comprehensively using it to make our clients feel proud of it. Avail of all our services at very affordable rated today. address</p>
           <p>We ensure the utmost safety of the goods during transit. Our focus is to provide the best-shifting solutions to all our clients. We pay attention to every aspect of the shifting and enable safe moving.</p>
           <div class="service-image mt-4">
-            <img src="<?= base_url('assets/images/gallery/household.jpg') ?>" alt="Household Shifting Services" loading="lazy" class="serimg service-img-hover" />
+            <img src="<?= base_url('assets/images/project_5.webp') ?>" alt="Household Shifting Services" loading="lazy" class="serimg service-img-hover" />
           </div>
         </div>
       </div>

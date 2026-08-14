@@ -1,57 +1,57 @@
-<style>.certificate-box {overflow: hidden;}.certificate-box img {transition: transform 0.3s ease;}.certificate-box:hover img {transform: scale(1.08);}.lightbox {position: fixed;top: 0;left: 0;width: 100%;height: 100%;background: rgba(0,0,0,0.8);display: none;align-items: center;justify-content: center;z-index: 999;}.lightbox img {max-width: 90%;max-height: 90%;}.lightbox:target {display: flex;}.lightbox-close {position: absolute;top: 20px;right: 20px;width: 40px;height: 40px;background: rgba(255,255,255,0.9);border-radius: 50%;display: flex;align-items: center;justify-content: center;text-decoration: none;color: #fff;font-size: 24px;font-weight: bold;z-index: 1000;transition: all 0.3s ease;background: rgba(0,0,0,0.5);}.lightbox-close:hover {background: rgba(0,0,0,0.8);transform: rotate(90deg);color: #fff;}@media (max-width: 767.98px) {.lightbox-close {top: 10px;right: 10px;width: 35px;height: 35px;font-size: 20px;}.lightbox img {max-width: 95%;max-height: 95%;}}</style>
-<section class="certificate-section py-4">
-    <div class="container">
-        <h4 class="fs-3 fw-bold text-center mb-3 pt-5">Our <span class="text-danger">Certifications</span></h4>
-        <p class="text-center mb-4">We are certified and trusted service providers with verified industry standards.</p>
-        <div class="row g-3">
-            <div class="col-md-3 col-6">
-                <figure class="certificate-box">
-                    <a href="#img1">
-                        <img src="<?= base_url('assets/images/gallery/certi1.png')?>" class="img-fluid rounded" alt="UDYAM Certified Packers and Movers Company" loading="lazy">
-                    </a>
-                    <figcaption class="small mt-2 text-center">UDYAM Certification</figcaption>
-                </figure>
-            </div>
-            <div class="col-md-3 col-6">
-                <figure class="certificate-box">
-                    <a href="#img2">
-                        <img src="<?= base_url('assets/images/gallery/certi10.png')?>" class="img-fluid rounded" alt="ISO Approved Packers and Movers" loading="lazy">
-                    </a>
-                    <figcaption class="small mt-2 text-center">ISO Approved</figcaption>
-                </figure>
-            </div>
-            <div class="col-md-3 col-6">
-                <figure class="certificate-box">
-                    <a href="#img3">
-                        <img src="<?= base_url('assets/images/gallery/certi2.png')?>" class="img-fluid rounded" alt="Government Registered Moving Company" loading="lazy">
-                    </a>
-                    <figcaption class="small mt-2 text-center">Govt. Registered</figcaption>
-                </figure>
-            </div>
-            <div class="col-md-3 col-6">
-                <figure class="certificate-box">
-                    <a href="#img4">
-                        <img src="<?= base_url('assets/images/gallery/certi3.png')?>" class="img-fluid rounded" alt="Money Receipt" loading="lazy">
-                    </a>
-                    <figcaption class="small mt-2 text-center">Money Receipt</figcaption>
-                </figure>
-            </div>
+<?php
+/**
+ * Credentials strip, shown on the home page.
+ *
+ * Previously four scanned certificates belonging to the site's former operator,
+ * opened in a lightbox. Those scans carried that company's registration number
+ * and contact details, so they have been removed — see the note at the top of
+ * about/views/certificate.php.
+ *
+ * The first four entries of the credentials list from the company details block
+ * are shown here instead, linking through to the full page.
+ */
+?>
+<section class="certificate-section sw-section-sm">
+  <div class="container">
+
+    <div class="text-center mb-4">
+      <span class="sw-eyebrow justify-content-center">Verified</span>
+      <h2 class="sw-h2 mt-2">Our <span class="sw-text-accent">certifications</span></h2>
+      <p class="sw-lead mx-auto">
+        Registered, insured and documented — copies available on request before you book.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <?php foreach (array_slice($credentials, 0, 4) as $cred): ?>
+        <div class="col-md-3 col-6">
+          <div class="h-100 p-3 p-md-4 border rounded-4 bg-white shadow-sm text-center">
+            <span class="sw-cred-icon mb-3 d-inline-flex align-items-center justify-content-center">
+              <i class="fa-solid <?= $cred['icon'] ?>"></i>
+            </span>
+            <h3 class="fs-6 fw-bold mb-1"><?= $cred['name'] ?></h3>
+            <p class="small sw-text-muted mb-0"><?= $cred['note'] ?></p>
+          </div>
         </div>
+      <?php endforeach ?>
     </div>
-    <div id="img1" class="lightbox">
-        <a href="#" class="lightbox-close">&times;</a>
-        <img src="<?= base_url('assets/images/gallery/certi1.png')?>" alt="UDYAM Certification">
-    </div>
-    <div id="img2" class="lightbox">
-        <a href="#" class="lightbox-close">&times;</a>
-        <img src="<?= base_url('assets/images/gallery/certi10.png')?>" alt="ISO Approved">
-    </div>
-    <div id="img3" class="lightbox">
-        <a href="#" class="lightbox-close">&times;</a>
-        <img src="<?= base_url('assets/images/gallery/certi2.png')?>" alt="Government Registered">
-    </div>
-    <div id="img4" class="lightbox">
-        <a href="#" class="lightbox-close">&times;</a>
-        <img src="<?= base_url('assets/images/gallery/certi3.png')?>" alt="Money Receipt">
-    </div>
+
+    <p class="text-center mt-4 mb-0">
+      <a href="<?= site_url('certificates') ?>" class="btn btn-outline-primary">
+        See all credentials
+      </a>
+    </p>
+
+  </div>
 </section>
+
+<style>
+  .sw-cred-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: .75rem;
+    background: var(--sw-navy-050, #eef2fa);
+    color: var(--sw-navy, #001845);
+    font-size: 1.125rem;
+  }
+</style>

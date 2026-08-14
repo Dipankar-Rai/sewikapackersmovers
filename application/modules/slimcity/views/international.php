@@ -24,7 +24,7 @@
       <div class="col-lg-6">
         <h2 class="fw-bold mb-3 " style="color: #d90429;"> International Packers and Movers in <?= $city ?></h2>
 
-          <p>Moving internationally can be one of the most thrilling yet stressful experiences of life. Whether you're shifting abroad for work, higher education, or just for a fresh start for your family, it’s essential to pay attention to every detail. It’s about finding a reliable partner who understands both the emotional and practical side of relocating internationally. That’s where <strong>VP Max Packers and Movers</strong>, as they are recognized as the <strong>Best International Packers and Movers in <?= $city ?>.</strong> </p>
+          <p>Moving internationally can be one of the most thrilling yet stressful experiences of life. Whether you're shifting abroad for work, higher education, or just for a fresh start for your family, it’s essential to pay attention to every detail. It’s about finding a reliable partner who understands both the emotional and practical side of relocating internationally. That’s where <strong>Sewika Packers and Movers</strong>, as they are recognized as the <strong>Best International Packers and Movers in <?= $city ?>.</strong> </p>
 
           <p>We are not just typical moving companies; we specialize in making your international move as smooth and secure as possible. With commercial experience in the industry, an experienced team of professionals, a solid global presence, we ensure that your journey from <?= $city ?> to any part of the world is executed with care and precision.</p>
 
@@ -36,7 +36,7 @@
       <!-- RIGHT IMAGE -->
       <div class="col-lg-6 text-center mt-4 mt-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity1.webp'); ?>" 
+          src="<?= base_url('assets/images/service/service_3.webp'); ?>" 
           alt="International Packers and Movers in <?= $city ?>" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -104,7 +104,7 @@
       <!-- LEFT IMAGE -->
       <div class="col-lg-6 text-center mb-4 mb-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity3.webp'); ?>" 
+          src="<?= base_url('assets/images/service/service_6.webp'); ?>" 
           alt="Global Relocation Services in <?= $city ?>" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -158,7 +158,7 @@
       <!-- LEFT CONTENT (UNCHANGED) -->
       <div class="col-lg-6">
         <span class="fw-bold text-dark fs-5 mt-3">Why Our Per km Pricing Model Serves You Better</span>
-        <p class="pt-3">At VP Max, we practice full cost transparency. Our Packers and Movers price per km model features:</p>
+        <p class="pt-3">At Sewika, we practice full cost transparency. Our Packers and Movers price per km model features:</p>
 
         <ul class="list-unstyled">
           <li><i class="fas fa-check-circle text-success me-2"></i> Expert packing and loading service</li>
@@ -176,7 +176,7 @@
       <!-- RIGHT IMAGE -->
       <div class="col-lg-6 text-center mt-4 mt-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity2.webp'); ?>" 
+          src="<?= base_url('assets/images/stock/warehouse-pallets.webp'); ?>" 
           alt="Packers and Movers Pricing Model in <?= $city ?>" loading="lazy"
           class="img-fluid rounded-5 shadow">
       </div>
@@ -190,9 +190,9 @@
             <h5 class="fw-bold mt-4" style="color: #d90429;">Conclusion</h4>
               <p>A global relocation is not just a shifting — it's a change. It's a matter of new beginnings, new experiences, and new possibilities. We understand that your items do not just hold material worth but sentimental stories that need to be handled with respect and compassion.</p>
 
-              <p>With our years of experience, updated machinery, and international affiliations, we have acquired the reputation of being the Best International Packers and Movers in <?= $city ?>. From careful planning to impeccable execution, we make every shift smooth, secure, and perfectly coordinated. Let VP Max Packers and Movers make your international move a cozy, hassle-free, and enjoyable experience.</p>
+              <p>With our years of experience, updated machinery, and international affiliations, we have acquired the reputation of being the Best International Packers and Movers in <?= $city ?>. From careful planning to impeccable execution, we make every shift smooth, secure, and perfectly coordinated. Let Sewika Packers and Movers make your international move a cozy, hassle-free, and enjoyable experience.</p>
 
-              <p class="fw-bold text-dark fs-5 mt-3">VP Max Packers and Movers – Because Your World Deserves a Smooth Move.</p>
+              <p class="fw-bold text-dark fs-5 mt-3">Sewika Packers and Movers – Because Your World Deserves a Smooth Move.</p>
           </div>
         </div>
       </div>

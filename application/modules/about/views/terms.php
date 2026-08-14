@@ -42,13 +42,13 @@
     <div class="container content-section py-5">
         <div class="row">
             <div class="col-lg-10 mx-auto">
-                <p class="lead">Welcome to VP Max Packers and Movers. These Terms and Conditions govern your use of our services and website. By engaging our services or accessing our website, you agree to be bound by these terms. Please read them carefully.</p>
+                <p class="lead">Welcome to Sewika Packers and Movers. These Terms and Conditions govern your use of our services and website. By engaging our services or accessing our website, you agree to be bound by these terms. Please read them carefully.</p>
 
                 <h2>1. Acceptance of Terms</h2>
-                <p class="mb-4">By booking our services, using our website, or engaging with VP Max Packers and Movers in any capacity, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions, along with our Privacy Policy and any other applicable policies.</p>
+                <p class="mb-4">By booking our services, using our website, or engaging with Sewika Packers and Movers in any capacity, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions, along with our Privacy Policy and any other applicable policies.</p>
 
                 <h2>2. Services Provided</h2>
-                <p>VP Max Packers and Movers provides professional packing, moving, and relocation services including but not limited to:</p>
+                <p>Sewika Packers and Movers provides professional packing, moving, and relocation services including but not limited to:</p>
                 <ul class="mb-4">
                     <li>Residential and commercial relocation</li>
                     <li>Local and long-distance moving</li>
@@ -272,7 +272,7 @@
                 <h2>18. Contact Information</h2>
                 <p>For questions or concerns regarding these Terms and Conditions, please contact us:</p>
                 <ul>
-                    <li><strong>Company:</strong> VP Max Packers and Movers</li>
+                    <li><strong>Company:</strong> Sewika Packers and Movers</li>
                     <li><strong>Email:</strong> <?= $mail ?></li>
                     <li><strong>Phone:</strong> <?= $phone ?></li>
                     <li><strong>Address:</strong> <?= $address ?></li>

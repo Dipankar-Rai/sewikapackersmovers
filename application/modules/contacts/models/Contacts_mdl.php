@@ -14,7 +14,7 @@ class Contacts_mdl extends CI_Model
             'protocol' => 'smtp',
             'smtp_host' => 'smtp.example.com',
             'smtp_port' => 587,
-            'smtp_user' => 'info@sewikapackers.com',
+            'smtp_user' => MX_Controller::company('mailfrom'),
             'smtp_pass' => 'CHANGE_ME',
             'mailtype' => 'html',
             'charset' => 'utf-8'
@@ -63,13 +63,12 @@ class Contacts_mdl extends CI_Model
         $msgd = "Services Needed";
         $adminMessage = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$msgd</q></b><br><br>Client's Name:  <b>$name</b><br><br>From: <b>$mfrom</b><br><br>To: <b>$mto</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b><br><br>Client Msg: <b>$msg</b></div>";
 
-        // $this->email->to("dipankarrai6@gmail.com");
-        $this->email->to("enquiries@sewikapackers.com");
-        $this->email->from("info@sewikapackers.com");
+        $this->email->to(MX_Controller::company('enquirymail'));
+        $this->email->from(MX_Controller::company('mailfrom'), MX_Controller::company('company3'));
         if (@$email) {
             $this->email->reply_to(@$email);
         }
-        $this->email->subject('New booking enquiry - Sewika Packers and Movers');
+        $this->email->subject('New booking enquiry - ' . MX_Controller::company('company3'));
         $this->email->message($adminMessage);
         $this->email->send();
 
@@ -118,11 +117,11 @@ class Contacts_mdl extends CI_Model
         $qry = $this->input->post('message');
         $this->db->insert('contacts', array("name" => $name, "phone" => $phone, "message" => $qry, "email" => $email));
         $message = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$qry</q></b><br><br>Client's Name:  <b>$name</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b></div>";
-        $this->email->to("enquiries@sewikapackers.com");
-        $this->email->from("info@sewikapackers.com");
+        $this->email->to(MX_Controller::company('enquirymail'));
+        $this->email->from(MX_Controller::company('mailfrom'), MX_Controller::company('company3'));
         if (@$email)
             $this->email->reply_to(@$email);
-        $this->email->subject('New contact enquiry - Sewika Packers and Movers');
+        $this->email->subject('New contact enquiry - ' . MX_Controller::company('company3'));
         $this->email->message($message);
         $this->email->send();
         return true;

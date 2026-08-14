@@ -34,14 +34,21 @@ class Packers_movers extends MX_Controller
         );
         echo Modules::run('template/layout2', $data);
     }
+    /**
+     * Title and meta description for a city page.
+     *
+     * $phone is passed in from the branch lookup, so the number quoted in the
+     * search result is the one the page actually shows. Never write a number
+     * literally here — it comes from the company details block.
+     */
     function get_title($city, $state, $phone, $address)
     {
+        $company = $this->comp['company3'];
+
         $seo = array(
             "Bhopal" => array(
-                // "title" => "Packers and Movers Bhopal: Household & Office Shifting | Call $phone",
-                // "desc" => "We are best packers movers in $city as we offers good Packing Moving services in $city including home, car/bike shifting, call $phone."
                 "title" => "Packers and Movers in Bhopal, MP | Home, Office & Vehicle Shifting",
-                "desc" => "Trusted packers and movers in Bhopal for home, office, car and bike transport. Get safe packing, insured and transparent pricing. Call 9669453460."
+                "desc" => "Trusted packers and movers in Bhopal for home, office, car and bike transport. Safe packing, insured transit and transparent pricing. Call $phone."
             ),
         );
         foreach ($seo as $k => $s) {
@@ -49,10 +56,10 @@ class Packers_movers extends MX_Controller
                 return $s;
             }
         }
-        //edit by Arshad 15-11-2024
+
         return array(
-            'title' => "VP Max Packers Movers in $city Packing Moving specialist $phone",
-            'desc' => "We are best packers movers in $city as we offers good Packing Moving services in $city including home, car/bike shifting, call $phone."
+            'title' => "Packers and Movers in $city | $company",
+            'desc' => "$company handles home shifting, office relocation and car or bike transport in $city. Professional packing, insured transit and a clear written quote. Call $phone."
         );
     }
     function city($state = 'Bihar', $city = 'Patna')
@@ -64,82 +71,15 @@ class Packers_movers extends MX_Controller
         $state = ucwords(str_replace("-", " ", $state));
         $city = str_replace("_", " ", $city);
         $city = urldecode(ucwords(str_replace("-", " ", $city)));
-        $phone = "";
-        $phonehtml = "";
-        $address = "";
-
-        if (in_array($city, ["Indore"])) {
-            $phone = "9669453460";
-            $address = "Phase No.1, RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010";
-        } elseif (in_array($state, ["Indore"])) {
-            $phone = "9669453460";
-            $address = "Phase No.1, RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010";
-        } elseif (in_array($city, ["Bhopal"])) {
-            $phone = "9630153460";
-            $address = "Office No. 542, Rajadhani Paras City, Transport Nagar, Patel Nagar, Kokta, Bhopal, Madhya Pradesh 462022";
-        } elseif (in_array($city, ["Sagar"])) {
-            $phone = "9669453460";
-            $address = "Ground floor, Shop 2, JL Institute of study center, Tilak Ganj, Ward 14, Sagar, Madhya Pradesh 470002";
-        } elseif (in_array($city, ["Jabalpur"])) {
-            $phone = "9993603460";
-            $address = "1355, Kanchan Vihar, Vijay Nagar, Jabalpur, Raksha, Madhya Pradesh 482002";
-        } elseif (in_array($city, ["Damoh"])) {
-            $phone = "9630483460";
-            $address = "Shop No 22, Rd, near SBI Bank, Naka, Killai, Jabalpur, Madhya Pradesh 470661";
-        } elseif (in_array($city, ["Katni"])) {
-            $phone = "9630483460";
-            $address = "Shop No 2, near SBI ATM, Jharra Tikuriya, Katni, Madhya Pradesh 483501";
-        } elseif (in_array($state, ["Madhya Pradesh"]) && in_array($city, ["Chhatarpur"])) {
-            $phone = "9993983460";
-            $address = "Office No 530, Suncity Colony, Ramji Nagar, Chhatarpur, Kanti, Madhya Pradesh 471001";
-        } elseif (in_array($city, ["Gwalior"])) {
-            $phone = "9752383460";
-            $address = "Shop No.8, City Center, Jiwaji University, Mahalgaon, Gwalior, Madhya Pradesh 474011";
-        } elseif (in_array($city, ["Bina"])) {
-            $phone = "9109083460";
-            $address = "Shop No.5, Malkhedi Railway Station Rd, Chitrakoot, Bina, Bina Railway Colony, Madhya Pradesh 470113";
-        } elseif (in_array($city, ["Tikamgarh"])) {
-            $phone = "9993983460";
-            $address = "Shop No. 11, State Bank, Kile Ka Maidan, near Anand Lodge, Tikamgarh, Madhya Pradesh 472001";
-        } elseif (in_array($city, ["Bahadurgarh"])) {
-            $phone = "9109063460";
-            $address = "422, Shiv Chowk, near Shiv Mandir, Kailash Colony, Bahadurgarh, Haryana 124507";
-        } elseif (in_array($city, ["Rewari"])) {
-            $phone = "9034921515";
-            $address = "Shop No.25 , Ground Floor, New Balaji market, beside BMG Mall, New Colony, Rewari, Haryana 123401";
-        } elseif (in_array($city, ["Manesar"])) {
-            $phone = "9109063460";
-            $address = "Shop No 52, opposite Bal Bharti School, Sector 1, Manesar, Gurugram, Haryana 122052";
-        } elseif (in_array($city, ["Gurugram"])) {
-            $phone = "9870104515";
-            $address = "Plot No. 5, Gali Number 1, near CRPF Camp Chowk, Shiv Vihar, Sector 12, Gurugram, Haryana 122001";
-        } elseif (in_array($city, ["Sector 53"])) {
-            $phone = "9109063460";
-            $address = "Shop No.33, Golf Course Rd, near South Point Mall, Parsvnath Exotica, Sector 53, Gurugram, Haryana 122011";
-        } elseif (in_array($state, ["Delhi"]) && in_array($city, ["Chhatarpur"])) {
-            $phone = "9034951515";
-            $address = "Shop No 44, D-87, near Chattarpur Enclave, Chhatarpur Enclave Phase 2, Chattarpur Enclave, Chhatarpur, New Delhi, Delhi 110074";
-        } elseif (in_array($state, ["Maharashtra"])) {
-            $phone = "9671113460";
-            $address = "Shop No 52, opposite Bal Bharti School, Sector 1, Manesar, Gurugram, Haryana 122052";
-        } elseif (in_array($city, ["Chandigarh"])) {
-            $phone = "9630263460";
-            $address = "Plot No. -15, Sector-26 Transport Nagar, Chandigarh -160101 <br> Branch Head: Mr. Amit Kumar";
-        } elseif (in_array($city, ["Bangalore"])) {
-            $phone = "9379005001";
-            $address = "Sy.No.65/1 Heggadadevanapura Village, Dasanapura Hobli, Bangalore North Taluk - 562162 <br> Branch Head: Mr. Sandeep Kumar";
-        } elseif (in_array($city, ["Ghaziabad"])) {
-            $phone = "9810666641";
-            $address = "First floor, shop no-36, Orbit plaza, Crossings Republik, Ghaziabad, Uttar Pradesh 201016 <br> Branch Head: Mr. Pankaj Sir";
-        } elseif (in_array($city, ["Pune"])) {
-            $phone = "9671113460";
-            $address = "House No. 35, Niranjan Madhav Rd, Shaniwar Peth, Pune, Maharashtra 411030";
-        } else {
-            $phone = "9669453460";
-            $address = "Phase No.1, RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010";
-        }
-
-        $phonehtml = ($phone != "") ? "tel:" . $phone : "";
+        /* Branch contact for this city. The whole directory — phone numbers,
+           addresses, branch heads — lives in the company details block in
+           application/third_party/MX/Controller.php, so a city that has no
+           office of its own falls back to the head office automatically and
+           nothing is hard-coded here. */
+        $branch    = $this->branch_contact($city);
+        $phone     = $branch["phone"];
+        $phonehtml = $branch["phonehtml"];
+        $address   = $branch["address"];
 
         // -------------------------------
         // NOW SEO WILL GET PHONE NUMBER
@@ -175,9 +115,9 @@ class Packers_movers extends MX_Controller
             $data['from'] = $from;
             $data['to'] = $to;
             $data['city'] = ucwords($from);
-            $data['title'] = "Packers Movers from " . ucwords($from) . " to " . ucwords($to) . " , VP Max Packers and Movers";
-            $data['company'] = "Vp Max Packers and Movers";
-            $data['description'] = "Book trusted Packers and Movers from $from to $to for safe home shifting, office relocation, car and bike transport. Get affordable moving charges, professional packing, secure transportation, and a free quote from VP Max Packers and Movers.";
+            $data['title'] = "Packers Movers from " . ucwords($from) . " to " . ucwords($to) . " , Sewika Packers and Movers";
+            $data['company'] = "Sewika Packers and Movers";
+            $data['description'] = "Book trusted Packers and Movers from $from to $to for safe home shifting, office relocation, car and bike transport. Get affordable moving charges, professional packing, secure transportation, and a free quote from Sewika Packers and Movers.";
             $data['img'] = base_url('assets') . "/img/logo/favicon.png";
             $data['module'] = "packers_movers";
             $data['view_file'] = "from_city_to_city";

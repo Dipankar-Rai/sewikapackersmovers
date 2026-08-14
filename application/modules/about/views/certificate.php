@@ -1,3 +1,19 @@
+<?php
+/**
+ * Certificates page.
+ *
+ * This page used to publish twelve scanned certificates. Every one of them was
+ * a real registration document belonging to the site's previous operator, and
+ * carried that company's UDYAM number, registered address, phone and email —
+ * so under the Sewika name the page was presenting somebody else's legal
+ * paperwork as its own. The scans have been removed.
+ *
+ * What is shown instead is the credentials list from the company details block
+ * in application/third_party/MX/Controller.php. Once Sewika's own certificate
+ * scans exist, drop them in assets/images/certificates/ and set 'file' on the
+ * matching entry there — the card will show the image again automatically.
+ */
+?>
 <section class="page-title" style="background-image: url('<?= base_url('assets/images/breadcrumb.jpg'); ?>')">
   <div class="auto-container">
     <h1>Our Certificates</h1>
@@ -8,172 +24,66 @@
   </div>
 </section>
 
-<!-- main content -->
-<section class="certificate-section py-4">
-    <div class="container">
-        
-        <h1 class="fs-3 fw-bold text-center mb-3">Our Certifications</h1>
-        <p class="text-center mb-4">We are certified and trusted service providers with verified industry standards.</p>
+<section class="certificate-section sw-section-sm">
+  <div class="container">
 
-        <div class="row g-3">
-            
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi1.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="UDYAM Certificate"
-                             loading="lazy">
-                    </a>
-      
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi2.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="ISO certificate"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi3.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="VP max Packers and Movers quatation"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi4.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="Packers and Movers terms and conditions"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi5.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi6.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi7.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi8.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi9.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi10.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="IBA Approved Packers and Movers"
-                             loading="lazy">
-                    </a>
- 
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi11.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="Government Registered Moving Company"
-                             loading="lazy">
-                    </a>
-     
-                </figure>
-            </div>
-
-            <div class="col-md-4 col-6">
-                <figure class="certificate-box">
-                    <a target="_blank">
-                        <img src="<?= base_url('assets/images/gallery/certi12.png')?>" 
-                             class="img-fluid rounded" 
-                             alt="Government Registered Moving Company"
-                             loading="lazy">
-                    </a>
-     
-                </figure>
-            </div>
-
-        </div>
+    <div class="text-center mb-5">
+      <span class="sw-eyebrow justify-content-center">Credentials</span>
+      <h1 class="sw-h2 mt-2">Registrations and certifications</h1>
+      <p class="sw-lead mx-auto">
+        <?= $company3 ?> has been moving households and offices since <?= $foundedYear ?>.
+        These are the registrations we operate under. Copies are available on request
+        before you book — just ask.
+      </p>
     </div>
+
+    <div class="row g-4">
+      <?php foreach ($credentials as $cred): ?>
+        <div class="col-lg-4 col-md-6">
+          <div class="sw-feature-card h-100 p-4 border rounded-4 bg-white shadow-sm">
+
+            <?php if (!empty($cred['file'])): ?>
+              <a href="<?= base_url('assets/images/certificates/' . $cred['file']) ?>"
+                 data-fancybox="certificates" class="d-block mb-3">
+                <img src="<?= base_url('assets/images/certificates/' . $cred['file']) ?>"
+                     class="img-fluid rounded border" loading="lazy"
+                     alt="<?= htmlspecialchars($cred['name'], ENT_QUOTES) ?> — <?= $company3 ?>">
+              </a>
+            <?php else: ?>
+              <span class="sw-icon-tile mb-3 d-inline-flex align-items-center justify-content-center">
+                <i class="fa-solid <?= $cred['icon'] ?>"></i>
+              </span>
+            <?php endif ?>
+
+            <h3 class="sw-h3 fs-5 mb-1"><?= $cred['name'] ?></h3>
+            <p class="sw-text-muted small mb-2 font-monospace"><?= $cred['number'] ?></p>
+            <p class="mb-0"><?= $cred['note'] ?></p>
+          </div>
+        </div>
+      <?php endforeach ?>
+    </div>
+
+    <div class="alert alert-light border mt-5 mb-0">
+      <p class="mb-2">
+        <strong>Want to verify us before booking?</strong>
+        Ask for our GST certificate and incorporation document and we will email them across.
+      </p>
+      <p class="mb-0">
+        Call <a href="<?= $phonehtml ?>">+91 <?= $phone ?></a>
+        or email <a href="<?= $mailhtml ?>"><?= $mail ?></a>.
+      </p>
+    </div>
+
+  </div>
 </section>
+
 <style>
-.certificate-box {
-    overflow: hidden;
-}
-
-.certificate-box img {
-    transition: transform 0.3s ease;
-}
-
-.certificate-box:hover img {
-    transform: scale(1.08);
-}
+  .sw-icon-tile {
+    width: 56px;
+    height: 56px;
+    border-radius: .75rem;
+    background: var(--sw-orange-050, #fff3ec);
+    color: var(--sw-orange, #f0600c);
+    font-size: 1.25rem;
+  }
 </style>

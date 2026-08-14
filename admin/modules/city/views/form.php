@@ -1,165 +1,132 @@
-<div class="heading">
-	<ol class="breadcrumb">
-		<li><a href="#/">Dashboard</a></li>
-		<li><a href="javascript:void(0)">City</a></li>
-	</ol>
-</div>
-
-<div class="col-sm-12 well">
-	<div class="col-sm-5">
-		<form name="form1" id="form1" method="post" action=""
-			autocomplete="off">
-			<input name="c_id" ng-model="x.c_id" hiddens>
-
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>State</label>
-			</div>
-			<div class="col-sm-10">
-			<select name="state" class="form-control" ng-model="x.state">
-					<option value=''>--Select--</option>
-					<option >Andhra Pradesh</option>
-					<option >Andaman and Nicobar Islands</option>
-					<option >Arunachal Pradesh</option>
-					<option >Assam</option>
-					<option >Bihar</option>
-					<option >Chandigarh</option>
-					<option >Chhattisgarh</option>
-					<option >Dadar and Nagar Haveli</option>
-					<option >Daman and Diu</option>
-					<option >Delhi</option>
-					<option >Lakshadweep</option>
-					<option >Puducherry</option>
-					<option >Goa</option>
-					<option >Gujarat</option>
-					<option >Haryana</option>
-					<option >Himachal Pradesh</option>
-					<option >Jammu and Kashmir</option>
-					<option >Jharkhand</option>
-					<option>Karnataka</option>
-					<option >Kerala</option>
-					<option >Madhya Pradesh</option>
-					<option >Maharashtra</option>
-					<option>Manipur</option>
-					<option >Meghalaya</option>
-					<option >Mizoram</option>
-					<option >Nagaland</option>
-					<option>Odisha</option>
-					<option >Punjab</option>
-					<option >Rajasthan</option>
-					<option >Sikkim</option>
-					<option >Tamil Nadu</option>
-					<option>Telangana</option>
-					<option >Tripura</option>
-					<option >Uttar Pradesh</option>
-					<option >Uttarakhand</option>
-					<option >West Bengal</option>
-				</select>
-			</div>
-			<div class="clearfix"></div>
-
-			<div class="col-sm-2 ">
-				<label>City</label>
-			</div>
-			<div class="col-sm-10">
-				<input name="city" class="form-control" ng-model="x.city" required autofocus ng-keyup='urlgenerator()'>
-			</div>
-			
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>Title</label>
-			</div>
-			<div class="col-sm-10">
-				<input name="title" class="form-control" ng-model="x.title" required>
-			</div>
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>City content</label>  
-			</div>
-			<div class="col-sm-10">
-				<summernote cpnfig="option" ng-model="x.content"></summernote>
-				<textarea name="content" class="form-control"  ng-model="x.content" style="display: none;" ></textarea>
-			</div>
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>Phone</label>
-			</div>
-			<div class="col-sm-10">
-				<input name="phone" class="form-control" ng-model="x.phone" >
-			</div>
-
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>Phone2</label>
-			</div>
-			<div class="col-sm-10">
-				<input name="phone2" class="form-control" ng-model="x.phone2" >
-			</div>
-
-			<div class="clearfix"></div>
-			<div class="col-sm-2 ">
-				<label>Whatsapp</label>
-			</div>
-			<div class="col-sm-10">
-				<input name="whatsapp" class="form-control" ng-model="x.whatsapp">
-			</div>
-			
-			<div class="clearfix"></div>
-			<div class="col-sm-5 ">
-				<label class="checkarea">Status</label>
-			</div>
-			<div class="col-sm-2">
-				<input type ="checkbox" class="form-check" name="status" ng-model="x.status" ng-true-value="'1'" ng-false-value="'0'">
-				<span class="checkmark"></span>
-			</div>
-
-
-			<div class="clearfix"></div>
-			<div class="col-sm-4">
-				<input type="file" name="image" id="image">
-				  <input ng-model="x.image" name="old_image" hidden>
-				<p class="help-block" style="font-size: 12px">Select any picture to
-					view on your branch.</p>
-			</div>
-              
-				<div class="col-sm-3" ng-show="x.image">
-					<img src="<?=base_url("files/citybanner")?>/{{x.image}}" class="img-responsive" style="height: 150px;">
-				</div>
-			
-			<div class="clearfix"></div>
-
-			<div class="col-sm-12">
-				<div id="webprogress" style="display: none">
-					<img src="<?=base_url()?>/assets/images/progress/load1.gif">
-				</div>
-				<button type="submit" id="submitbtn" accesskey="s"
-					ng-click="save_data(x)" class="btn btn-info"
-					ng-disabled="form1.$invalid">
-					<u><b>S</b></u>ave
-				</button>
-				<a class="btn btn-default" accesskey="c" ng-click="filter_new()"><u><b>C</b></u>lear</a>
-				<br>
-				<br>
-			</div>
-		</form>
+<?php
+/**
+ * City pages — editor on the left, existing cities on the right.
+ *
+ * The state list is unchanged; the form is stacked rather than split across
+ * .col-sm-2 / .col-sm-10 label columns, and the status checkbox is a real
+ * labelled toggle instead of a bare box with a stray .form-check style block.
+ */
+$states = array(
+    'Andhra Pradesh', 'Andaman and Nicobar Islands', 'Arunachal Pradesh', 'Assam',
+    'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadar and Nagar Haveli', 'Daman and Diu',
+    'Delhi', 'Lakshadweep', 'Puducherry', 'Goa', 'Gujarat', 'Haryana',
+    'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala',
+    'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland',
+    'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura',
+    'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
+);
+?>
+<div class="sa-page-head">
+	<div>
+		<ol class="breadcrumb">
+			<li><a href="#/home">Dashboard</a></li>
+			<li class="active">Cities</li>
+		</ol>
+		<h1 class="sa-page-title">City pages</h1>
+		<p class="sa-page-sub">Location landing pages, one per city you serve.</p>
 	</div>
-               
-  <?php include 'data.php';?>
-   
 </div>
-<style>
-	.form-check{
-	display: block;
-    width: 100%;
-    height: 34px;
-    padding: 6px 12px;
-    font-size: 14px;
-    line-height: 1.42857143;
-    color: #555;
-    background-color: #fff;
-    background-image: none;
-    border: 1px double #fff;
-    border-radius: 4px;
-}
 
-</style>
+<div class="row">
+
+	<div class="col-md-5">
+		<div class="sa-card">
+			<div class="sa-card-head">
+				<div>
+					<h3 class="sa-card-title">{{x.c_id ? 'Edit city' : 'Add a city'}}</h3>
+					<p class="sa-card-sub">This content appears on the city landing page.</p>
+				</div>
+			</div>
+
+			<div class="sa-card-body">
+				<form name="form1" id="form1" method="post" action="" autocomplete="off">
+					<input name="c_id" ng-model="x.c_id" hidden>
+
+					<div class="form-group">
+						<label for="city-state">State</label>
+						<select id="city-state" name="state" class="form-control" ng-model="x.state">
+							<option value="">— Select a state —</option>
+							<?php foreach ($states as $state): ?>
+								<option><?= $state ?></option>
+							<?php endforeach ?>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="city-name">City</label>
+						<input id="city-name" name="city" class="form-control" ng-model="x.city"
+							   placeholder="e.g. Gurugram" required autofocus ng-keyup="urlgenerator()">
+					</div>
+
+					<div class="form-group">
+						<label for="city-title">Page title</label>
+						<input id="city-title" name="title" class="form-control" ng-model="x.title"
+							   placeholder="Packers and Movers in …" required>
+					</div>
+
+					<div class="form-group">
+						<label>Page content</label>
+						<summernote config="options" ng-model="x.content"></summernote>
+						<textarea name="content" class="form-control" ng-model="x.content" style="display:none"></textarea>
+					</div>
+
+					<div class="row">
+						<div class="col-sm-6">
+							<div class="form-group">
+								<label for="city-phone">Phone</label>
+								<input id="city-phone" name="phone" class="form-control" ng-model="x.phone">
+							</div>
+						</div>
+						<div class="col-sm-6">
+							<div class="form-group">
+								<label for="city-phone2">Alternate phone</label>
+								<input id="city-phone2" name="phone2" class="form-control" ng-model="x.phone2">
+							</div>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="city-whatsapp">WhatsApp</label>
+						<input id="city-whatsapp" name="whatsapp" class="form-control" ng-model="x.whatsapp">
+					</div>
+
+					<div class="form-group">
+						<label class="sa-check">
+							<input type="checkbox" name="status" ng-model="x.status"
+								   ng-true-value="'1'" ng-false-value="'0'">
+							<span>Show this city page on the website</span>
+						</label>
+					</div>
+
+					<div class="form-group">
+						<label for="city-image">Banner image</label>
+						<input type="file" name="image" id="city-image">
+						<input ng-model="x.image" name="old_image" hidden>
+						<p class="help-block">Shown across the top of the city page.</p>
+					</div>
+
+					<div class="sa-thumb-preview" ng-show="x.image">
+						<img src="<?= base_url('files/citybanner') ?>/{{x.image}}" alt="Current banner">
+						<span class="sa-muted">Current banner</span>
+					</div>
+
+					<div id="webprogress" style="display: none">
+						<img src="<?= base_url() ?>assets/images/progress/load1.gif" alt="Saving">
+					</div>
+
+					<div class="sa-form-actions">
+						<button type="submit" id="submitbtn" accesskey="s" ng-click="save_data(x)"
+								class="btn btn-info" ng-disabled="form1.$invalid">
+							<i class="fa fa-check"></i> Save city
+						</button>
+						<a class="btn btn-default" accesskey="c" ng-click="filter_new()">Clear</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-md-7">
+		<?php include 'data.php'; ?>
+	</div>
+</div>

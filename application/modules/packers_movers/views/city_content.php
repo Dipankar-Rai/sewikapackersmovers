@@ -9,15 +9,15 @@ if (strtolower($city) == "indore") {
     $htmlcontent = "
    <h2 class='fw-bold mb-3 text-danger'> $company3 in $city</h2>
         <p><strong>Packers and Movers in Indore</strong> who understand city's traffic, apartment rules and shifting challenges instead of just transporting are here. See, <strong><a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-danger text-decoration-underline'>$city</a></strong> has expanded widely. Areas such as <em>Vijay Nagar, Nipania, Mahalaxmi Nagar, Rau, Bengali Square, Super Corridor</em> and you name it, all needs well planning and teamwork for moves across.</p>
-        <p>We at VP Max have been helping Indorians shift safely <b>since 2003</b> with their house moves, office shifts, their vehicle transportation and also with interstate moving across India.</p>
+        <p>We at Sewika have been helping Indorians shift safely <b>since $foundedYear</b> with their house moves, office shifts, their vehicle transportation and also with interstate moving across India.</p>
         <p>This page guides you through their services, local expertise, packing standards, benefits, and the unique strengths that help us stand out among <strong>$city best moving companies</strong>.</p>
        "
     ;
    $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why 1000’s of Families Choose VP Max Packers and Movers in Indore</h2>
+        <h2 class='fs-4 fw-bold'>Why 1000’s of Families Choose Sewika Packers and Movers in Indore</h2>
         <p>You want confidence that your belongings will reach safely without unnecessary delays or hidden costs. That's why you, other families and working professionals continue choosing us for moving across Indore.</p>
-        <h3>23 Plus Years of Moving Experience Across Indore</h3>
-        <p>From 2003, we have completed thousands of residential and commercial moves in Indore, adapting to changing housing societies, expanding residential townships and increasing traffic across the city. </p>
+        <h3>$yearsExperience Plus Years of Moving Experience Across Indore</h3>
+        <p>From $foundedYear, we have completed thousands of residential and commercial moves in Indore, adapting to changing housing societies, expanding residential townships and increasing traffic across the city. </p>
 <p>Customers appreciate our confidence that comes with recognized industry credentials. We are supported by: </p>
 <ul class='ms-4 mb-3'>
 <li>ISO 9001:2015 Certified processes</li>
@@ -38,7 +38,7 @@ if (strtolower($city) == "indore") {
 <p>Our moving specialists plan for these conditions before moving day. Lift availability, parking access, security permissions, inventory size and vehicle positioning are all planned in advance.</p>
 <h3 class='text-danger'>Professional Packing, Safe Handling and On Time Delivery</h3>
 <p>Packing is where the safety of every move begins.</p>
-<p>At VP Max, furniture is dismantled carefully wherever required. </p>
+<p>At Sewika, furniture is dismantled carefully wherever required. </p>
 <p>Fragile items receive extra protection with bubble wrap, foam sheets, stretch film, corrugated cartons and edge protectors. </p>
 <p>Electronic appliances, office equipment, artwork, kitchenware and glass items are packed according to handling requirements.</p>
 <p>Careful loading, suitable vehicle selection and disciplined work help reduce unnecessary movement during transportation, giving you peace of mind throughout your shift.</p>
@@ -57,7 +57,7 @@ if (strtolower($city) == "indore") {
 <h4>Home Shifting Services in $city</h4>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -65,7 +65,7 @@ if (strtolower($city) == "indore") {
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <h4>Office Shifting Services in $city</h4>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -77,7 +77,7 @@ if (strtolower($city) == "indore") {
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -97,7 +97,7 @@ if (strtolower($city) == "indore") {
         <p>Their transport crew ensures your vehicle reaches its destination without damage.</p>
       </div>
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -117,7 +117,7 @@ if (strtolower($city) == "indore") {
 <h3 class='text-danger'>Trusted by Families, Students and Businesses</h3>
 <p>Trust develops over years, not through advertising.</p>
 <p>Today, many enquiries come through your recommendations because you remember timely arrivals, responsive communication and belongings reaching your destination safely. </p>
-<p>With a <b>4.8-star customer rating, 1000’s of successful relocations, nationwide transportation support, insurance assistance</b> and dedicated customer service, VP Max continues to remain a preferred choice for customers looking for <strong>reliable packers and movers in Indore</strong>.</p>
+<p>With a <b>4.8-star customer rating, 1000’s of successful relocations, nationwide transportation support, insurance assistance</b> and dedicated customer service, Sewika continues to remain a preferred choice for customers looking for <strong>reliable packers and movers in Indore</strong>.</p>
 
 <h2 class='text-danger'>What Makes Indore Unique for Moving</h2>
 <p>Super Corridor, Nipania, Rau, Silicon City, Talawali Chanda, Bicholi Mardana are spreading continuously. People are moving into Indore and population is also increasing. </p>
@@ -156,7 +156,7 @@ if (strtolower($city) == "indore") {
 </div>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -170,7 +170,7 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold'>Areas We Regularly Cover Across Indore</h4>
@@ -214,21 +214,21 @@ $htmlcontent6 = "
    }elseif (strtolower($state) == "chhattisgarh") {
     $htmlcontent = "
    <h2 class='mb-3 text-danger'> $company3 in $city</h2>
-        <p><strong>Packers and Movers in <a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-danger text-decoration-underline'>$city</a></strong>, Chhattisgarh isn't about finding the cheapest truck. You want your belongings to reach safely, quotation to remain unchanged and someone to answer the phone if a question comes up while in your move. That's where VP Max makes a difference. </p>
-        <p>We are backed by more than <em>23 years of relocation experience</em>, IBA approval, ISO 9001:2015 certification, Government Authorization, UDYAM registration and a 4.8-star customer rating, we help individuals, families and businesses move across $city with confidence. </p>
+        <p><strong>Packers and Movers in <a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-danger text-decoration-underline'>$city</a></strong>, Chhattisgarh isn't about finding the cheapest truck. You want your belongings to reach safely, quotation to remain unchanged and someone to answer the phone if a question comes up while in your move. That's where Sewika makes a difference. </p>
+        <p>We are backed by more than <em>$yearsExperience years of relocation experience</em>, IBA approval, ISO 9001:2015 certification, Government Authorization, UDYAM registration and a 4.8-star customer rating, we help individuals, families and businesses move across $city with confidence. </p>
         <h2 class='text-danger'>Best Packers and Movers in $city, Chhattisgarh with IBA Approved and ISO Certified Relocation Services</h2>
         <p>Relocation rarely goes exactly as expected. Society permissions, narrow approach roads, parking availability and loading timings can quickly change the day's plan. That's why preparation matters far more than speed.</p>
-<p>VP Max approaches every relocation after understanding the property, household size, access points and transport requirements. Instead of applying one fixed process everywhere, every move is planned according to the actual situation.</p>
+<p>Sewika approaches every relocation after understanding the property, household size, access points and transport requirements. Instead of applying one fixed process everywhere, every move is planned according to the actual situation.</p>
 <p>Customers trust our relocation services because we combine local planning with nationally recognised credentials.</p>
 
 
         "
     ;
    $htmlcontent1 = "
-        <h3 class='fs-4 text-danger'>Why VP Max Packers and Movers Is Trusted Across $city</h3>
+        <h3 class='fs-4 text-danger'>Why Sewika Packers and Movers Is Trusted Across $city</h3>
         <p>Most individuals search for Trustworthy movers and packs in the $city area, Local movers in $city, Reasonable Movers in the $city area or even Low-cost Movers in the $city area. However, pricing is not the only concern, as consumers are also looking for a dependable, safe, and accountable mover. With our success, we prove to have built our reputation around the habits of punctuality when we go to work, clean packing products, respectful behavior, transparent billing, and care in handling all items in the moving process.</p>
         <ul class='ms-4'>
-    <li>23+ Years of Relocation Experience Since 2003</li>
+    <li>$yearsExperience+ years of Relocation Experience since $foundedYear</li>
     <li>IBA Approved Packers and Movers</li>
     <li>ISO 9001:2015 Certified Operations</li>
     <li>Government Authorized Relocation Company</li>
@@ -249,14 +249,14 @@ $htmlcontent6 = "
     ";
 
    $htmlcontent2 = "
-<h3 class='fs-4 text-danger'>VP Max Packers and Movers Services in $city</h3>
+<h3 class='fs-4 text-danger'>Sewika Packers and Movers Services in $city</h3>
 
 <p>Our company offers all major relocation solutions, making it one of the best packers and movers in $city for both residential and commercial moves.</p>
 
 <span class='fs-5 fw-bold text-danger'>Home Shifting Services in $city</span>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -264,7 +264,7 @@ $htmlcontent6 = "
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <span class='fs-5 fw-bold text-danger'>Office Shifting Services in $city</span>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -276,7 +276,7 @@ $htmlcontent6 = "
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -301,7 +301,7 @@ $htmlcontent6 = "
 
       <!-- RIGHT IMAGE -->
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -364,7 +364,7 @@ $htmlcontent6 = "
 </div>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold text-danger'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold text-danger'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -378,12 +378,12 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold text-danger'>Areas Covered Across $city</h4>
 
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
+<p>Sewika serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
 
 <ul class='mb-2 ms-4'>
   <li>City centre areas</li>
@@ -399,9 +399,9 @@ $htmlcontent4 = "
 <p>Their reach is one reason they are listed among top-rated packers and movers in $city.</p>
 ";
 $htmlcontent5 = "
-<h4 class='fs-4 fw-bold text-danger'>VP Max Packers and Movers Reviews - What Customers Say</h4>
+<h4 class='fs-4 fw-bold text-danger'>Sewika Packers and Movers Reviews - What Customers Say</h4>
 
-<p>Many customers say their anxiety reduced the moment the VP Max team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
+<p>Many customers say their anxiety reduced the moment the Sewika team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
 
 <span class='fs-6 fw-bold'>Common appreciation points include:</span>
 
@@ -421,7 +421,7 @@ $htmlcontent6 = "
       <div class='row'>          
           <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
             <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Ready to Plan Your Move?</h5>
-              <p class='text-secondary mb-4 fs-6 lh-lg'>Book your preferred moving date with <strong>VP Max Packers and Movers</strong> today. Call <a href='$phonehtml' class='text-decoration-underline'>$phone</a> and discuss your relocation with an IBA Approved, ISO Certified and Government Authorized moving team that has been serving customers for more than 23 years.</p>
+              <p class='text-secondary mb-4 fs-6 lh-lg'>Book your preferred moving date with <strong>Sewika Packers and Movers</strong> today. Call <a href='$phonehtml' class='text-decoration-underline'>$phone</a> and discuss your relocation with an IBA Approved, ISO Certified and Government Authorized moving team that has been serving customers for more than $yearsExperience years.</p>
               <div class='row align-items-center g-4 mb-4'>
               <div class='col-12 col-md-7'>
                 <p class='fs-5 fw-bold text-dark mb-0'>They combine:</p>
@@ -444,7 +444,7 @@ $htmlcontent6 = "
                 </div>
               </div>
             </div>
-            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or VP Max packers and movers trusted company, your search ends here.</p>
+            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or Sewika Packers and Movers trusted company, your search ends here.</p>
           </div>
           </div>
     </div>
@@ -454,10 +454,10 @@ $htmlcontent6 = "
    } elseif (strtolower($state) == "chandigarh") {
     $htmlcontent = "
    <h2 class='fw-bold mb-3 text-danger'> $company3 in $city</h2>
-        <p>Finding trustworthy <strong>Packers and Movers in $city</strong> shouldn't feel harder than moving itself. You are shifting from nearby residential sectors, relocating an office or moving towards <b>Mohali, Zirakpur, Panchkula</b> or another city, <strong>VP Max Packers and Movers</strong> brings organized planning, safe packing and dependable transportation so you can settle into your new place without unnecessary stress.</p>
+        <p>Finding trustworthy <strong>Packers and Movers in $city</strong> shouldn't feel harder than moving itself. You are shifting from nearby residential sectors, relocating an office or moving towards <b>Mohali, Zirakpur, Panchkula</b> or another city, <strong>Sewika Packers and Movers</strong> brings organized planning, safe packing and dependable transportation so you can settle into your new place without unnecessary stress.</p>
         <p>Whether you're searching for movers and packers in $city, Movers near me $city, Packers and movers near me $city, or even <strong>international movers from $city</strong>, our packing moving company is one of the few companies that provides a complete end-to-end moving solution under one roof.</p>
         <p>This page guides you through their services, local expertise, packing standards, benefits, and the unique strengths that help us stand out among <strong>$city best moving companies</strong>.</p>
-        <p>VP Max Packers and Movers in $city force specialized quilting and moving services, offer
+        <p>Sewika Packers and Movers in $city force specialized quilting and moving services, offer
                     excellent relocation results as well transportation, caravan, effects, disassembly, budge, unit
                     product, companion service, loading, unloading, quilting, and discharging. Despite the time, you
                     will decide anytime and provide your order.</p>
@@ -467,18 +467,18 @@ $htmlcontent6 = "
                     offer area unit shifting, bike stirring, and different effects likewise.</p>"
     ;
    $htmlcontent1 = "
-        <h3 class='fs-4 fw-bold'>Why Families in $city Prefer Moving With VP Max Packers and Movers</h3>
+        <h3 class='fs-4 fw-bold'>Why Families in $city Prefer Moving With Sewika Packers and Movers</h3>
         <p>When you look for <strong>best packers and movers in $city</strong> or reliable movers near Chandigarh, simply want one thing: peace of mind.</p>
         <p>Nobody wants broken furniture, surprise charges, endless follow-up calls after the truck leaves. We focus on communication, planning, careful handling from start to finish. Our trained teams manage household shifting, office relocation, car transportation, bike shifting, loading, unloading, storage solutions with equal attention.</p>
         <p class='fs-5 fw-bold'>What makes customers stay with us?</p>
     <ul class='ms-3'>
       <li> IBA Approved, ISO Certified and Government Registered company.</li>
-      <li>23+ years of relocation experience since 2003.</li>
+      <li>$yearsExperience+ years of relocation experience since $foundedYear.</li>
       <li>UDYAM Certified operations and transparent quotations.</li>
-      <li>Dedicated support at +91 9630263460.</li>
+      <li>Dedicated support at +91 $phone.</li>
       <li>Real-time guidance throughout your move.</li>
     </ul>
-    <p>We don't believe in unrealistic promises. We believe in keeping our word. That simple approach has helped customers across Chandigarh and India trust VP Max Packers and Movers again and again.</p>
+    <p>We don't believe in unrealistic promises. We believe in keeping our word. That simple approach has helped customers across Chandigarh and India trust Sewika Packers and Movers again and again.</p>
     <p>Call us on <a href='$phonehtml' class='text-danger'>$phone</a> and discuss your move calmly with experienced professionals.
 </p>
 <h3>Understanding Why Packers and Movers Charges in $city Differ</h3>
@@ -491,14 +491,14 @@ $htmlcontent6 = "
     ";
 
    $htmlcontent2 = "
-<h3 class='fs-4 fw-bold'>VP Max Packers and Movers Services in $city</h3>
+<h3 class='fs-4 fw-bold'>Sewika Packers and Movers Services in $city</h3>
 
 <p>Our company offers all major relocation solutions, making it one of the best packers and movers in $city for both residential and commercial moves.</p>
 
 <span class='fs-5 fw-bold'>Home Shifting Services in $city</span>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -506,7 +506,7 @@ $htmlcontent6 = "
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <span class='fs-5 fw-bold'>Office Shifting Services in $city</span>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -518,7 +518,7 @@ $htmlcontent6 = "
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -543,7 +543,7 @@ $htmlcontent6 = "
 
       <!-- RIGHT IMAGE -->
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -583,7 +583,7 @@ $htmlcontent6 = "
 </ul>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -597,12 +597,12 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
 
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
+<p>Sewika serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
 
 <ul class='mb-2 ms-4'>
   <li>City centre areas</li>
@@ -632,7 +632,7 @@ $htmlcontent6 = "
     <div class='container'>
       <div class='row'>          
           <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Call VP Max Packers and Movers in $city - Move Smart, Move Safe</h5>
+            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Call Sewika Packers and Movers in $city - Move Smart, Move Safe</h5>
               <p class='text-secondary mb-4 fs-6 lh-lg'>We provide an easy, stress free experience when relocating; whether you're relocating homes, moving to another office location, or sending a vehicle across India.</p>
               <div class='row align-items-center g-4 mb-4'>
               <div class='col-12 col-md-7'>
@@ -656,7 +656,7 @@ $htmlcontent6 = "
                 </div>
               </div>
             </div>
-            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or VP Max packers and movers trusted company, your search ends here.</p>
+            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or Sewika Packers and Movers trusted company, your search ends here.</p>
           </div>
           </div>
     </div>
@@ -666,15 +666,15 @@ $htmlcontent6 = "
 } elseif (strtolower($city) == "bhopal") {
     $htmlcontent = "
    <h2 class='fw-bold mb-3 text-danger'>Packers and Movers in Bhopal with Verified Labour, Genuine Pricing & Local Relocation Experience</h2>
-        <p>Searching for <strong>trusted packers and movers in Bhopal</strong> for house shifting, office relocation, vehicle transportation with insurance and transparent pricing? <a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-danger'>$city</a>, many families face delays because of narrow residential roads near old city areas, traffic pressure around MP Nagar and New Market, transport slowdowns during rainy season. <b>VP Max Packers and Movers</b> solves these shifting challenges using GPS-enabled trucks, trained packing staff, organised loading methods, 23+ years of relocation experience across Madhya Pradesh and India.</p>
+        <p>Searching for <strong>trusted packers and movers in Bhopal</strong> for house shifting, office relocation, vehicle transportation with insurance and transparent pricing? <a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-danger'>$city</a>, many families face delays because of narrow residential roads near old city areas, traffic pressure around MP Nagar and New Market, transport slowdowns during rainy season. <b>Sewika Packers and Movers</b> solves these shifting challenges using GPS-enabled trucks, trained packing staff, organised loading methods, $yearsExperience+ years of relocation experience across Madhya Pradesh and India.</p>
        "
     ;
    $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why Families Choose VP Max Packers and Movers in Bhopal for Safe Packing Support</h2>
+        <h2 class='fs-4 fw-bold'>Why Families Choose Sewika Packers and Movers in Bhopal for Safe Packing Support</h2>
         <p>Most customers looking for <strong>reliable packers and movers in Bhopal near me</strong> want proper handling instead of random low-cost transport offers. Cheap relocation without planning usually creates damage risks later.</p>
-        <p class='fs-5 fw-bold'>VP Max Packers and Movers focuses heavily on organised relocation execution.</p>
+        <p class='fs-5 fw-bold'>Sewika Packers and Movers focuses heavily on organised relocation execution.</p>
         <ul class='fs-6 fw-bold ps-5 mb-3'>
-            <li>23+ years of packing and moving experience</li>
+            <li>$yearsExperience+ years of packing and moving experience</li>
             <li>Skilled loading staff trained for household and office relocation</li>
             <li>GPS-enabled transport vehicles for shipment monitoring</li>
             <li>GST billing and verified company documentation</li>
@@ -701,7 +701,7 @@ $htmlcontent6 = "
 <h3 class='fs-4 fw-bold'>Local Packing and Moving Experience Matters During Shifting in Bhopal</h3>
 
 <p>Bhopal relocation requires actual city route understanding, not just manpower and trucks.</p>
-<p>Traffic movement near Habibganj, loading delays around commercial stretches, narrow access roads in older residential zones and restricted parking near apartment complexes often create relocation slowdowns if planning stays weak. VP Max Packers and Movers schedules loading timing carefully according to traffic flow and building access conditions.</p>
+<p>Traffic movement near Habibganj, loading delays around commercial stretches, narrow access roads in older residential zones and restricted parking near apartment complexes often create relocation slowdowns if planning stays weak. Sewika Packers and Movers schedules loading timing carefully according to traffic flow and building access conditions.</p>
 <p>The company also coordinates early with apartment security teams and society management staff before vehicle arrival to avoid unnecessary waiting during loading and unloading. During monsoon periods, extra waterproof packing layers are added for wooden furniture, mattresses and electronic appliances.</p>
 <p>That preparation saves customers from avoidable damage risks.</p>
 <h4>Areas We Serve in Bhopal</h4>
@@ -715,7 +715,7 @@ $htmlcontent6 = "
 <h4>Home Shifting Services in $city</h4>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -723,7 +723,7 @@ $htmlcontent6 = "
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <h4>Office Shifting Services in $city</h4>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -735,7 +735,7 @@ $htmlcontent6 = "
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -760,7 +760,7 @@ $htmlcontent6 = "
 
       <!-- RIGHT IMAGE -->
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -822,7 +822,7 @@ $htmlcontent6 = "
 </div>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -836,12 +836,12 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
 
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
+<p>Sewika serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
 
 <ul class='ms-4 mb-3'>
   <li>City centre areas</li>
@@ -857,9 +857,9 @@ $htmlcontent4 = "
 <p>Their reach is one reason they are listed among top-rated packers and movers in $city.</p>
 ";
 $htmlcontent5 = "
-<h4 class='fs-4 fw-bold'>VP Max Packers and Movers Reviews - What Customers Say</h4>
+<h4 class='fs-4 fw-bold'>Sewika Packers and Movers Reviews - What Customers Say</h4>
 
-<p>Many customers say their anxiety reduced the moment the VP Max team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
+<p>Many customers say their anxiety reduced the moment the Sewika team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
 
 <span class='fs-6 fw-bold'>Common appreciation points include:</span>
 
@@ -894,14 +894,14 @@ $htmlcontent6 = "
 } elseif (strtolower($city) == "raipur"){
    $htmlcontent = "
    <h2 class='fw-bold mb-3 text-danger'>Packers and Movers in Raipur</h2>
-        <p><strong>VP Max packers and movers in Raipur</strong> charge <em>Rs.5,500-Rs.30,500</em> for local shifting and <em>Rs.14,000-Rs.90,000+</em> for long distance moves. VP Max offers 14-32 ft moving trucks with quality plywood crating, bubble wrap, foam sheets, stretch film and premium corrugated cartons.</p>
+        <p><strong>Sewika Packers and Movers in Raipur</strong> charge <em>Rs.5,500-Rs.30,500</em> for local shifting and <em>Rs.14,000-Rs.90,000+</em> for long distance moves. Sewika offers 14-32 ft moving trucks with quality plywood crating, bubble wrap, foam sheets, stretch film and premium corrugated cartons.</p>
         <p>We have been helping families and professionals shift their house goods, offices and we also help students and businesses move across <strong><a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-danger'>Raipur</a></strong>,  for 23 plus years. We claim to provide organized relocation services backed by experienced professionals, high-quality packing materials and reliable transportation. </p>
         <p>You're shifting within Raipur or planning an interstate move, every relocation receives careful planning before a single carton is packed. If you're comparing top packers and movers in raipur, looking for packers and movers near me or searching for <strong>best packers and movers raipur</strong>, we will explain what you should expect before booking your move.</p>
        "
     ;
    $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why 1000's of Raipuri Folks Pick VP Max Packers and Movers</h2>
-        <h3> 23 Plus Years of Moving Experience Across Raipur</h3>
+        <h2 class='fs-4 fw-bold'>Why 1000's of Raipuri Folks Pick Sewika Packers and Movers</h2>
+        <h3> $yearsExperience Plus Years of Moving Experience Across Raipur</h3>
         <p>Relocation problems rarely happen because of transportation alone. Most issues begin during planning. We have solved thousands of house relocations, office moves, vehicle transportation, storage requirements and interstate shifting challenges across India. Every assignment follows a planned schedule instead of rushed execution, making the moving day much easier to manage.</p>
         <h3>Local Packing and Moving Experience in Raipur</h3>
         <p>Raipur is expanding towards areas such as <em>Naya Raipur, Shankar Nagar, Devendra Nagar and Avanti Vihar</em>, while older neighbourhoods have narrower internal roads and busy commercial traffic. Some residential societies allow loading only during fixed hours. Others require advance security approval.</p>
@@ -910,7 +910,7 @@ $htmlcontent6 = "
         <p>Every household contains different types of belongings. Furnitures, modular beds, televisions, refrigerators, washing machines, office systems, fragile decorative items. These all require different protection methods. Our team uses multiple packing layers depending on the item rather than following one standard approach.</p>
         <h3>Why Raipuri Families Trust Us:</h3>
         <ul class='fs-6 fw-bold ps-5 mb-3'>
-            <li>23+ Years of Trust since 2003</li>
+            <li>$yearsExperience+ years of Trust since $foundedYear</li>
             <li>IBA Approved Certification</li>
             <li>ISO 9001:2015 Certified</li>
             <li>Government Authorized Company</li>
@@ -953,7 +953,7 @@ $htmlcontent6 = "
 <h4>Home Shifting Services in $city</h4>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -961,7 +961,7 @@ $htmlcontent6 = "
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <h4>Office Shifting Services in $city</h4>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -973,7 +973,7 @@ $htmlcontent6 = "
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -998,7 +998,7 @@ $htmlcontent6 = "
 
       <!-- RIGHT IMAGE -->
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -1067,7 +1067,7 @@ $htmlcontent6 = "
 </div>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -1081,7 +1081,7 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold'> Areas We Regularly Handle Around Raipur</h4>
@@ -1127,10 +1127,10 @@ else {
 
    $htmlcontent = "
    <h2 class='fw-bold mb-3 text-danger'> $company3 in $city</h2>
-        <p>Finding <strong>Packers and Movers in $city</strong> who truly understand the stress of shifting is not always simple. Every family has its own rhythm, every office has its own setup, and every move demands a different level of care. VP Max Packers and Movers in <strong><a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-danger text-decoration-underline'>$city</a></strong> has steadily earned a name as a reliable, experienced, and professional packers and movers company, especially for customers who want safe handling, fair pricing, and a team that behaves responsibly from start to finish.</p>
+        <p>Finding <strong>Packers and Movers in $city</strong> who truly understand the stress of shifting is not always simple. Every family has its own rhythm, every office has its own setup, and every move demands a different level of care. Sewika Packers and Movers in <strong><a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-danger text-decoration-underline'>$city</a></strong> has steadily earned a name as a reliable, experienced, and professional packers and movers company, especially for customers who want safe handling, fair pricing, and a team that behaves responsibly from start to finish.</p>
         <p>Whether you're searching for movers and packers in $city, Movers near me $city, Packers and movers near me $city, or even <strong>international movers from $city</strong>, our packing moving company is one of the few companies that provides a complete end-to-end moving solution under one roof.</p>
         <p>This page guides you through their services, local expertise, packing standards, benefits, and the unique strengths that help us stand out among <strong>$city best moving companies</strong>.</p>
-        <p>VP Max Packers and Movers in $city force specialized quilting and moving services, offer
+        <p>Sewika Packers and Movers in $city force specialized quilting and moving services, offer
                     excellent relocation results as well transportation, caravan, effects, disassembly, budge, unit
                     product, companion service, loading, unloading, quilting, and discharging. Despite the time, you
                     will decide anytime and provide your order.</p>
@@ -1140,7 +1140,7 @@ else {
                     offer area unit shifting, bike stirring, and different effects likewise.</p>"
     ;
    $htmlcontent1 = "
-        <h3 class='fs-4 fw-bold'>Why VP Max Packers and Movers Is Trusted Across $city</h3>
+        <h3 class='fs-4 fw-bold'>Why Sewika Packers and Movers Is Trusted Across $city</h3>
         <p>Most individuals search for Trustworthy movers and packs in the $city area, Local movers in $city, Reasonable Movers in the $city area or even Low-cost Movers in the $city area. However, pricing is not the only concern, as consumers are also looking for a dependable, safe, and accountable mover. With our success, we prove to have built our reputation around the habits of punctuality when we go to work, clean packing products, respectful behavior, transparent billing, and care in handling all items in the moving process.</p>
         <p class='fs-5 fw-bold'>Here's what makes them different:</p>
         <span class='fs-6 fw-bold'>Professional Expertise for Every Type of Move</span>
@@ -1156,14 +1156,14 @@ else {
     ";
 
    $htmlcontent2 = "
-<h3 class='fs-4 fw-bold'>VP Max Packers and Movers Services in $city</h3>
+<h3 class='fs-4 fw-bold'>Sewika Packers and Movers Services in $city</h3>
 
 <p>Our company offers all major relocation solutions, making it one of the best packers and movers in $city for both residential and commercial moves.</p>
 
 <span class='fs-5 fw-bold'>Home Shifting Services in $city</span>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
+<p class='fs-6 fw-bold mb-0'>Sewika provides:</p>
 <ul class='mb-2 ms-4'>
   <li>Systematic inspection and planning</li>
   <li>Safe packing of furniture, kitchen items, electronics</li>
@@ -1171,7 +1171,7 @@ else {
   <li>Re-arrangement support after delivery</li>
 </ul>
 
-<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, VP Max Packers and Movers fits the requirement well.</p>
+<p>Whether you search for house movers in $city, house movers near $city, or Professional household shifting in $city, Sewika Packers and Movers fits the requirement well.</p>
 
 <span class='fs-5 fw-bold'>Office Shifting Services in $city</span>
 <p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Their team specialises in:</p>
@@ -1183,7 +1183,7 @@ else {
   <li>Timely and organised shifting</li>
 </ul>
 
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
+<p>This is why businesses prefer Sewika, residential and commercial movers for relocating within or outside $city.</p>
 
 
 <section class='py-5 bg-white'>
@@ -1208,7 +1208,7 @@ else {
 
       <!-- RIGHT IMAGE -->
       <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/gallery/car.jpg') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
+        <img src='" . base_url('assets/images/stock/night-haul.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
       </div>
 
     </div>
@@ -1248,7 +1248,7 @@ else {
 </ul>
 ";
 $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
+<h4 class='fs-4 fw-bold'>Packing Standards That Set Sewika Apart</h4>
 
 <p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
 
@@ -1262,12 +1262,12 @@ $htmlcontent3 = "
   <li>Custom wooden crates for fragile items</li>
 </ul>
 
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
+<p>This professional approach makes customers trust Sewika Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
 ";
 $htmlcontent4 = "
 <h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
 
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
+<p>Sewika serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. Whether someone searches for Moving companies near me $city, Moving services in $city, or Packing and moving services in $city, they will find coverage across:</p>
 
 <ul class='mb-2 ms-4'>
   <li>City centre areas</li>
@@ -1283,9 +1283,9 @@ $htmlcontent4 = "
 <p>Their reach is one reason they are listed among top-rated packers and movers in $city.</p>
 ";
 $htmlcontent5 = "
-<h4 class='fs-4 fw-bold'>VP Max Packers and Movers Reviews - What Customers Say</h4>
+<h4 class='fs-4 fw-bold'>Sewika Packers and Movers Reviews - What Customers Say</h4>
 
-<p>Many customers say their anxiety reduced the moment the VP Max team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
+<p>Many customers say their anxiety reduced the moment the Sewika team entered their home. Their packaging style, politeness, and patience have made them a regular suggestion for anyone looking for verified packers and movers in $city.</p>
 
 <span class='fs-6 fw-bold'>Common appreciation points include:</span>
 
@@ -1303,7 +1303,7 @@ $htmlcontent6 = "
     <div class='container'>
       <div class='row'>          
           <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Call VP Max Packers and Movers in $city - Move Smart, Move Safe</h5>
+            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Call Sewika Packers and Movers in $city - Move Smart, Move Safe</h5>
               <p class='text-secondary mb-4 fs-6 lh-lg'>We provide an easy, stress free experience when relocating; whether you're relocating homes, moving to another office location, or sending a vehicle across India.</p>
               <div class='row align-items-center g-4 mb-4'>
               <div class='col-12 col-md-7'>
@@ -1327,7 +1327,7 @@ $htmlcontent6 = "
                 </div>
               </div>
             </div>
-            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or VP Max packers and movers trusted company, your search ends here.</p>
+            <p class='text-secondary mb-0 fs-6 lh-lg'>If you're searching for Best packers and movers in $city, Reliable movers and packers in $city, or Sewika Packers and Movers trusted company, your search ends here.</p>
           </div>
           </div>
     </div>

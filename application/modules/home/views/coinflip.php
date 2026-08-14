@@ -18,8 +18,8 @@
     ],
     [
       "img" => "since2003.png",
-      "title" => "23+ Years of Trust",
-      "desc" => "Since 2003, we are serving across the country as one of the best Packers and Movers company."
+      "title" => "$yearsExperience+ Years of Trust",
+      "desc" => "Since $foundedYear, we are serving across the country as one of the best Packers and Movers company."
     ]
   ];
   ?>
@@ -27,9 +27,9 @@
   <div class="container py-4" itemscope itemtype="https://schema.org/MovingCompany">
 
     <!-- Core Business Info -->
-    <meta itemprop="name" content="VP MAX PACKERS AND MOVERS">
-    <meta itemprop="url" content="https://vpmaxpackersandmovers.com/">
-    <meta itemprop="logo" content="https://vpmaxpackersandmovers.com/assets/images/vplogomaxx.png">
+    <meta itemprop="name" content="<?= $company3 ?>">
+    <meta itemprop="url" content="<?= base_url() ?>">
+    <meta itemprop="logo" content="<?= base_url('assets/images/brand/sewika-logo.png') ?>">
 
     <!-- Certifications -->
     <div itemprop="hasCredential" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">

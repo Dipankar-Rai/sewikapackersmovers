@@ -16,12 +16,12 @@
           <h2 class="section-title themed-heading">Loading and <span>Unloading</span></h2>
           <p>Packers and Carriers is engaged in offering Loading Services to guests. These are executed by our professionals who ensure that the goods remain safe and intact during the entire process of loading and unloading. Heavy items are placed at the bottom, and lightweight & fragile products on top. Our team ensures proper handling at every step.</p>
 
-          <p>We offer trained and skilled staff that are experts in loading and unloading. Packing the goods with complete efficiency only becomes successful if they are loaded and unloaded with care. <b>VP Max Packers and Movers</b> ensure every item is moved properly and placed securely at your new location.</p>
+          <p>We offer trained and skilled staff that are experts in loading and unloading. Packing the goods with complete efficiency only becomes successful if they are loaded and unloaded with care. <b>Sewika Packers and Movers</b> ensure every item is moved properly and placed securely at your new location.</p>
 
           <p>We understand how stressful relocation can be. That’s why we take full responsibility for your belongings. Our team uses advanced tools, modern equipment, and follows safety protocols throughout the shifting process.</p>
 
           <div class="service-image mt-4">
-            <img src="<?= base_url() ?>assets/images/gallery/loading.jpg" alt="Loading and Unloading Services" loading="lazy" class="serimg service-img-hover" />
+            <img src="<?= base_url() ?>assets/images/loading.jpg" alt="Loading and Unloading Services" loading="lazy" class="serimg service-img-hover" />
           </div>
         </div>
       </div>

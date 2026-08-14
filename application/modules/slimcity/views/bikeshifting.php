@@ -24,7 +24,7 @@
 
        <h2 class="fw-bold mb-3 red-color">Bike Relocation Service in <?= $city ?></h2>
 
-                    <p>For <strong>Bike Transportation Services in <?= $city ?></strong> that you can count on, look no further than VP Max Packers and Movers as your trusted, dependable, secure, and expert moving company. We know that your bike is not just a mode of transit; it’s an integral part of your daily life journey, your adventure partner, and your memory keeper. If it's your daily commuter bike or a prized possession, we handle it with extreme care, ensuring your bike’s safety.</p>
+                    <p>For <strong>Bike Transportation Services in <?= $city ?></strong> that you can count on, look no further than Sewika Packers and Movers as your trusted, dependable, secure, and expert moving company. We know that your bike is not just a mode of transit; it’s an integral part of your daily life journey, your adventure partner, and your memory keeper. If it's your daily commuter bike or a prized possession, we handle it with extreme care, ensuring your bike’s safety.</p>
 
                     <p>Our expert professionals make sure every stage of the procedure, from picking up to wrapping and shipment, is executed with accuracy and precision. We use excellent supplies for safe packaging, modern transport methods, and properly maintained vehicles to guarantee your bike arrives at its final location securely and on schedule. Either you’re shifting within <?= $city ?> or relocating to a different city, our Bike Transport Services by bus and Bike Transport Services by train provide reasonable, versatile services suitable to your timetable and affordability.</p>
                     <p>Our Packers and Movers Company does not only transport bikes; we relocate assurance, security, and fulfillment. With us, you can be relaxed that your ride is in the most secure hands, shipped just the way you gave it—effortless, secure, and free of scratches.</p>
@@ -34,7 +34,7 @@
       <!-- RIGHT IMAGE -->
       <div class="col-lg-6 text-center mt-4 mt-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity1.webp'); ?>" 
+          src="<?= base_url('assets/images/service/service_3.webp'); ?>" 
           alt="Bike Relocation Service in <?= $city ?>" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -81,7 +81,7 @@
                         <p>Insurance protection, GPS monitoring, paperwork, and awaiting time expenses during the journey can drastically affect the final journey cost.</p>
                         <div>
                             <span class="red-color">Packers and Movers in <?= $city ?> Price per km</span>
-                            <p>Apart from bikes, we also manage full house and corporate shifting all over India. Our Packers and Movers in the <?= $city ?> price-per-km system offer honesty and equitable pricing for every customer. Costs generally range from 15 to 25 per kilometer based on the total load, road circumstances, and vehicle dimensions. This versatile costing technique ensures that you only pay for the real miles covered—no additional expenses and zero unexpected surprises. Whether you’re shifting a two-wheeler or an entire home, VP Max offers cost-effective, dependable shifting.</p>
+                            <p>Apart from bikes, we also manage full house and corporate shifting all over India. Our Packers and Movers in the <?= $city ?> price-per-km system offer honesty and equitable pricing for every customer. Costs generally range from 15 to 25 per kilometer based on the total load, road circumstances, and vehicle dimensions. This versatile costing technique ensures that you only pay for the real miles covered—no additional expenses and zero unexpected surprises. Whether you’re shifting a two-wheeler or an entire home, Sewika offers cost-effective, dependable shifting.</p>
                         </div>
 
 
@@ -93,7 +93,7 @@
                                     <div class="card h-100 shadow-sm border-0">
                                         <div class="card-body">
                                             <p class="card-text">
-                                                "VP Max handled my 150cc bike transportation by train flawlessly. Packed nicely, trackable updates. Paid 4,600 worth of every rupee."
+                                                "Sewika handled my 150cc bike transportation by train flawlessly. Packed nicely, trackable updates. Paid 4,600 worth of every rupee."
                                             </p>
                                             <h6 class="mt-3 mb-0 text-end text-muted">– Mr. Shaikh, Pune-Mumbai</h6>
                                         </div>
@@ -130,7 +130,7 @@
       <!-- LEFT IMAGE -->
       <div class="col-lg-6 text-center mb-4 mb-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity3.webp'); ?>" 
+          src="<?= base_url('assets/images/service/service_6.webp'); ?>" 
           alt="Bike Transportation Options in <?= $city ?>" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -245,7 +245,7 @@
                                     </div>
 
                                     <div class="faq-item mb-3 p-3 rounded shadow-sm" style="background:#f8f9fa;">
-                                        <p class="fw-bold text-dark mb-1">Q: Does VP Max Packers and Movers provide transit insurance?</p>
+                                        <p class="fw-bold text-dark mb-1">Q: Does Sewika Packers and Movers provide transit insurance?</p>
                                         <p class="text-secondary mb-0">A: Yes. All our bike transportation choices can have insurance coverage. We make it a part of the quotation so you're conscious of it upfront.</p>
                                     </div>
                                 </div>
@@ -253,10 +253,10 @@
                         </section>
 
                         <h5 class="fw-bold mt-4 red-color">Conclusion</H5>
-                        <p>At VP Max Packers and Movers, our dedication to outstanding service is apparent in every step of the procedure, from the first quotation to the final departure. By combining advanced packing methods, adaptable shipping alternatives, and professional handling, we make sure your bike arrives at its final destination in the same state that it left, free of damages and without incident.</p>
+                        <p>At Sewika Packers and Movers, our dedication to outstanding service is apparent in every step of the procedure, from the first quotation to the final departure. By combining advanced packing methods, adaptable shipping alternatives, and professional handling, we make sure your bike arrives at its final destination in the same state that it left, free of damages and without incident.</p>
 
                         <p>Our clients constantly compliment us for our flawless shipments, punctual interaction, and transparent updates all along the journey. Whether you choose Bike Transport Services by Bus, train, or via dedicated transport carriers, we customize each trip to meet your requirements  combining convenience, expense, and security with care.</p>
-                        <p>So, when you look for “<strong>Bike Transportation Services in <?= $city ?> Near Me</strong>,” trust VP Max Packers and Movers to provide more than just your bike; we give you peace of mind, dependability, and outstanding service every single time.</p>
+                        <p>So, when you look for “<strong>Bike Transportation Services in <?= $city ?> Near Me</strong>,” trust Sewika Packers and Movers to provide more than just your bike; we give you peace of mind, dependability, and outstanding service every single time.</p>
                     </div>
                 </div>
             </div>

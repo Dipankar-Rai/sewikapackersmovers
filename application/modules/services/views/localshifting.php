@@ -17,7 +17,7 @@
           <h2 class="section-title themed-heading">Local <span>Shifting</span></h2>
           <p>Movers and Packers Provider offering service to our customers throughout India. Our guests are provided well-maintained moving vehicles, trucks, and secure containers. You can be totally assured as our services are professionally designed to ensure complete customer satisfaction. </p>
           <p>Each aspect of our relocation services—from packing to unloading—is handled with care by our experienced team. We follow a systematic and safe approach ensuring your items reach their new location without any damage.</p>
-          <p><b>VP Max Packers and Movers</b> offers the most reliable and affordable local shifting services across India. Whether it’s a home, apartment, or office relocation within the city, we specialize in fast and secure moves to reduce your stress.</p>
+          <p><b>Sewika Packers and Movers</b> offers the most reliable and affordable local shifting services across India. Whether it’s a home, apartment, or office relocation within the city, we specialize in fast and secure moves to reduce your stress.</p>
           <div class="service-image mt-4">
             <img src="<?= base_url() ?>assets/images/service/service_4.webp" alt="Local Shifting Services" loading="lazy" class="serimg service-img-hover" />
           </div>

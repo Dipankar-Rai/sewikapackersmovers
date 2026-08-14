@@ -33,7 +33,30 @@
                 <div class="col-lg-6">
             <div class="bg-white rounded-4 p-3 h-100 shadow-sm border border-light d-flex align-items-center justify-content-center">
                 <div class="w-100 text-center">
-                    <img src="<?= base_url('assets/images/payment/qrcode_vpmax.webp') ?>" alt="VP Max Packers and Movers SBI QR Code" class="img-fluid rounded-3 shadow-sm border" style="max-height: 520px; object-fit: contain;">
+                <?php if ($bankQr): ?>
+                    <img src="<?= base_url('assets/images/payment/' . $bankQr) ?>"
+                         alt="<?= $company3 ?> UPI QR code"
+                         class="img-fluid rounded-3 shadow-sm border"
+                         style="max-height: 520px; object-fit: contain;">
+                <?php else: ?>
+                    <?php /* No QR is shown until a genuine one exists. An out-of-date
+                             QR would quietly collect payments for the wrong account. */ ?>
+                    <div class="p-5">
+                        <div class="bg-cyan-soft text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width:72px;height:72px;">
+                            <i class="fa-solid fa-qrcode fs-2"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-dark">Request a payment QR</h3>
+                        <p class="text-muted mb-4">
+                            Message us on WhatsApp and we will send a QR code for your booking,
+                            along with the invoice reference to quote against it.
+                        </p>
+                        <a href="<?= $whatsapphtml ?>" target="_blank" rel="noopener"
+                           class="btn btn-success">
+                            <i class="fab fa-whatsapp me-2"></i> Request on WhatsApp
+                        </a>
+                    </div>
+                <?php endif ?>
                 </div>
             </div>
         </div>
@@ -49,27 +72,27 @@
                     <div class="border rounded-3 overflow-hidden">
                         <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-light bg-opacity-50">
                             <span class="text-muted small fw-bold text-uppercase">Beneficiary Name</span>
-                            <span class="fw-bold text-dark text-end">VP MAX PACKERS AND MOVERS</span>
+                            <span class="fw-bold text-dark text-end"><?= $bankAccountName ?></span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-light bg-opacity-50">
                             <span class="text-muted small fw-bold text-uppercase">Bank Name</span>
-                            <span class="fw-bold text-dark">State Bank of India</span>
+                            <span class="fw-bold text-dark"><?= $bankName ?></span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                             <span class="text-muted small fw-bold text-uppercase">Account Type</span>
-                            <span class="badge bg-cyan-soft text-dark fw-bold border border-info">Current Account</span>
+                            <span class="badge bg-cyan-soft text-dark fw-bold border border-info"><?= $bankAccountType ?></span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-cyan-soft">
                             <span class="text-dark small fw-bold text-uppercase">Account A/C</span>
-                            <span class="fw-bold text-dark font-monospace fs-5">44473700074</span>
+                            <span class="fw-bold text-dark font-monospace fs-5"><?= $bankAccount ?></span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-cyan-soft">
                             <span class="text-dark small fw-bold text-uppercase">Bank IFSC</span>
-                            <span class="fw-bold text-dark font-monospace fs-5">SBIN0003218</span>
+                            <span class="fw-bold text-dark font-monospace fs-5"><?= $bankIfsc ?></span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center p-3 bg-red-soft">
                             <span class="text-red small fw-bold text-uppercase">Merchant UPI ID</span>
-                            <span class="fw-bold text-dark text-break ps-2">vp452010maxpackersandmovers@sbi</span>
+                            <span class="fw-bold text-dark text-break ps-2"><?= $bankUpi ?></span>
                         </div>
                     </div>
                 </div>

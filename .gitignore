@@ -1,7 +1,3 @@
-# Local config — copy the .example files and fill in your own values
-application/config/database.php
-admin/config/database.php
-
 # Runtime
 application/logs/*.php
 application/cache/*

@@ -130,5 +130,3 @@
     });
   });
 </script>
-
-<?php $this->load->view('template/allindiabranch.php'); ?>

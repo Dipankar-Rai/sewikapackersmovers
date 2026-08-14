@@ -15,10 +15,10 @@
         <div class="service-content">
           <h2 class="section-title themed-heading">Domestic <span>Shifting</span></h2>
           <p>Our Packers and Movers have been hand-picked for their expertise, professionalism, and courteous behavior. From packing to unloading, our team ensures a smooth and well-organized shifting process that gives you peace of mind.</p>
-          <p>We go above and beyond to make sure your belongings arrive safely and on time. When it comes to protecting your valuable possessions, don’t settle for just any company. Trust VP Max Packers and Movers for a secure, affordable, and timely shifting experience — within India.</p>
+          <p>We go above and beyond to make sure your belongings arrive safely and on time. When it comes to protecting your valuable possessions, don’t settle for just any company. Trust Sewika Packers and Movers for a secure, affordable, and timely shifting experience — within India.</p>
           <p>It is crucial to hire an experienced and professional team for smooth and reliable domestic shifting. Choose our services to ensure a hassle-free and secure relocation.</p>
           <div class="service-image mt-4">
-            <img src="<?= base_url() ?>assets/images/gallery/domestic.jpg" alt="Domestic Shifting Service" loading="lazy" class="serimg service-img-hover" />
+            <img src="<?= base_url() ?>assets/images/stock/road-convoy.webp" alt="Domestic Shifting Service" loading="lazy" class="serimg service-img-hover" />
           </div>
         </div>
       </div>

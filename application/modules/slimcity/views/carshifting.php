@@ -16,9 +16,9 @@
                 <div class="city-info mb-4">
                     <h2 class="fw-bold mb-3 red-color"> Car transportation Services in <?= $city ?></h2>
 
-                    <p>Moving your vehicle safely from cities or states entails more than a transport truck — it takes confidence, experience, and professionalism. <strong>VP Max Packers and Movers</strong> is one of the best car moving services in <?= $city ?>, covering complete peace of mind through our trustworthy, safe, and cost-effective vehicle shifting services. Whether you’re moving your family car, luxury vehicle, or business fleet, our experienced logistics experts ensure every transport is executed with precision and care.</p>
+                    <p>Moving your vehicle safely from cities or states entails more than a transport truck — it takes confidence, experience, and professionalism. <strong>Sewika Packers and Movers</strong> is one of the best car moving services in <?= $city ?>, covering complete peace of mind through our trustworthy, safe, and cost-effective vehicle shifting services. Whether you’re moving your family car, luxury vehicle, or business fleet, our experienced logistics experts ensure every transport is executed with precision and care.</p>
 
-                    <p>From the initial inspection to the last delivery, we offer door-to-door car transport services in <?= $city ?> with special emphasis on safety, punctuality, and customer satisfaction. With a perfect combination of technology, expert professionals, and customized carriers, VP Max Packers and Movers has emerged as the most trusted one for <strong>Safe Car Transportation Services in <?= $city ?></strong>.</p>
+                    <p>From the initial inspection to the last delivery, we offer door-to-door car transport services in <?= $city ?> with special emphasis on safety, punctuality, and customer satisfaction. With a perfect combination of technology, expert professionals, and customized carriers, Sewika Packers and Movers has emerged as the most trusted one for <strong>Safe Car Transportation Services in <?= $city ?></strong>.</p>
 
                     <section class="py-5">
   <div class="container">
@@ -29,7 +29,7 @@
         <div class="city-info mb-4"> 
           <h2 class="fw-bold mb-3 red-color">Why Our Moving Company for Car Transportation in <?= $city ?>?</h2>
 
-          <p>When you transport your car, we know it's not a vehicle — it's an emotion, a prized possession, and a part of your daily routine. That is why VP Max Packers and Movers offers an unparalleled blend of experience, dependability, and openness in every relocation.</p>
+          <p>When you transport your car, we know it's not a vehicle — it's an emotion, a prized possession, and a part of your daily routine. That is why Sewika Packers and Movers offers an unparalleled blend of experience, dependability, and openness in every relocation.</p>
 
           <span class="fw-bold text-dark fs-5 mt-3">Expert Handling & Modern Equipment</span>
           <p>Our company employs state-of-the-art loading mechanisms and state-of-the-art car carriers that include hydraulic ramps, lock mechanisms for safety, and safety straps to avoid any scratches or damage while shipping. Be it a hatchback or an SUV, your vehicle is treated with utmost care.</p>
@@ -47,7 +47,7 @@
       <!-- RIGHT IMAGE -->
       <div class="col-lg-6 text-center mt-4 mt-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity1.webp'); ?>" 
+          src="<?= base_url('assets/images/service/service_3.webp'); ?>" 
           alt="Car Transportation Services in $city" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -90,7 +90,7 @@
       <!-- LEFT IMAGE -->
       <div class="col-lg-6 text-center mb-4 mb-lg-0">
         <img 
-          src="<?= base_url('assets/images/gallery/slimcity2.webp'); ?>" 
+          src="<?= base_url('assets/images/stock/warehouse-pallets.webp'); ?>" 
           alt="Secure Car Transportation Services in <?= $city ?>" loading="lazy"
           class="img-fluid rounded shadow">
       </div>
@@ -99,7 +99,7 @@
       <div class="col-lg-6">
         <div>
           <h4 class="fw-bold mt-4 red-color">Secure Car Transportation Services in <?= $city ?> – Our Safety Commitment</h4>
-          <p>At VP Max Packers and Movers, safety isn't a guarantee — it's our mantra. From the time your vehicle is taken in charge, it's protected under a series of protective layers.</p>
+          <p>At Sewika Packers and Movers, safety isn't a guarantee — it's our mantra. From the time your vehicle is taken in charge, it's protected under a series of protective layers.</p>
 
           <span class="fw-bold text-dark fs-5 mt-3">Enclosed Car Carriers</span>
           <p>For luxury and high-end cars, enclosed carriers provide zero exposure to weather, dust, or road abrasive materials.</p>
@@ -131,7 +131,7 @@
                                     <div class="card h-100 shadow-sm border-0">
                                         <div class="card-body">
                                             <p class="card-text">
-                                                "Exceptional service! VP Max Packers and Movers took my car from <?= $city ?> to Delhi without even a scratch. I was getting real-time updates during the entire journey."
+                                                "Exceptional service! Sewika Packers and Movers took my car from <?= $city ?> to Delhi without even a scratch. I was getting real-time updates during the entire journey."
                                             </p>
                                             <h6 class="mt-3 mb-0 text-end text-muted">– Anjali Mehta</h6>
                                         </div>
@@ -142,7 +142,7 @@
                                     <div class="card h-100 shadow-sm border-0">
                                         <div class="card-body">
                                             <p class="card-text">
-                                                "Highly professional and reasonably priced. The staff were courteous, on-time, and treated my car very well. I will certainly refer VP Max to anyone seeking secure transportation of a car."
+                                                "Highly professional and reasonably priced. The staff were courteous, on-time, and treated my car very well. I will certainly refer Sewika to anyone seeking secure transportation of a car."
                                             </p>
                                             <h6 class="mt-3 mb-0 text-end text-muted">– Rahul Deshmukh</h6>
                                         </div>
@@ -232,9 +232,9 @@
                         </div>
 
                         <h5 class="fw-bold mt-4 red-color">Conclusion</H5>
-                            <p>Moving your car should never be stressful — and with VP Max Packers and Movers, it never is. We are one of the Best Car Transportation Services in <?= $city ?>, combining cutting-edge logistics, experienced staff, and a customer-first approach to provide a seamless and secure experience.</p>
+                            <p>Moving your car should never be stressful — and with Sewika Packers and Movers, it never is. We are one of the Best Car Transportation Services in <?= $city ?>, combining cutting-edge logistics, experienced staff, and a customer-first approach to provide a seamless and secure experience.</p>
 
-                            <p>From car shifting locally in <?= $city ?> to inter-state vehicle transport, all our projects showcase our assurance of safety, speed, and satisfaction. So, plan your next move and look for Safe Car Transportation Services in <?= $city ?> — and that's where VP Max Packers and Movers come in — because your car is worth nothing but the best.</p>
+                            <p>From car shifting locally in <?= $city ?> to inter-state vehicle transport, all our projects showcase our assurance of safety, speed, and satisfaction. So, plan your next move and look for Safe Car Transportation Services in <?= $city ?> — and that's where Sewika Packers and Movers come in — because your car is worth nothing but the best.</p>
                     </div>
                 </div>
             </div>

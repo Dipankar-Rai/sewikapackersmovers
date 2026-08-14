@@ -15,7 +15,7 @@
         <div class="service-content">
           <h2 class="section-title themed-heading">Bike <span>Transportation</span></h2>
           <p>We offer professional and reliable bike transportation services nationwide. Whether you're moving across states or relocating within the city, your two-wheeler will be handled with the utmost care using advanced wrapping, safety locks, and customized carriers.</p>
-          <p>VP Max Packers and Movers ensures your bike remains damage-free and delivered on time. Our services include doorstep pickup, secure packaging, insured transport, and real-time updates to give you peace of mind.</p>
+          <p>Sewika Packers and Movers ensures your bike remains damage-free and delivered on time. Our services include doorstep pickup, secure packaging, insured transport, and real-time updates to give you peace of mind.</p>
           <div class="service-image mt-4">
             <img src="<?= base_url() ?>assets/images/service/service_1.webp" alt="Bike Transport Services" loading="lazy" class="serimg service-img-hover" />
           </div>

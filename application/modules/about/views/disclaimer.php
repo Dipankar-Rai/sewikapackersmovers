@@ -37,7 +37,7 @@
     <div class="container content-section py-5">
         <div class="row">
             <div class="col-lg-10 mx-auto">
-                <p class="lead">The information provided by VP Max Packers and Movers on our website and through our services is for general informational purposes only. Please read this disclaimer carefully before using our services or relying on any information provided.</p>
+                <p class="lead">The information provided by Sewika Packers and Movers on our website and through our services is for general informational purposes only. Please read this disclaimer carefully before using our services or relying on any information provided.</p>
 
                 <h2>1. General Information</h2>
                 <p class="mb-4">All information on this website is provided in good faith. However, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the website or our services.</p>
@@ -65,7 +65,7 @@
                 <p class="mb-4">While we strive to provide services as scheduled, we cannot guarantee uninterrupted or error-free service delivery. Service availability may be affected by factors beyond our control, including but not limited to weather conditions, traffic, natural disasters, or other unforeseen circumstances.</p>
 
                 <h2>4. Limitation of Liability</h2>
-                <p>Under no circumstances shall VP Max Packers and Movers be liable for any direct, indirect, incidental, consequential, or special damages arising from:</p>
+                <p>Under no circumstances shall Sewika Packers and Movers be liable for any direct, indirect, incidental, consequential, or special damages arising from:</p>
                 <ul class="mb-4">
                     <li>Use or inability to use our website or services</li>
                     <li>Reliance on any information provided on our website</li>
@@ -77,7 +77,7 @@
                 </ul>
 
                 <h2>5. Third-Party Links and Content</h2>
-                <p>Our website may contain links to third-party websites or services that are not owned or controlled by VP Max Packers and Movers. We have no control over and assume no responsibility for:</p>
+                <p>Our website may contain links to third-party websites or services that are not owned or controlled by Sewika Packers and Movers. We have no control over and assume no responsibility for:</p>
                 <ul class="mb-4">
                     <li>The content, privacy policies, or practices of any third-party websites</li>
                     <li>Products or services offered by third parties</li>
@@ -117,7 +117,7 @@
                 </ul>
 
                 <h2>9. Force Majeure</h2>
-                <p>VP Max Packers and Movers shall not be held liable for any failure or delay in performing services due to circumstances beyond our reasonable control, including but not limited to:</p>
+                <p>Sewika Packers and Movers shall not be held liable for any failure or delay in performing services due to circumstances beyond our reasonable control, including but not limited to:</p>
                 <ul class="mb-4">
                     <li>Acts of God (earthquakes, floods, storms, etc.)</li>
                     <li>War, terrorism, or civil unrest</li>
@@ -141,10 +141,10 @@
                 </ul>
 
                 <h2>12. Intellectual Property</h2>
-                <p class="mb-4">All content on this website, including text, graphics, logos, images, and software, is the property of VP Max Packers and Movers or its content suppliers and is protected by intellectual property laws. Unauthorized use of any content may violate copyright, trademark, and other laws.</p>
+                <p class="mb-4">All content on this website, including text, graphics, logos, images, and software, is the property of Sewika Packers and Movers or its content suppliers and is protected by intellectual property laws. Unauthorized use of any content may violate copyright, trademark, and other laws.</p>
 
                 <h2>13. Indemnification</h2>
-                <p>By using our website and services, you agree to indemnify and hold harmless VP Max Packers and Movers, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:</p>
+                <p>By using our website and services, you agree to indemnify and hold harmless Sewika Packers and Movers, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:</p>
                 <ul class="mb-4">
                     <li>Your use of our website or services</li>
                     <li>Your violation of these terms or any applicable laws</li>
@@ -161,7 +161,7 @@
                 <h2>16. Contact Information</h2>
                 <p>If you have any questions or concerns regarding this disclaimer, please contact us:</p>
                 <ul class="mb-4">
-                    <li><strong>Company:</strong> VP Max Packers and Movers</li>
+                    <li><strong>Company:</strong> Sewika Packers and Movers</li>
                     <li><strong>Email:</strong> <?= $mail ?></li>
                     <li><strong>Phone:</strong> <?= $phone ?></li>
                     <li><strong>Address:</strong> <?= $address ?></li>

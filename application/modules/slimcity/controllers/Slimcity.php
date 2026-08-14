@@ -31,8 +31,8 @@ class Slimcity extends MX_Controller
 		$data['city'] = $city;
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
-		$data['title'] = "IBA Approved Packers Movers in $city | Call +91 9630263460";
-		$data['description'] = "Indian Banks Association (IBA) certified Packers and Movers in $city by VP Max Packers and Movers - offering trusted, safe, and hassle-free relocation solutions tailored to your every shifting need.";
+		$data['title'] = "IBA Approved Packers Movers in $city | Call +91 " . $this->comp['phone'];
+		$data['description'] = "Indian Banks Association (IBA) certified Packers and Movers in $city by Sewika Packers and Movers - offering trusted, safe, and hassle-free relocation solutions tailored to your every shifting need.";
 		$data['keywords'] = "IBA Approved Packers and Movers in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "iba";
@@ -50,7 +50,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "$city Office Moving and Shifting service";
-		$data['description'] = "VPMAX Packers and Movers is the trusted relocators for office relocation in $city. We ensure timely delivery and safe handling for a smooth, hassle-free move.";
+		$data['description'] = "Sewika Packers and Movers is the trusted relocators for office relocation in $city. We ensure timely delivery and safe handling for a smooth, hassle-free move.";
 		$data['keywords'] = "Office Moving service in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "office";
@@ -179,7 +179,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "Courier service from $city to all Over India";
-		$data['description'] = "VPMAX Packers and movers is the trusted company for courier services in $city. With affordable pricing and unmatched convenience, we are the top choice for reliable and efficient shipping in $city.";
+		$data['description'] = "Sewika Packers and Movers is the trusted company for courier services in $city. With affordable pricing and unmatched convenience, we are the top choice for reliable and efficient shipping in $city.";
 		$data['keywords'] = "Courier services in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "courier";
@@ -196,8 +196,8 @@ class Slimcity extends MX_Controller
 		$data['city'] = $city;
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
-		$data['title'] = "International Packers and Movers from $city | IBA Approved | VP Max Packers";
-		$data['description'] = "Looking for international packers and movers from $city? VP Max Packers offers IBA approved, safe & affordable relocation with door-to-door services globally, insurance & fast delivery. Get a free quote today!";
+		$data['title'] = "International Packers and Movers from $city | IBA Approved | Sewika Packers";
+		$data['description'] = "Looking for international packers and movers from $city? Sewika Packers offers IBA approved, safe & affordable relocation with door-to-door services globally, insurance & fast delivery. Get a free quote today!";
 		$data['keywords'] = "International services in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "international";
@@ -215,7 +215,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "Best Pet Relocation Services in $city | Safe & Reliable Relocation";
-		$data['description'] = "Looking for safe and professional pet transportation in $city? VPMAX offers secure, environmentally-friendly, and affordable pet relocation services across India. We ensure your pets travel with comfort, care, and expert supervision.";
+		$data['description'] = "Looking for safe and professional pet transportation in $city? SEWIKA offers secure, environmentally-friendly, and affordable pet relocation services across India. We ensure your pets travel with comfort, care, and expert supervision.";
 		$data['keywords'] = "Pet Transportation services in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "pet";
@@ -233,7 +233,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "Best Domestic Relocation Services in $city | Safe & Affordable Moving";
-		$data['description'] = "Looking for reliable domestic relocation services in $city? VP max packers and movers offers safe, efficient, and affordable home shifting solutions across India. Our expert movers ensure smooth and hassle-free domestic moves with complete care.";
+		$data['description'] = "Looking for reliable domestic relocation services in $city? Sewika Packers and Movers offers safe, efficient, and affordable home shifting solutions across India. Our expert movers ensure smooth and hassle-free domestic moves with complete care.";
 		$data['keywords'] = "domestic shifting services in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "domestic";
@@ -251,7 +251,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "Single Item Transport Service in $city | Quick & Affordable Delivery";
-		$data['description'] = "Need to move a single item in $city? VP Max Packers and Movers provides quick, safe, and affordable single item transport services. Whether it’s furniture, appliances, or fragile goods, we ensure secure and timely delivery with utmost care.";
+		$data['description'] = "Need to move a single item in $city? Sewika Packers and Movers provides quick, safe, and affordable single item transport services. Whether it’s furniture, appliances, or fragile goods, we ensure secure and timely delivery with utmost care.";
 		$data['keywords'] = "Single item transport services in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "single";
@@ -269,7 +269,7 @@ class Slimcity extends MX_Controller
 		$data['state'] = $state;
 		//     	$data['img']=base_url('assets')."/img/umbrella.jpg";
 		$data['title'] = "Local Packers and Movers in $city | Trusted & Affordable Shifting Service";
-		$data['description'] = "Looking for reliable local packers and movers in $city? VP Max Packers and Movers offers fast, safe, and budget-friendly local shifting services. From household items to furniture and appliances, we ensure secure and hassle-free relocation within the city.";
+		$data['description'] = "Looking for reliable local packers and movers in $city? Sewika Packers and Movers offers fast, safe, and budget-friendly local shifting services. From household items to furniture and appliances, we ensure secure and hassle-free relocation within the city.";
 		$data['keywords'] = "local packers and movers in $city";
 		$data['module'] = "slimcity";
 		$data['view_file'] = "local";

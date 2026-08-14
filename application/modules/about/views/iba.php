@@ -19,7 +19,7 @@
 
           <p>This is where IBA approved packers and movers make a real difference.</p>
 
-          <p>At VP Max Packers and Movers, IBA approval is not used as a marketing word. It is a working standard that affects how packing is done, how documents are issued, how vehicles are chosen, and how responsibility is handled after delivery.</p>
+          <p>At Sewika Packers and Movers, IBA approval is not used as a marketing word. It is a working standard that affects how packing is done, how documents are issued, how vehicles are chosen, and how responsibility is handled after delivery.</p>
         </div>
         <div class="city-info mb-4">
 
@@ -43,11 +43,11 @@
 
           <h3 class="fw-bold mt-4" style="color:#d90429;">IBA Approved Relocation Company You Can Rely On</h3>
 
-          <p>VP Max Packers and Movers IBA approved services are designed for customers who need proof, not promises.</p>
+          <p>Sewika Packers and Movers IBA approved services are designed for customers who need proof, not promises.</p>
 
           <p>Many of our clients come to us after facing issues with non-approved movers - rejected bills, unclear insurance papers, or missing documentation. That experience alone explains why IBA approved packers over regular local operators.</p>
 
-          <p>With VP Max IBA certified movers, customers receive:</p>
+          <p>With Sewika IBA certified movers, customers receive:</p>
 
           <ul>
             <li>Proper GST invoices</li>
@@ -71,7 +71,7 @@
           <p>3. Accountability<br>
             With verified IBA approved packers and movers, responsibility does not end after delivery. There is a system in place.</p>
 
-          <p>This is why VP Max bank approved packers and movers are regularly used for official transfers.</p>
+          <p>This is why Sewika bank approved packers and movers are regularly used for official transfers.</p>
 
           <h4 class="fw-bold mt-4" style="color:#d90429;">IBA Approved Packers for Home Shifting - Not Just for Corporates</h4>
 
@@ -102,7 +102,7 @@
             <li>Minimal downtime planning</li>
           </ul>
 
-          <p>This is why VP Max professional IBA approved movers are trusted for corporate and institutional shifting.</p>
+          <p>This is why Sewika professional IBA approved movers are trusted for corporate and institutional shifting.</p>
 
           <h5 class="fw-bold mt-4" style="color:#d90429;">Long Distance and Intercity Moves – Where IBA Approval Is Most Important</h5>
 
@@ -149,7 +149,7 @@
             <li>Verify official company details</li>
           </ul>
 
-          <p>With VP Max Packers and Movers IBA approved, all verification details are shared transparently.</p>
+          <p>With Sewika Packers and Movers IBA approved, all verification details are shared transparently.</p>
 
           <h5 class="fw-bold mt-4" style="color:#d90429;">Final Thoughts – When Approval Is Not Optional</h5>
 
@@ -164,7 +164,7 @@
 
           <p>Then choosing an IBA approved relocation company in India is not optional - it is necessary.</p>
 
-          <p>VP Max Packers and Movers IBA approved services exist for customers who want clarity, safety, and accountability, not confusion after shifting.</p>
+          <p>Sewika Packers and Movers IBA approved services exist for customers who want clarity, safety, and accountability, not confusion after shifting.</p>
 
         </div>
       </div>

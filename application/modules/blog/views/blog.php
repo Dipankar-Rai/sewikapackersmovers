@@ -48,7 +48,7 @@ $month = $date ? $date->format('M') : '--';
                         ],
                         "publisher" => [
                             "@type" => "Organization",
-                            "name" => "Vp Max Packers and Movers",
+                            "name" => "Sewika Packers and Movers",
                             "logo" => [
                                 "@type" => "ImageObject",
                                 "url" => base_url('assets/img/logo/logo.png')

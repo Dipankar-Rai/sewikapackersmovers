@@ -20,12 +20,12 @@
 
                     <p>Moving just one thing might sound simple, but anyone who’s tried knows it takes the same care as a full house move. It can be a fridge, washing machine, sofa, bike, or a fragile glass table. They deserve the same attention and care as a full household move does.</p>
 
-                    <p>That’s where <strong>VP Max Packers and Movers in <?= $city ?></strong> steps in. We are <?= $city ?>’s leading specialists in <strong>Single Item Transportation Services in <?= $city ?></strong>, offering smart, safe, and quick solutions for your individual moving needs.</p>
+                    <p>That’s where <strong>Sewika Packers and Movers in <?= $city ?></strong> steps in. We are <?= $city ?>’s leading specialists in <strong>Single Item Transportation Services in <?= $city ?></strong>, offering smart, safe, and quick solutions for your individual moving needs.</p>
 
                     <p>If you’ve been searching for single-item movers near you or top relocation services in <?= $city ?>, you’ve just found the right team. Every move we take on is handled with care, punctuality, and professionalism, so your item reaches safely to its destination, every single time.</p>
 
-                    <h3 class="fw-bold mt-4 red-color">Why VP Max Packers and Movers Are The Best in Single-Item Moving?</h3>
-                    <p>Even moving one item needs the right touch. Our experts make sure each piece is wrapped securely, packed with the right materials, and delivered without delay. That’s why people across <?= $city ?> count on VP Max Packers and Movers for stress-free, single-item moves.</p>
+                    <h3 class="fw-bold mt-4 red-color">Why Sewika Packers and Movers Are The Best in Single-Item Moving?</h3>
+                    <p>Even moving one item needs the right touch. Our experts make sure each piece is wrapped securely, packed with the right materials, and delivered without delay. That’s why people across <?= $city ?> count on Sewika Packers and Movers for stress-free, single-item moves.</p>
 
                     <span class="fw-bold text-dark fs-5 mt-3">Tailored for Individual Items</span>
                     <p>From a single household appliance to expensive artwork or unused furniture, our team provides custom packaging, shock-proof handling, and dedicated vehicle arrangements. Every item is moved with the attention it deserves.</p>
@@ -56,7 +56,7 @@
                     <p>You can contact us and tell us what you need to move. We instantly provide a quote suited for the size, weight, and destination of your item.</p>
 
                     <span class="fw-bold text-dark fs-5 mt-3">Packaging with Care</span>
-                    <p>At VP Max, our packers package your item with the right packing materials, ensuring maximum protection from shocks, moisture, and any obstacles that come in the way of transport.</p>
+                    <p>At Sewika, our packers package your item with the right packing materials, ensuring maximum protection from shocks, moisture, and any obstacles that come in the way of transport.</p>
 
                     <span class="fw-bold text-dark fs-5 mt-3">Safe Loading</span>
                     <p>We use modern equipment and padded trolleys to load the item carefully onto our vehicles.</p>
@@ -67,7 +67,7 @@
                     <span class="fw-bold text-dark fs-5 mt-3">On-Time Delivery</span>
                     <p>We unload, unpack (if needed), and verify the item’s condition upon delivery, ensuring you are satisfied. Your satisfaction is our success.</p>
 
-                    <h4 class="fw-bold mt-4 red-color">The VP Max Advantage</h4>
+                    <h4 class="fw-bold mt-4 red-color">The Sewika Advantage</h4>
                     <div class="table-responsive">
                         <table class="table table-bordered text-center">
                             <tbody>
@@ -110,7 +110,7 @@
                     <h5 class="fw-bold mt-4 red-color">Why Single Item Moving Matters</h5>
                     <p>In a continuously moving city like <?= $city ?>, where life changes quickly, you shift rooms, sell furniture online, send an appliance to your new home, or deliver goods to your family.</p>
 
-                    <p>Hiring VP Max Packers and Movers makes this hassle-free. We designed our Single Item Transportation Services for modern needs. They are affordable, flexible, and reliable. No matter if it’s a one-time delivery or a recurring small load transport, we make it feel effortless.</p>
+                    <p>Hiring Sewika Packers and Movers makes this hassle-free. We designed our Single Item Transportation Services for modern needs. They are affordable, flexible, and reliable. No matter if it’s a one-time delivery or a recurring small load transport, we make it feel effortless.</p>
 
                     <p>Our clients include Students shifting between hostels or PGs, Homeowners upgrading appliances, Businesses relocating small machinery, Retailers and resellers who need last-mile delivery, Families sending gifts or furniture to loved ones.</p>
 
@@ -132,12 +132,12 @@
                     <p><strong>What is the cost for a single item shifting?</strong><br>Prices start affordably and vary by item, distance, and service type. Request a free quote to know the exact rate.</p>
 
                     <span class="fw-bold mt-4 red-color">Why We’re the Best Choice in the Market</span>
-                    <p>At VP Max Packers and Movers, our mission is not just transportation, it’s trust-portation. We understand that even a single item holds memories, emotions, and value. That’s why we say we do not just move boxes, we move care, confidence, and connection.</p>
+                    <p>At Sewika Packers and Movers, our mission is not just transportation, it’s trust-portation. We understand that even a single item holds memories, emotions, and value. That’s why we say we do not just move boxes, we move care, confidence, and connection.</p>
 
-                    <p>When you compare service quality, safety measures, and response time, VP Max stands at the forefront of <?= $city ?>’s single-item relocation industry. That’s why customers consistently label us among the Top Single Item Relocating Services.</p>
+                    <p>When you compare service quality, safety measures, and response time, Sewika stands at the forefront of <?= $city ?>’s single-item relocation industry. That’s why customers consistently label us among the Top Single Item Relocating Services.</p>
 
                     <span class="fw-bold mt-4 red-color">Ready to Move Just One Item? Let’s Do It Right.</span>
-                    <p>Moving a single item should be simple, and with VP Max, it finally is. Get a Free Quote Today. Enjoy Same-Day Pickup. Experience Professional, Reliable Service.</p>
+                    <p>Moving a single item should be simple, and with Sewika, it finally is. Get a Free Quote Today. Enjoy Same-Day Pickup. Experience Professional, Reliable Service.</p>
 
                     <p>Call Now or Book Online to move your single item securely with the Best Single Item Relocating Services in <?= $city ?>.</p>
 

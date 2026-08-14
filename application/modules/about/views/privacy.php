@@ -44,7 +44,7 @@
     <div class="container content-section py-5">
         <div class="row">
             <div class="col-lg-10 mx-auto">
-                <p class="lead">At VP Max Packers and Movers, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you use our services or visit our website.</p>
+                <p class="lead">At Sewika Packers and Movers, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you use our services or visit our website.</p>
 
                 <h2>1. Information We Collect</h2>
                 <h3>1.1 Personal Information</h3>
@@ -144,7 +144,7 @@
                 <h2>10. Contact Us</h2>
                 <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
                 <ul class="mb-4">
-                    <li><strong>Company:</strong> VP Max Packers and Movers</li>
+                    <li><strong>Company:</strong> Sewika Packers and Movers</li>
                     <li><strong>Email:</strong> <?= $mail ?></li>
                     <li><strong>Phone:</strong> <?= $phone ?></li>
                     <li><strong>Address:</strong> <?= $address ?></li>

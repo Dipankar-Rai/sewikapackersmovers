@@ -1,21 +1,23 @@
   <?php
 $icon_size = "trust-img";
 
-$call_link    = site_url('https://api.whatsapp.com/send?phone=+919630263460&text=%C2%A0I%C2%A0am%C2%A0looking%C2%A0for%C2%A0shifting%C2%A0with%C2%A0your%C2%A0company');
+/* WhatsApp link built from the central number, not a literal. site_url() was
+   also wrapping an absolute URL, which produced a broken double-prefixed href. */
+$call_link    = $whatsapphtml . '?text=' . rawurlencode('I am looking for shifting with your company');
 $call_img     = base_url('assets/images/icon/wh.jpg');
-$call_alt     = "Call VP Max Packers and Movers";
+$call_alt     = "Call Sewika Packers and Movers";
 
 $rating_link  = site_url('reviews');
 $rating_img   = base_url('assets/images/icon/googlerating_img.webp');
-$rating_alt   = "VP Max Packers and Movers Google Reviews";
+$rating_alt   = "Sewika Packers and Movers Google Reviews";
 
 $gallery_link = site_url('photo-gallery');
 $gallery_img  = base_url('assets/images/icon/galleryimgicon.jpg');
-$gallery_alt  = "VP Max Packers and Movers Image Gallery";
+$gallery_alt  = "Sewika Packers and Movers Image Gallery";
 
 $video_link   = site_url('video-gallery');
 $video_img    = base_url('assets/images/icon/you.png');
-$video_alt    = "VP Max Packers and Movers Video Gallery";
+$video_alt    = "Sewika Packers and Movers Video Gallery";
 ?>
 
 <div class="container py-4">

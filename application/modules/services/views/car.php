@@ -14,11 +14,11 @@
       <div class="col-lg-8 col-12">
         <div class="service-content">
           <h2 class="section-title themed-heading">Car <span>Transportation</span></h2>
-          <p>VP Max Packers and Movers provides reliable and secure car transportation services across India. We use specialized car carriers designed to safely transport your vehicle to its destination. Our experienced team ensures timely pickup, secure strapping, and hassle-free delivery at your doorstep.</p>
+          <p>Sewika Packers and Movers provides reliable and secure car transportation services across India. We use specialized car carriers designed to safely transport your vehicle to its destination. Our experienced team ensures timely pickup, secure strapping, and hassle-free delivery at your doorstep.</p>
           <p>We also provide door-to-door service, vehicle inspection, and real-time tracking. Whether it's a personal car or a commercial vehicle, we ensure it reaches safely with proper insurance coverage and professional care.</p>
 
           <div class="service-image mt-4">
-            <img src="<?= base_url() ?>assets/images/gallery/car.jpg" alt="Car Transport Services" loading="lazy" class="serimg service-img-hover" />
+            <img src="<?= base_url() ?>assets/images/stock/night-haul.webp" alt="Car Transport Services" loading="lazy" class="serimg service-img-hover" />
           </div>
         </div>
       </div>

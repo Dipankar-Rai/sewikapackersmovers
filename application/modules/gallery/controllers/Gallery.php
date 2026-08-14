@@ -5,8 +5,8 @@ class Gallery extends MX_Controller
 
     function photo_gallery()
     {
-        $data['title'] = "Gallery | VP Max Packers and Movers – Our Work in Action";
-        $data['description'] = "Explore the VP Max Packers and Movers Gallery. View real photos of our packing, loading, transport, and delivery services across India. Trusted by thousands.";
+        $data['title'] = "Gallery | Sewika Packers and Movers – Our Work in Action";
+        $data['description'] = "Explore the Sewika Packers and Movers Gallery. View real photos of our packing, loading, transport, and delivery services across India. Trusted by thousands.";
         $data['module'] = "gallery";
         $data['view_file'] = "photo-gallery";
         $this->load->database();

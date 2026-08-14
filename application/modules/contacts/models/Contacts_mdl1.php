@@ -10,7 +10,7 @@ class Contacts_mdl extends CI_Model
             'protocol' => 'smtp',
             'smtp_host' => 'smtp.hostinger.com',
             'smtp_port' => 587,
-            'smtp_user' => 'info@vpmaxpackersandmovers.com',
+            'smtp_user' => MX_Controller::company('mailfrom'),
             'smtp_pass' => 'tW6:Rr1v;rG8',
             'mailtype'  => 'html',
             'charset'   => 'iso-8859-1'
@@ -45,12 +45,12 @@ class Contacts_mdl extends CI_Model
         $msgd = "Services Needed";
         $adminMessage = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$msgd</q></b><br><br>Client's Name:  <b>$name</b><br><br>From: <b>$mfrom</b><br><br>To: <b>$mto</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b><br><br>Client Msg: <b>$msg</b></div>";
 
-        $this->email->to("vpmaxpackersandmovers@gmail.com");
-        $this->email->from("info@vpmaxpackersandmovers.com");
+        $this->email->to(MX_Controller::company('mailfrom'));
+        $this->email->from(MX_Controller::company('mailfrom'));
         if (@$email) {
             $this->email->reply_to(@$email);
         }
-        $this->email->subject('New Booking Enquiry Received VP Max Packers and Movers');
+        $this->email->subject('New Booking Enquiry Received Sewika Packers and Movers');
         $this->email->message($adminMessage);
         $this->email->send();
 
@@ -84,11 +84,11 @@ class Contacts_mdl extends CI_Model
         $qry = $this->input->post('message');
         $this->db->insert('contacts', array("name" => $name, "phone" => $phone, "message" => $qry, "email" => $email));
         $message = "<div style='padding:30px;background:#e6e6e6;font-size: 18px !important;'>Client's Query: <b><q>$qry</q></b><br><br>Client's Name:  <b>$name</b><br><br>Phone Number: <b><a href='tel:$phone'>$phone</a></b><br><br>Email: <b> $email</b></div>";
-  $this->email->to("vpmaxpackersandmovers@gmail.com");
-        $this->email->from("info@vpmaxpackersandmovers.com");
+  $this->email->to(MX_Controller::company('mailfrom'));
+        $this->email->from(MX_Controller::company('mailfrom'));
         if (@$email)
             $this->email->reply_to(@$email);
-        $this->email->subject('New Contacts Enquiry Received VP Max Packers and Movers');
+        $this->email->subject('New Contacts Enquiry Received Sewika Packers and Movers');
         $this->email->message($message);
         $this->email->send();
         return true;

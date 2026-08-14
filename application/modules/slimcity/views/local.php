@@ -18,7 +18,7 @@
 
                     <h2 class="fw-bold mb-3 red-color">Local Packers and Movers in <?= $city ?></h2>
 
-                    <p>Relocating your home or corporate office in <?= $city ?>’s bustling landscape can be daunting and time-consuming. Packing fragile items, heavy furniture, and sensitive office equipment requires meticulous planning and care. <strong>VP Max Packers and Movers</strong>, <?= $city ?>’s trusted moving experts, ensure your shift is effortless, safe, and stress-free.</p>
+                    <p>Relocating your home or corporate office in <?= $city ?>’s bustling landscape can be daunting and time-consuming. Packing fragile items, heavy furniture, and sensitive office equipment requires meticulous planning and care. <strong>Sewika Packers and Movers</strong>, <?= $city ?>’s trusted moving experts, ensure your shift is effortless, safe, and stress-free.</p>
 
                     <p>With several years of experience and a solid regional base, we know the unique difficulties of relocation in various regions, if it’s the bustling roads of Hinjewadi and Baner, the quiet communities of Wakad and Kothrud, or the quickly growing areas like Hadapsar and Viman Nagar. Our team of trained experts guarantees that every possession, from your minor house accessory to your most expensive furnishings, is wrapped, loaded, and shipped with extreme care.</p>
 
@@ -56,7 +56,7 @@
 
                     <h4 class="fw-bold text-dark fs-5 mt-3">Customer feedback and testimonials</h4>
 
-                    <p>Ravi Sharma (Baner, <?= $city ?>): “VP Max Packers and Movers made my home shifting a breeze. The team was punctual, polite, and handled every item with care. I’d definitely call them the top packers and movers in <?= $city ?> near me!”</p>
+                    <p>Ravi Sharma (Baner, <?= $city ?>): “Sewika Packers and Movers made my home shifting a breeze. The team was punctual, polite, and handled every item with care. I’d definitely call them the top packers and movers in <?= $city ?> near me!”</p>
 
                     <p>Neha Kulkarni (Hinjewadi): “Very professional and honest pricing. They detailed the complete procedure and gave updates all through. My furniture was delivered in good condition. Highly recommend their local packers and movers in <?= $city ?> service!”</p>
 
@@ -106,7 +106,7 @@
 
                     <span class="fw-bold text-dark fs-5 mt-3">Conclusion</span>
 
-                    <p>When it comes to selecting local packers and movers in <?= $city ?>, our VP Max Packers and Movers has a reputation for excellence; our moving company remains the name individuals and businesses trust the most. Brings together decades of experience, modern logistics solutions, and a clients-first service to provide a moving experience that’s seamless, structured, and entirely hassle-free.</p>
+                    <p>When it comes to selecting local packers and movers in <?= $city ?>, our Sewika Packers and Movers has a reputation for excellence; our moving company remains the name individuals and businesses trust the most. Brings together decades of experience, modern logistics solutions, and a clients-first service to provide a moving experience that’s seamless, structured, and entirely hassle-free.</p>
 
                     <p>We know that every move carries not just possessions but sentiments and memories. Our team ensures care, perfection, and accountability for every item. Our upfront pricing per km, advanced fleet, and skilled team guarantee your possessions are always in secure hands with zero surprises and no additional costs, just transparent service.</p>
 

@@ -928,3 +928,79 @@ a { text-decoration: none; }
   }
   .sw-reveal { opacity: 1; transform: none; }
 }
+
+
+/* 20. Inner page banner + branch cards =====================================
+   Two fixes to the legacy theme, kept here so style.css stays untouched.
+   ------------------------------------------------------------------------ */
+
+/* style.css gives .page-title a dark scrim through ::before with inset:0, but
+   never makes .page-title a positioned ancestor — so the scrim resolved
+   against the page instead of the banner and the heading sat unreadable on
+   the artwork. It also colours only h2 white, while the markup uses h1. */
+.page-title {
+  position: relative;
+  isolation: isolate;
+}
+.page-title::before {
+  z-index: -1;
+  background-color: rgba(0, 24, 69, .62);
+}
+.page-title h1,
+.page-title h2 {
+  color: var(--sw-white);
+  font-family: var(--sw-font-head);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+.page-title .bread-crumb,
+.page-title .bread-crumb li,
+.page-title .bread-crumb a {
+  color: rgba(255, 255, 255, .85);
+}
+.page-title .bread-crumb a:hover { color: var(--sw-orange); }
+
+/* Branch directory cards — the call button was a pink-to-red gradient and the
+   card hover was emerald, neither of which is in the palette. */
+.branch-card {
+  border-radius: var(--sw-radius-lg);
+  border: 1px solid var(--sw-line);
+  box-shadow: var(--sw-shadow-sm);
+}
+.branch-card:hover {
+  border-color: var(--sw-navy-100);
+  box-shadow: var(--sw-shadow);
+}
+.branch-card::before { background: rgba(240, 96, 12, .04); }
+
+.branch-card .city-heading {
+  font-family: var(--sw-font-head);
+  color: var(--sw-ink);
+  font-weight: 700;
+}
+
+.call-btn,
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 1.15rem;
+  border-radius: var(--sw-radius-pill);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.call-btn {
+  background: var(--sw-orange);
+  background-image: none;
+  color: var(--sw-white);
+}
+.call-btn:hover,
+.call-btn:focus {
+  background: var(--sw-orange-700);
+  background-image: none;
+  color: var(--sw-white);
+}
+.whatsapp-btn { background: #1faf54; color: var(--sw-white); }
+.whatsapp-btn:hover,
+.whatsapp-btn:focus { background: #17843f; color: var(--sw-white); }

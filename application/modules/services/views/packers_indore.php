@@ -14,9 +14,9 @@
             <div class="col-lg-8">
                 <h2 class="fw-bold mb-3" style="color: #d90429;">Packers Movers in Indore</h2>
                 <p>Planning a move in Indore might sound simple until the actual work begins. Narrow parking spaces near Palasia, shifting delays around Vijay Nagar, apartment entry restrictions, sudden rain during loading. These things slow people down. Most of them looking for <strong>packers and movers in Indore</strong> are not just thinkin of a truck. They're trying to avoid damage, confusion, last-minute stress.</p>
-                <p>That's where <strong>VP Max Packers and Movers</strong> comes in.</p>
-                <p>Our moving company has been working in relocation services since 2003 handling household shifting, office relocation, vehicle transport, storage support, interstate moving with organized process and trained staff. Our focus stays practical: careful packing, proper loading balance, realistic timelines, smoother communication during the move.</p>
-                <p class="mb-2">VP Max is also:</p>
+                <p>That's where <strong>Sewika Packers and Movers</strong> comes in.</p>
+                <p>Our moving company has been working in relocation services since <?= $foundedYear ?> handling household shifting, office relocation, vehicle transport, storage support, interstate moving with organized process and trained staff. Our focus stays practical: careful packing, proper loading balance, realistic timelines, smoother communication during the move.</p>
+                <p class="mb-2">Sewika is also:</p>
                 <ul class="list-style-disc ps-4">
                     <li>IBA Approved</li>
                     <li>ISO Certified</li>
@@ -25,7 +25,7 @@
                 </ul>
             </div>
             <div class="col-lg-4 text-center">
-                <img src="<?= base_url('assets/images/gallery/packer_movers_in_indore..webp') ?>" alt="Indore packers and movers" loading="lazy" class="img-fluid rounded shadow">
+                <img src="<?= base_url('assets/images/service/service_4.webp') ?>" alt="Indore packers and movers" loading="lazy" class="img-fluid rounded shadow">
             </div>
         </div>
         <p class="mb-0">People usually notice small things during shifting. Was the team late? Did they answer calls? Were fragile items packed properly? Did unloading become chaotic? </p>
@@ -36,7 +36,7 @@
 <div class="container mt-4">
     <div class="row align-items-center gx-4 gy-4">
         <div class="col-lg-8 col-md-7">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.470308972786!2d75.8971409!3d22.7479212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd34807fa159%3A0x7e7c8c2e8ad7e880!2sPackers%20And%20Movers%20Indore!5e0!3m2!1sen!2sin!4v1779193696402!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://maps.google.com/maps?q=<?= rawurlencode($address ?: 'Indore, Madhya Pradesh, India') ?>&z=12&output=embed" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <div class="col-lg-4 col-md-5">
             <div class="address-card-gw">
@@ -45,7 +45,7 @@
                 </span>
                 <div class="address-item">
                     <i class="fa-solid fa-map-pin"></i>
-                    <p>Shop No. 8, 314, Vijay Nagar, Malviya Nagar, Indore, Madhya Pradesh 452010<br> Branch Head: Mr. Rohtash Kumar</p>
+                    <p><?= $address ?><br>Branch head: <?= $branchperson ?></p>
                 </div>
                 <div class="address-item d-flex">
                     <i class="fa-solid fa-phone-volume me-1"></i>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="address-item d-flex">
                     <i class="fa-solid fa-envelope me-1"></i>
-                    <p><a href="mailto:info@vpmaxpackersandmovers.com">info@vpmaxpackersandmovers.com</a></p>
+                    <p><a href="<?= $mailhtml ?>"><?= $mail ?></a></p>
                 </div>
                 <a href="tel:<?= $phone ?>" class="btn btn-danger w-100 mt-3">
                     <i class="fa-solid fa-phone me-2"></i> Call Now
@@ -77,7 +77,7 @@
 }
 </style>
 <div class="container city-info mt-5">
-    <h3 class='fs-4 fw-bold'>Why Customers Book VP Max Packers and Movers in Indore</h3>
+    <h3 class='fs-4 fw-bold'>Why Customers Book Sewika Packers and Movers in Indore</h3>
     <p>Customers across Indore often choose the company because the process feels more organized and less rushed.</p>
     <ul>
         <li>Household shifting support for flats, apartments, and family homes</li>
@@ -334,9 +334,9 @@
     </script>
 
     <div class="container city-info mt-4 py-3">
-        <h5 class='fs-4 fw-bold'>Why do customers prefer VP Max Packers and Movers?</h5>
+        <h5 class='fs-4 fw-bold'>Why do customers prefer Sewika Packers and Movers?</h5>
         <p>Customers mention organized handling, better communication, realistic pricing, careful unloading support during relocation.</p>
-        <p>Call <a href="tel:+91 9630263460" class="text-danger text-underline">+91 9630263460</a> now to get your moving estimate and plan your relocation properly before shifting day arrives.</p>
+        <p>Call <a href="<?= $phonehtml ?>" class="text-danger text-underline">+91 <?= $phone ?></a> now to get your moving estimate and plan your relocation properly before shifting day arrives.</p>
         
     </div>
     <div class="container gw-blog-keyword-wrap mt-4">

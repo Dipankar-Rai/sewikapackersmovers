@@ -9,8 +9,8 @@ class Contacts extends MX_Controller
     }
     function index()
     {
-        $data['title'] = "Contact Us | VP Max Packers and Movers - Get a Free Quote Today";
-        $data['description'] = "Have questions or need a moving quote? Contact VP Max Packers and Movers for fast, reliable support. We're here to help with home, office, or vehicle shifting across India.";
+        $data['title'] = "Contact Us | Sewika Packers and Movers - Get a Free Quote Today";
+        $data['description'] = "Have questions or need a moving quote? Contact Sewika Packers and Movers for fast, reliable support. We're here to help with home, office, or vehicle shifting across India.";
         $data['module'] = "contacts";
         $data['view_file'] = "contacts";
         echo Modules::run('template/layout2', $data);

@@ -8,9 +8,9 @@
   </div>
 </section>
 <?php
-$vpmax_faqs = [
+$Sewika_faqs = [
   [
-    'q' => 'What is the mission of VP Max Packers and Movers?',
+    'q' => 'What is the mission of Sewika Packers and Movers?',
     'a' => 'The company provides a complete service for relocating items. This includes packing and loading the household and workplace, taking things to their next destination by truck and unloading them from the truck and into your location; we can also provide assistance with unpacking.'
   ],
   [
@@ -67,18 +67,18 @@ $vpmax_faqs = [
   ]
 ];
 ?>
-<section class="vpmax-faq-section py-5">
+<section class="Sewika-faq-section py-5">
   <div class="container">
     <div class="text-center mb-4">
-      <h2 class="vpmax-faq-title">FAQs</h2>
-      <p class="vpmax-faq-subtitle">
+      <h2 class="Sewika-faq-title">FAQs</h2>
+      <p class="Sewika-faq-subtitle">
         People usually don’t ask fancy questions when they are planning a move. They ask practical things - cost, safety, timing, and what can go wrong. Below are answers we give every week to real customers.
       </p>
     </div>
 
-    <div class="accordion vpmax-faq-accordion" id="vpmaxFaq">
-      <?php foreach ($vpmax_faqs as $index => $faq): 
-        $collapseId = 'vpmaxFaq' . $index;
+    <div class="accordion sewika-faq-accordion" id="sewikaFaq">
+      <?php foreach ($Sewika_faqs as $index => $faq): 
+        $collapseId = 'sewikaFaq' . $index;
       ?>
       <div class="accordion-item">
         <span class="accordion-header">
@@ -90,7 +90,7 @@ $vpmax_faqs = [
         </span>
         <div id="<?= $collapseId ?>"
              class="accordion-collapse collapse <?= $index === 0 ? 'show' : '' ?>"
-             data-bs-parent="#vpmaxFaq">
+             data-bs-parent="#sewikaFaq">
           <div class="accordion-body">
             <?= $faq['a']; ?>
           </div>
@@ -101,22 +101,22 @@ $vpmax_faqs = [
   </div>
 </section>
 <style>
-  .vpmax-faq-section {
+  .Sewika-faq-section {
     background: #f8f9fa;
   }
 
-  .vpmax-faq-title {
+  .Sewika-faq-title {
     font-weight: 700;
     letter-spacing: 0.5px;
   }
 
-  .vpmax-faq-subtitle {
+  .Sewika-faq-subtitle {
     max-width: 750px;
     margin: 0 auto;
     color: #555;
   }
 
-  .vpmax-faq-accordion .accordion-item {
+  .sewika-faq-accordion .accordion-item {
     border: none;
     border-radius: 12px;
     margin-bottom: 15px;
@@ -124,23 +124,23 @@ $vpmax_faqs = [
     overflow: hidden;
   }
 
-  .vpmax-faq-accordion .accordion-button {
+  .sewika-faq-accordion .accordion-button {
     font-weight: 600;
     padding: 18px 22px;
     background: #ffffff;
     color: #222;
   }
 
-  .vpmax-faq-accordion .accordion-button:not(.collapsed) {
+  .sewika-faq-accordion .accordion-button:not(.collapsed) {
     background:  #c12c19;
     color: #fff;
   }
 
-  .vpmax-faq-accordion .accordion-button:focus {
+  .sewika-faq-accordion .accordion-button:focus {
     box-shadow: none;
   }
 
-  .vpmax-faq-accordion .accordion-body {
+  .sewika-faq-accordion .accordion-body {
     padding: 20px 22px;
     background: #ffffff;
     color: #444;

@@ -19,21 +19,21 @@
                 <div class="col-lg-6">
                   <h2 class="fw-bold mb-3 red-color">IBA Approved Packers and Movers in <?= $city ?></h2>
                   <p>Planning a move in <?= $city ?>? Here's what people usually worry about first: hidden charges, damaged furniture, delayed trucks, and movers who stop answering calls after booking. That's exactly why customers look for <strong>IBA Approved Packers and Movers in <?= $city ?></strong> instead of random local transport options.</p>
-                  <p>VP Max Packers and Movers has been offering shifting work <strong>since 2003 with IBA Approved, ISO Certified</strong>, Government Authorized moving support across India. Our moving company manages household shifting, office relocation, vehicle transport, storage support, international moves with trained packing staff and organized coordination teams. In places like <?= $city ?>, where traffic delays, society permissions, lift timing restrictions, monsoon shifting challenges create unnecessary stress, proper planning matters more than people think.</p>
+                  <p>Sewika Packers and Movers has been offering shifting work <strong>since <?= $foundedYear ?> with IBA Approved, ISO Certified</strong>, Government Authorized moving support across India. Our moving company manages household shifting, office relocation, vehicle transport, storage support, international moves with trained packing staff and organized coordination teams. In places like <?= $city ?>, where traffic delays, society permissions, lift timing restrictions, monsoon shifting challenges create unnecessary stress, proper planning matters more than people think.</p>
                   <p>Need quick <b>shifting assistance in <?= $city ?></b>? Call <a href="<?= $phonehtml ?>" class="text-danger"><?= $phone ?></a> and get your moving estimate within minutes.</p>
                 </div>
                 <div class="col-lg-6 text-center mt-4 mt-lg-0">
-                  <img src="<?= base_url('assets/images/gallery/slimcity1.webp'); ?>" alt="Bike Relocation Service in <?= $city ?>" loading="lazy" class="img-fluid rounded shadow">
+                  <img src="<?= base_url('assets/images/service/service_3.webp'); ?>" alt="Bike Relocation Service in <?= $city ?>" loading="lazy" class="img-fluid rounded shadow">
                 </div>
               </div>
             </div>
           </section>
           <div class="city-info mb-4">
-            <h2 class="fw-bold mb-3 red-color">Why choose VP Max Packers and Movers for your <?= $city ?> move?</h2>
+            <h2 class="fw-bold mb-3 red-color">Why choose Sewika Packers and Movers for your <?= $city ?> move?</h2>
             <p>People looking for <strong>Best IBA Approved Packers and Movers <?= $city ?></strong> generally compare trust first, pricing second.</p>
             <ul class="ms-4 mb-3">
               <li>IBA Approved and ISO Certified relocation support</li>
-              <li>23+ years of relocation experience since 2003</li>
+              <li><?= $yearsExperience ?>+ years of relocation experience since <?= $foundedYear ?></li>
               <li>Government Authorized moving company</li>
               <li>Trained movers and dedicated logistics coordinators</li>
               <li>Transit insurance support for valuable goods</li>
@@ -109,7 +109,7 @@
             <div class="container">
               <div class="row align-items-center">
                 <div class="col-lg-6 text-center mb-4 mb-lg-0">
-                  <img src="<?= base_url('assets/images/gallery/slimcity3.webp'); ?>" alt="Bike Transportation Options in <?= $city ?>" loading="lazy" class="img-fluid rounded shadow">
+                  <img src="<?= base_url('assets/images/service/service_6.webp'); ?>" alt="Bike Transportation Options in <?= $city ?>" loading="lazy" class="img-fluid rounded shadow">
                 </div>
                 <div class="col-lg-6">
                   <div>

@@ -32,7 +32,7 @@ foreach ($cities as $ct) {
 </section>
 <style>
     .page-title {
-        background-image: url('<?= base_url('assets/images/gallery/vpbread.webp'); ?>');
+        background-image: url('<?= base_url('assets/images/stock/container-stack.webp'); ?>');
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat
@@ -40,7 +40,7 @@ foreach ($cities as $ct) {
 
     @media (max-width:576px) {
         .page-title {
-            background-image: url('<?= base_url('assets/images/gallery/vpmobile.jpg'); ?>')
+            background-image: url('<?= base_url('assets/images/project_1.webp'); ?>')
         }
     }
 </style>
@@ -60,7 +60,7 @@ foreach ($cities as $ct) {
                     <img src="<?= base_url($cityImage) ?>" alt="<?= $city ?> packers and movers" loading="lazy"
                         class="img-fluid rounded shadow">
                 <?php else: ?>
-                    <img src="<?= base_url('assets/images/gallery/viewimage.jpg') ?>"
+                    <img src="<?= base_url('assets/images/project_2.webp') ?>"
                         alt="packers and movers in <?= $city ?>" loading="lazy" class="img-fluid rounded shadow">
                 <?php endif; ?>
             </div>
@@ -69,8 +69,8 @@ foreach ($cities as $ct) {
 </section>
 <?php $this->load->view('home/coinflip.php'); ?>
 <div class="container mt-4" itemscope itemtype="https://schema.org/LocalBusiness">
-    <meta itemprop="name" content="VP Max Packers and Movers" />
-    <meta itemprop="url" content="https://vpmaxpackersandmovers.com/" />
+    <meta itemprop="name" content="<?= $company3 ?>" />
+    <meta itemprop="url" content="<?= base_url() ?>" />
     <div class="row align-items-center gx-4 gy-4">
         <div class="col-lg-8 col-md-7">
             <?php include('map.php') ?>
@@ -110,7 +110,7 @@ foreach ($cities as $ct) {
                             <meta itemprop="name"
                                 content="Looking for safe and reliable car transportation services in Indore">
                             <meta itemprop="description"
-                                content="Watch real customer reviews and moving experiences with VP Max Packers and Movers in <?= $city ?>.">
+                                content="Watch real customer reviews and moving experiences with Sewika Packers and Movers in <?= $city ?>.">
                             <meta itemprop="thumbnailUrl"
                                 content="https://img.youtube.com/vi/iBs3nkqpxMk/maxresdefault.jpg">
                             <meta itemprop="uploadDate" content="2026-05-18T10:00:00+05:30">
@@ -126,16 +126,16 @@ foreach ($cities as $ct) {
                     <div class="video-box">
                         <div itemscope itemtype="https://schema.org/VideoObject">
                             <meta itemprop="name"
-                                content="Packers and Movers in <?= $city ?> - VP Max Packers and Movers">
+                                content="Packers and Movers in <?= $city ?> - Sewika Packers and Movers">
                             <meta itemprop="description"
-                                content="VP Max Packers and Movers offers safe, reliable, and affordable home shifting and relocation services in <?= $city ?>.">
+                                content="Sewika Packers and Movers offers safe, reliable, and affordable home shifting and relocation services in <?= $city ?>.">
                             <meta itemprop="thumbnailUrl"
                                 content="https://img.youtube.com/vi/9PGpNu1gs3M/maxresdefault.jpg">
                             <meta itemprop="uploadDate" content="2023-02-13T13:23:00+05:30">
                             <meta itemprop="contentUrl" content="https://www.youtube.com/watch?v=9PGpNu1gs3M">
                             <meta itemprop="embedUrl" content="https://www.youtube.com/embed/9PGpNu1gs3M">
                             <iframe src="https://www.youtube.com/embed/9PGpNu1gs3M?si=dVLTfJm6lwcOxMf_"
-                                title="13 February 2023 - VP Max Packers and Movers" loading="lazy" allowfullscreen>
+                                title="13 February 2023 - Sewika Packers and Movers" loading="lazy" allowfullscreen>
                             </iframe>
                         </div>
                     </div>
@@ -145,7 +145,7 @@ foreach ($cities as $ct) {
                         <div itemscope itemtype="https://schema.org/VideoObject">
                             <meta itemprop="name" content="Looking for Trusted Packers and Movers in <?= $city ?>">
                             <meta itemprop="description"
-                                content="VP Max Packers and Movers offers safe, reliable, and affordable home shifting and relocation services in <?= $city ?>.">
+                                content="Sewika Packers and Movers offers safe, reliable, and affordable home shifting and relocation services in <?= $city ?>.">
                             <meta itemprop="thumbnailUrl"
                                 content="https://img.youtube.com/vi/G6D60xzSkKM/maxresdefault.jpg">
                             <meta itemprop="uploadDate" content="2026-05-18T13:23:00+05:30">
@@ -215,14 +215,14 @@ foreach ($cities as $ct) {
         <div class="row align-items-center g-5">
         <div class="col-lg-6">
                 <h2 class="fw-bold mb-3">Professional Packing & Moving Services in <?= $city ?></h2>
-                <p><strong>VP Max Packers and Movers</strong> provides packing and moving services in <?= $city ?>. They help people move homes, offices, furniture and vehicles. Their team is. Makes sure everything is moved safely and on time. They use packing materials and handle things carefully when loading, moving and unloading.</p>
-            <p>The company wants to make sure customers are happy and that nothing gets damaged during the move. VP Max Packers and Movers offers secure moving services whether you are moving locally or to another city. They provide help at every step to make the move easy. VP Max Movers helps with every part of the move.</p>
+                <p><strong>Sewika Packers and Movers</strong> provides packing and moving services in <?= $city ?>. They help people move homes, offices, furniture and vehicles. Their team is. Makes sure everything is moved safely and on time. They use packing materials and handle things carefully when loading, moving and unloading.</p>
+            <p>The company wants to make sure customers are happy and that nothing gets damaged during the move. Sewika Packers and Movers offers secure moving services whether you are moving locally or to another city. They provide help at every step to make the move easy. Sewika Movers helps with every part of the move.</p>
             </div>
             <div class="col-lg-6">
                 <div class="ratio ratio-16x9 rounded overflow-hidden shadow">
                     <iframe
                         src="https://www.youtube.com/embed/G6D60xzSkKM?rel=0"
-                        title="VP Max Packers and Movers Packing & Moving Services"
+                        title="Sewika Packers and Movers Packing & Moving Services"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>
                     </iframe>
@@ -241,7 +241,7 @@ foreach ($cities as $ct) {
                     </div>
                     <h2 class="fw-bold text-dark mb-1 fs-3">Company Details</h2>
                     <p class="text-muted mb-0 small">Verified registration data, certificates and compliance details for
-                        VP Max.</p>
+                        Sewika.</p>
                 </div>
             </div>
             <div class="row g-3">
@@ -514,8 +514,8 @@ foreach ($cities as $ct) {
                     <?= $htmlcontent5 ?>
                 </div>
                 <div class="col-lg-6 text-center mt-4 mt-lg-0">
-                    <img src="<?= base_url('assets/images/gallery/gallery3.webp'); ?>"
-                        alt="VPmax Trucks For shifting in <?= $city; ?>" class="img-fluid rounded-5 shadow"
+                    <img src="<?= base_url('assets/images/stock/highway-transport.webp'); ?>"
+                        alt="Sewika Trucks For shifting in <?= $city; ?>" class="img-fluid rounded-5 shadow"
                         loading="lazy">
                 </div>
             </div>
@@ -527,7 +527,7 @@ foreach ($cities as $ct) {
 
             [
                 'q' => "What is the cost of packers and movers in $city?",
-                'a' => "There is no single fixed rate, honestly speaking. Every move is different. Some people have few items, some have a full house. Distance also matters. So we check the requirements first and then tell the price properly. At VP Max Packers and Movers in $city, we explain the cost instead of just giving a random number."
+                'a' => "There is no single fixed rate, honestly speaking. Every move is different. Some people have few items, some have a full house. Distance also matters. So we check the requirements first and then tell the price properly. At Sewika Packers and Movers in $city, we explain the cost instead of just giving a random number."
             ],
             [
                 'q' => "How do you decide the shifting charges in $city?",
@@ -602,7 +602,7 @@ foreach ($cities as $ct) {
                 'a' => "Yes, items like washing machines, AC, gym equipment, safes, and heavy furniture are handled by experienced staff using proper tools in $city."
             ],
             [
-                'q' => "Why should I choose VP Max Packers and Movers in $city?",
+                'q' => "Why should I choose Sewika Packers and Movers in $city?",
                 'a' => "Because we keep things simple in $city. We talk clearly, pack carefully, charge fairly and deliver on time. No overacting, no false promises. Just honest shifting work."
             ]
 
@@ -675,7 +675,7 @@ foreach ($cities as $ct) {
         <?php } ?>
         <div class="container my-2">
             <h4 class="fw-bold fs-3">Some of our Major Services Are:</h4>
-            <p>Be it Packing or Moving across India, we VP Max Packers and Movers Services stand out for smooth and
+            <p>Be it Packing or Moving across India, we Sewika Packers and Movers Services stand out for smooth and
                 professional services all over India.</p>
             <ul class="order-list primary-color mt-3">
                 <li><span class="service-list"><a

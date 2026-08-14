@@ -36,7 +36,7 @@
     <div class="container content-section py-5">
         <div class="row">
             <div class="col-lg-10 mx-auto">
-                <p class="lead">At VP Max Packers and Movers, we strive to provide excellent service to all our customers. This Refund Policy outlines the terms and conditions under which refunds may be issued for our packing and moving services.</p>
+                <p class="lead">At Sewika Packers and Movers, we strive to provide excellent service to all our customers. This Refund Policy outlines the terms and conditions under which refunds may be issued for our packing and moving services.</p>
 
                 <h2>1. Advance Payment and Booking</h2>
                 <p>When you book our services, an advance payment is required to confirm your reservation. The advance payment typically ranges from 10% to 25% of the total estimated cost, depending on the service package and distance of the move.</p>
@@ -86,13 +86,13 @@
                 <h3>2.2 Cancellation Procedure</h3>
                 <p>To cancel your booking and request a refund:</p>
                 <ul class="mb-4">
-                    <li>Submit a written cancellation request via email to cancellations@vpmaxpackers.com</li>
+                    <li>Submit a written cancellation request via email to <a href="mailto:<?= $cancelmail ?>"><?= $cancelmail ?></a></li>
                     <li>Include your booking reference number and contact details</li>
                     <li>Cancellation is effective from the date we receive your written request</li>
                     <li>You will receive a cancellation confirmation within 24-48 hours</li>
                 </ul>
 
-                <h3>2.3 Cancellation by VP Max Packers and Movers</h3>
+                <h3>2.3 Cancellation by Sewika Packers and Movers</h3>
                 <p>In rare circumstances, we may need to cancel your booking due to:</p>
                 <ul class="mb-4">
                     <li>Unforeseen circumstances or force majeure events</li>
@@ -226,12 +226,12 @@
                 </ul>
 
                 <h2>12. Changes to This Refund Policy</h2>
-                <p class="mb-4">VP Max Packers and Movers reserves the right to modify this Refund Policy at any time. Changes will be effective immediately upon posting on our website. Your continued use of our services after such changes constitutes acceptance of the modified policy.</p>
+                <p class="mb-4">Sewika Packers and Movers reserves the right to modify this Refund Policy at any time. Changes will be effective immediately upon posting on our website. Your continued use of our services after such changes constitutes acceptance of the modified policy.</p>
 
                 <h2>13. Contact Information</h2>
                 <p>For refund requests, questions, or concerns, please contact us:</p>
                 <ul class="mb-4">
-                    <li><strong>Company:</strong> VP Max Packers and Movers</li>
+                    <li><strong>Company:</strong> Sewika Packers and Movers</li>
                     <li><strong>Email:</strong> <?= $mail ?></li>
                     <li><strong>Phone:</strong> <?= $phone ?></li>
                     <li><strong>Address:</strong> <?= $address ?></li>
