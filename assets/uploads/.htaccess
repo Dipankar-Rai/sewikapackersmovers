@@ -1,0 +1,33 @@
+# Visitor-supplied files land here (blog images via the admin panel).
+#
+# Serving them is fine; EXECUTING them is not. If an upload filter is ever
+# bypassed — a "shell.php" renamed to "shell.jpg", a double extension like
+# "photo.jpg.php" — this is the line that keeps it inert data instead of code
+# running as the web user. Uploads directories are the single most common entry
+# point on compromised shared-hosting PHP sites.
+
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+
+# GoDaddy runs PHP through LSAPI/FastCGI, where php_flag above is ignored.
+# Stripping the handler is what actually works there.
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .pl .py .cgi .sh
+  RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phps
+  AddType text/plain .php .phtml .php3 .php4 .php5 .php7 .php8 .phps
+</IfModule>
+
+# Belt and braces: refuse the request outright rather than relying on the
+# handler having been removed.
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phps|pl|py|cgi|sh|htaccess)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+Options -Indexes -ExecCGI
