@@ -78,9 +78,13 @@ class MX_Controller
          * use that so a visitor in Indore sees the Indore office — still from
          * this one file.
          *
-         * !! PLACEHOLDER DATA !!  Everything below is dummy content for
-         * development. Replace with the real Sewika details before go-live.
-         * The phone numbers are deliberately unusable (9000000000 upwards).
+         * The phone number and the email address below are REAL and live.
+         *
+         * Still placeholder, and needing replacement before go-live: the postal
+         * addresses, the contact-person names, and the branch list.
+         *
+         * Every branch currently shares the one head-office number. Give a
+         * branch its own 'phone' value here once it has a separate line.
          * ------------------------------------------------------------------ */
 
         /* --- Identity ---------------------------------------------------- */
@@ -96,23 +100,36 @@ class MX_Controller
         $this->comp['tagline']       = 'Packing, moving and transport across India';
 
         /* --- Head office contact ----------------------------------------- */
-        $this->comp['phone']        = '9000000000';
-        $this->comp['phonehtml']    = 'tel:+919000000000';
-        $this->comp['phone2']       = '9000000001';
-        $this->comp['phone2html']   = 'tel:+919000000001';
-        $this->comp['whatsapp']     = '9000000000';
-        $this->comp['whatsapphtml'] = 'https://wa.me/919000000000';
+        $this->comp['phone']        = '7008699139';
+        $this->comp['phonehtml']    = 'tel:+917008699139';
+        $this->comp['phone2']       = '7008699139';
+        $this->comp['phone2html']   = 'tel:+917008699139';
+        $this->comp['whatsapp']     = '7008699139';
+        $this->comp['whatsapphtml'] = 'https://wa.me/917008699139';
 
-        $this->comp['mail']        = 'info@sewikapackers.com';
-        $this->comp['mailhtml']    = 'mailto:info@sewikapackers.com';
-        $this->comp['salesmail']   = 'sales@sewikapackers.com';
-        $this->comp['supportmail'] = 'support@sewikapackers.com';
-        $this->comp['replyToMail'] = 'info@sewikapackers.com';
-        /* Where website enquiries are delivered, and what they are sent from.
-           Contacts_mdl reads these via MX_Controller::company(). */
-        $this->comp['enquirymail']  = 'enquiries@sewikapackers.com';
-        $this->comp['cancelmail']   = 'cancellations@sewikapackers.com';
-        $this->comp['mailfrom']     = 'info@sewikapackers.com';
+        $this->comp['mail']        = 'd44911315@gmail.com';
+        $this->comp['mailhtml']    = 'mailto:d44911315@gmail.com';
+        $this->comp['salesmail']   = 'd44911315@gmail.com';
+        $this->comp['supportmail'] = 'd44911315@gmail.com';
+        $this->comp['replyToMail'] = 'd44911315@gmail.com';
+        /* Where website enquiries are DELIVERED. Correct as a Gmail address —
+           the notification lands in the inbox that is actually read. */
+        $this->comp['enquirymail']  = 'd44911315@gmail.com';
+        $this->comp['cancelmail']   = 'd44911315@gmail.com';
+
+        /* What enquiry mail is SENT FROM. This one is a sender identity, not a
+           contact address, and the distinction matters:
+
+           GoDaddy's mail server is not authorised to send on behalf of
+           gmail.com, so a message with a gmail.com From: address fails Gmail's
+           own SPF and DMARC checks. The likely result is the spam folder, and
+           possibly outright rejection.
+
+           If enquiry emails go missing or land in spam, this is the first
+           thing to change: create info@sewikapackers.com as a cPanel mailbox
+           and put it here. Delivery still goes to the Gmail address above —
+           only the From: line changes, so nothing else about the setup moves. */
+        $this->comp['mailfrom']     = 'd44911315@gmail.com';
 
         $this->comp['address']       = 'Plot 14, Transport Nagar, Ring Road, Kolkata, West Bengal 700001';
         $this->comp['address1']      = 'Plot 14, Transport Nagar';
@@ -239,109 +256,109 @@ class MX_Controller
                 'city' => 'Kolkata', 'state' => 'West Bengal', 'head' => TRUE,
                 'person' => 'Mr. Arindam Bose',
                 'address' => 'Plot 14, Transport Nagar, Ring Road, Kolkata, West Bengal 700001',
-                'phone' => '9000000000',
+                'phone' => '7008699139',
             ),
             'delhi' => array(
                 'city' => 'Delhi', 'state' => 'Delhi',
                 'person' => 'Mr. Rakesh Malhotra',
                 'address' => 'Unit 8, Sector 2 Transport Hub, Narela, New Delhi, Delhi 110040',
-                'phone' => '9000000002',
+                'phone' => '7008699139',
             ),
             'gurugram' => array(
                 'city' => 'Gurugram', 'state' => 'Haryana',
                 'person' => 'Mr. Kuldeep Verma',
                 'address' => 'Shop 3, Carterpuri Road, Sheetla Colony, Gurugram, Haryana 122001',
-                'phone' => '9000000003',
+                'phone' => '7008699139',
             ),
             'mumbai' => array(
                 'city' => 'Mumbai', 'state' => 'Maharashtra',
                 'person' => 'Ms. Prerna Kulkarni',
                 'address' => 'Godown 11, Sakinaka Logistics Park, Andheri East, Mumbai, Maharashtra 400072',
-                'phone' => '9000000004',
+                'phone' => '7008699139',
             ),
             'pune' => array(
                 'city' => 'Pune', 'state' => 'Maharashtra',
                 'person' => 'Mr. Pawan Choudhary',
                 'address' => 'House 35, Niranjan Madhav Road, Shaniwar Peth, Pune, Maharashtra 411030',
-                'phone' => '9000000005',
+                'phone' => '7008699139',
             ),
             'bengaluru' => array(
                 'city' => 'Bengaluru', 'state' => 'Karnataka',
                 'person' => 'Mr. Sandeep Kumar',
                 'address' => 'Survey 65/1, Dasanapura Hobli, Bengaluru North, Karnataka 562162',
-                'phone' => '9000000006',
+                'phone' => '7008699139',
             ),
             'hyderabad' => array(
                 'city' => 'Hyderabad', 'state' => 'Telangana',
                 'person' => 'Mr. Dusa Ram',
                 'address' => 'Plot 30, Kistamma Enclave, Old Alwal, Secunderabad, Telangana 500010',
-                'phone' => '9000000007',
+                'phone' => '7008699139',
             ),
             'chennai' => array(
                 'city' => 'Chennai', 'state' => 'Tamil Nadu',
                 'person' => 'Mr. S. Venkatesan',
                 'address' => 'Warehouse 4, Madhavaram Truck Terminal, Chennai, Tamil Nadu 600060',
-                'phone' => '9000000008',
+                'phone' => '7008699139',
             ),
             'indore' => array(
                 'city' => 'Indore', 'state' => 'Madhya Pradesh',
                 'person' => 'Mr. Nitin Chourasia',
                 'address' => 'RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010',
-                'phone' => '9000000009',
+                'phone' => '7008699139',
             ),
             'bhopal' => array(
                 'city' => 'Bhopal', 'state' => 'Madhya Pradesh',
                 'person' => 'Mr. Ashish Tiwari',
                 'address' => 'Office 542, Transport Nagar, Patel Nagar, Bhopal, Madhya Pradesh 462022',
-                'phone' => '9000000010',
+                'phone' => '7008699139',
             ),
             'jaipur' => array(
                 'city' => 'Jaipur', 'state' => 'Rajasthan',
                 'person' => 'Mr. Mahendra Singh',
                 'address' => 'Plot 22, Transport Nagar, Sitapura, Jaipur, Rajasthan 302022',
-                'phone' => '9000000011',
+                'phone' => '7008699139',
             ),
             'ahmedabad' => array(
                 'city' => 'Ahmedabad', 'state' => 'Gujarat',
                 'person' => 'Mr. Balwan Choudhary',
                 'address' => '6, Sarvoday Estate, Narol, Ahmedabad, Gujarat 382405',
-                'phone' => '9000000012',
+                'phone' => '7008699139',
             ),
             'lucknow' => array(
                 'city' => 'Lucknow', 'state' => 'Uttar Pradesh',
                 'person' => 'Mr. Devendra Yadav',
                 'address' => 'Shop 19, Transport Nagar, Kanpur Road, Lucknow, Uttar Pradesh 226012',
-                'phone' => '9000000013',
+                'phone' => '7008699139',
             ),
             'chandigarh' => array(
                 'city' => 'Chandigarh', 'state' => 'Chandigarh',
                 'person' => 'Mr. Amit Kumar',
                 'address' => 'Plot 15, Sector 26 Transport Nagar, Chandigarh 160019',
-                'phone' => '9000000014',
+                'phone' => '7008699139',
             ),
             'patna' => array(
                 'city' => 'Patna', 'state' => 'Bihar',
                 'person' => 'Mr. Sanjay Prasad',
                 'address' => 'Near Transport Nagar, Bypass Road, Patna, Bihar 800002',
-                'phone' => '9000000015',
+                'phone' => '7008699139',
             ),
             'raipur' => array(
                 'city' => 'Raipur', 'state' => 'Chhattisgarh',
                 'person' => 'Mr. Soni Sahu',
                 'address' => 'Avanti Vihar, Sector 2, Raipur, Chhattisgarh 492001',
-                'phone' => '9000000016',
+                'phone' => '7008699139',
             ),
             'bhubaneswar' => array(
                 'city' => 'Bhubaneswar', 'state' => 'Odisha',
                 'person' => 'Mr. Pradeep Mohanty',
                 'address' => 'Plot 27, Mancheswar Industrial Estate, Bhubaneswar, Odisha 751010',
-                'phone' => '9000000017',
+                'phone' => '7008699139',
             ),
             'guwahati' => array(
                 'city' => 'Guwahati', 'state' => 'Assam',
                 'person' => 'Mr. Bhaskar Das',
                 'address' => 'Ganeshguri, GS Road, Guwahati, Assam 781005',
-                'phone' => '9000000018',
+                'phone' => '7008699139',
             ),
         );
 
@@ -355,7 +372,7 @@ class MX_Controller
     /**
      * Read a company detail from anywhere, including outside a controller.
      *
-     *   MX_Controller::company('mail')   -> 'info@sewikapackers.com'
+     *   MX_Controller::company('mail')   -> 'd44911315@gmail.com'
      *   MX_Controller::company()         -> the whole array
      *
      * Use this in models and libraries instead of writing a literal.

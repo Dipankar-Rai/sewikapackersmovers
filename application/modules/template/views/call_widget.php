@@ -23,9 +23,4 @@
     <i class="fas fa-phone-alt"></i>
   </a>
 
-  <a class="sw-fab sw-fab-track" href="<?= site_url('track-shipment') ?>"
-     aria-label="Track your consignment" title="Track consignment">
-    <i class="fas fa-truck"></i>
-  </a>
-
 </div>

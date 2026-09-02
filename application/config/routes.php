@@ -37,7 +37,6 @@ $route["local-shifting"]="services/localshifting";
 $route["warehouse-and-storage-services"]="services/warehouse";
 $route["our-location"]="packers_movers/state";
 $route["packers-movers-(:any)-india"]="packers_movers/state_services/$1";
-$route["track-shipment"]="about/tracking";
 $route["packers-and-movers-indore"]="services/packers_indore";
 // $route["(:any)-packers-movers-(:any)"]="packers_movers/city/$2/$1";
 $route["(:any)-packers-movers-(:any)"]="packers_movers/city/$2/$1";

@@ -548,14 +548,14 @@
             <h3 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                       data-bs-target="#swFaq5" aria-expanded="false">
-                Can I track my consignment?
+                How do I know where my consignment is?
               </button>
             </h3>
             <div id="swFaq5" class="accordion-collapse collapse" data-bs-parent="#swFaq">
               <div class="accordion-body">
-                Yes. You get a tracking number when the vehicle is loaded — enter it
-                on our <a href="<?= site_url('track-shipment') ?>">tracking page</a>
-                for the current status and expected delivery date.
+                You get a dedicated move coordinator on the day the vehicle is loaded.
+                Call or WhatsApp them any time for the current location and the
+                expected delivery date — you will not be passed around a call centre.
               </div>
             </div>
           </div>

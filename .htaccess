@@ -1,28 +1,140 @@
+# =============================================================================
+# Sewika Packers and Movers — Apache configuration
+#
+# Written to run unchanged on XAMPP (http://localhost/sewikapackersmovers/) and
+# on GoDaddy Linux/cPanel hosting (https://sewikapackers.com/). The canonical
+# host and HTTPS rules below skip localhost by condition rather than by being
+# commented out, so there is nothing to toggle before an upload.
+#
+# NOTE: this file only takes effect on Apache/LiteSpeed. GoDaddy Windows/Plesk
+# hosting ignores it entirely and would need a web.config instead.
+# =============================================================================
+
+# Never serve a bare directory listing for a folder with no index file.
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # LOCAL DEVELOPMENT: the site lives at http://localhost/courier/
-  RewriteBase /courier/
+  # No RewriteBase on purpose. When the substitution is a relative path,
+  # mod_rewrite prepends the directory this .htaccess sits in — which resolves
+  # to /sewikapackersmovers/ locally and / on the live server. Hard-coding
+  # either one breaks the other.
 
-  # ---------------------------------------------------------------------
-  # PRODUCTION ONLY — force HTTPS and the canonical host.
-  # These are commented out for local work: they redirect every request from
-  # a host that is not the live domain, which sends localhost to the live
-  # site. Re-enable BOTH blocks (and set RewriteBase back to /) before
-  # deploying.
+  # ---------------------------------------------------------------------------
+  # 1. Force HTTPS on the live domain.
   #
-  # RewriteCond %{HTTPS} off
-  # RewriteCond %{HTTP_HOST} !^sewikapackers.com$ [NC]
-  # RewriteRule ^(.*)$ https://sewikapackers.com/$1 [L,R=301]
-  # RewriteCond %{HTTP_HOST} !^sewikapackers.com$ [NC]
-  # RewriteRule ^(.*)$ https://sewikapackers.com/$1 [L,R=301]
-  # ---------------------------------------------------------------------
+  # Skipped for localhost, which has no certificate. The X-Forwarded-Proto test
+  # matters on GoDaddy: SSL can terminate at a proxy in front of PHP, leaving
+  # %{HTTPS} off on a request the visitor genuinely made over https. Without
+  # that check the rule would redirect to itself forever.
+  # ---------------------------------------------------------------------------
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP:X-Forwarded-SSL} !=on
+  RewriteRule ^ https://sewikapackers.com%{REQUEST_URI} [L,R=301]
 
+  # ---------------------------------------------------------------------------
+  # 2. Collapse www to the bare domain.
+  #
+  # One canonical host only. Serving the same page on both spellings splits
+  # ranking signals and makes the <link rel="canonical"> tag disagree with the
+  # URL the visitor is actually on.
+  # ---------------------------------------------------------------------------
+  RewriteCond %{HTTP_HOST} ^www\.sewikapackers\.com$ [NC]
+  RewriteRule ^ https://sewikapackers.com%{REQUEST_URI} [L,R=301]
+
+  # ---------------------------------------------------------------------------
+  # 3. Hard-block source and data directories.
+  #
+  # Must come BEFORE the front controller: /db/ holds the SQL schema and is a
+  # real directory, so the "!-d" test below would skip it and Apache would try
+  # to serve it. .git would expose the full source history, including every
+  # credential that was ever committed.
+  # ---------------------------------------------------------------------------
+  RewriteRule ^(\.git|db)(/|$) - [F,L]
+
+  # ---------------------------------------------------------------------------
+  # 4. Front controller.
+  #
+  # Anything that is not a real file or directory goes to CodeIgniter. Real
+  # files are served directly, which is what keeps assets/, robots.txt and the
+  # admin panel's admin-area-panel.php reachable.
+  #
+  # QSA is required: without it, the "?" in the substitution REPLACES the
+  # incoming query string, so /search?q=sofa would reach PHP with an empty
+  # $_GET and the search page would return nothing.
+  # ---------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.*)$ index.php?/$1 [L]
+  RewriteRule ^(.*)$ index.php?/$1 [L,QSA]
 </IfModule>
 
+# =============================================================================
+# Block files that must never be downloadable
+#
+# deploy-config.php holds the live database password. PHP reads it from disk via
+# require_once, which is unaffected by these rules — this only closes off HTTP.
+# The rest are development leftovers that would otherwise hand an attacker the
+# schema, the file inventory, or the whole previous site as a zip.
+# =============================================================================
+<FilesMatch "(?i)^(deploy-config\.php|composer\.(json|lock)|.*\.(sql|md|sha256|zip|tar|gz|log|bak|old|dist|ini|sh|yml|yaml))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Dotfiles: .git, .env, .htpasswd, .DS_Store.
+<FilesMatch "(?i)^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# =============================================================================
+# Security headers
+# =============================================================================
+<IfModule mod_headers.c>
+  # Stop the site being framed by a lookalike that overlays its own phone number
+  # on the quote form — a common tactic against movers' sites.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # HSTS. Only sent over an already-secure connection, so localhost is
+  # unaffected. Deliberately no "preload": once submitted, preload is very hard
+  # to reverse and would lock the domain to HTTPS even if the certificate
+  # lapses. Turn this on only after HTTPS has been stable for a few days.
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # PHP announces itself in a response header on many shared hosts.
+  Header always unset X-Powered-By
+</IfModule>
+
+# Keep the admin panel out of search results. An X-Robots-Tag is used instead
+# of a robots.txt rule because robots.txt is world-readable — listing the path
+# there would tell an attacker exactly where the login form lives. A robots.txt
+# Disallow also does not prevent indexing of a URL someone links to; this
+# header does.
+<Files "admin-area-panel.php">
+  <IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  </IfModule>
+</Files>
+
+# =============================================================================
+# Compression
+# =============================================================================
 <IfModule mod_deflate.c>
 	AddType x-font/woff .woff
 	AddType x-font/ttf .ttf
@@ -40,4 +152,29 @@
 	AddOutputFilterByType DEFLATE application/x-font-ttf
 	AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
 	AddOutputFilterByType DEFLATE font/opentype font/ttf font/eot font/otf
+</IfModule>
+
+# =============================================================================
+# Browser caching
+#
+# Shared hosting is slow to serve static files. Long cache lifetimes on assets
+# are the single cheapest speed win available here. HTML is deliberately left
+# uncached so content edits appear immediately.
+# =============================================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 month"
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType application/font-woff2    "access plus 1 year"
+  # Recrawled often; a long cache would delay a sitemap update reaching Google.
+  ExpiresByType application/xml           "access plus 1 hour"
+  ExpiresByType text/plain                "access plus 1 hour"
 </IfModule>

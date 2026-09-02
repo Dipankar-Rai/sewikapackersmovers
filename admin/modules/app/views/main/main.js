@@ -100,18 +100,6 @@ app.config(function($stateProvider, $urlRouterProvider)
 	        controller: 'ctrl_branches'
 		})
 		.state
-    	('ship_main', {
-	        url: '/ship_main',
-	        templateUrl: 'ship_main',
-	        controller: 'ctrl_ship_main'
-		})
-		.state
-    	('ship_tracking', {
-	        url: '/ship_tracking',
-	        templateUrl: 'ship_tracking',
-	        controller: 'ctrl_ship_tracking'
-		})
-		.state
     	('team', {
 	        url: '/team',
 	        templateUrl: 'team',

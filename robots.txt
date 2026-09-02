@@ -1,0 +1,28 @@
+# Sewika Packers and Movers
+# https://sewikapackers.com/
+
+User-agent: *
+Allow: /
+
+# CodeIgniter internals. No crawlable content, and every request here is crawl
+# budget spent instead of on the 2,000 city pages that actually rank.
+Disallow: /application/
+Disallow: /system/
+Disallow: /assets/temp/
+
+# Site search. Query strings generate an unbounded number of near-identical
+# URLs, which is the classic way a small site burns its crawl budget.
+Disallow: /search
+Disallow: /*?q=
+
+# NOTE: the legacy .php URLs from the previous site are deliberately NOT
+# blocked here. Home::oldurl_to_newurl() 301-redirects them to their new
+# addresses, and a crawler has to be allowed to fetch a URL in order to see
+# its redirect. Blocking them would strip the ranking those old pages carry
+# instead of passing it on.
+#
+# The admin panel is kept out of the index with an X-Robots-Tag header in
+# .htaccess rather than a rule here, because robots.txt is world-readable and
+# naming the path would simply advertise it.
+
+Sitemap: https://sewikapackers.com/sitemap.xml

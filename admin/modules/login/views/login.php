@@ -40,14 +40,14 @@ $error = validation_errors();
         <div class="sa-login-pitch">
             <h1>Run the move,<br>not the paperwork.</h1>
             <p>
-                Bookings, enquiries, shipment tracking and everything that goes on
-                the website — managed from one place.
+                Bookings, enquiries and everything that goes on the website —
+                managed from one place.
             </p>
 
             <ul class="sa-login-points">
                 <li><i class="fa fa-calendar-check-o"></i> Bookings and enquiries as they arrive</li>
-                <li><i class="fa fa-truck"></i> Shipment orders and live tracking updates</li>
                 <li><i class="fa fa-newspaper-o"></i> Blog, offers, reviews and gallery</li>
+                <li><i class="fa fa-map-o"></i> City pages and service areas</li>
             </ul>
         </div>
 

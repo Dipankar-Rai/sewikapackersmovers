@@ -15,8 +15,6 @@ class Dashboard extends MX_Controller
         'offers'        => 'offers',
         'gallery'       => 'gallery',
         'city'          => 'city',
-        'ship_main'     => 'ship_main',
-        'ship_tracking' => 'ship_tracking',
         'branches'      => 'branches',
         'logs'          => 'logs',
     );

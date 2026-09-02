@@ -89,6 +89,18 @@ class Sitemap extends MX_Controller
 
     public function write_file()
     {
+        // This endpoint writes a 400 KB file to disk, so it cannot be left open
+        // to anonymous requests. The CLI path is exempt: reaching a shell on the
+        // server already implies more access than this route grants.
+        if (! is_cli()) {
+            $supplied = (string) $this->input->get('key');
+            // hash_equals compares in constant time, so the token cannot be
+            // recovered a character at a time by timing the responses.
+            if ($supplied === '' || ! hash_equals(SEWIKA_SITEMAP_TOKEN, $supplied)) {
+                show_404();
+                return;
+            }
+        }
         $xml = $this->generate_sitemap_xml();
         $path = FCPATH . 'sitemap.xml';
 
@@ -168,25 +180,53 @@ class Sitemap extends MX_Controller
 
         $urls = [];
 
-        // Static pages
+        // Static pages.
+        //
+        // Every slug here is a literal route in application/config/routes.php
+        // whose target method exists. Six slugs that used to be listed --
+        // home-shifting, privacy-policy, fraud-detect, car-transportation,
+        // international, automobile-relocation, warehousing -- were either
+        // renamed or never existed, so they were being submitted to Google as
+        // 404s. Do not add a slug here without confirming it resolves.
         $static_pages = [
             ['', '1.0', 'weekly'],
+
+            // Company
             ['about', '0.8', 'monthly'],
             ['why-choose-us', '0.8', 'monthly'],
-            ['reviews', '0.8', 'monthly'],
-            ['blog/view', '0.8', 'monthly'],
-            ['privacy-policy', '0.8', 'monthly'],
-            ['fraud-detect', '0.8', 'monthly'],
-            ['home-shifting', '0.8', 'monthly'],
-            ['office-shifting', '0.8', 'monthly'],
-            ['car-transportation', '0.8', 'monthly'],
-            ['international', '0.8', 'monthly'],
-            ['automobile-relocation', '0.8', 'monthly'],
-            ['warehousing', '0.8', 'monthly'],
+            ['mission-and-vision', '0.6', 'monthly'],
+            ['branch-address', '0.6', 'monthly'],
+            ['certificates', '0.5', 'yearly'],
+            ['iba-approved-packers', '0.6', 'monthly'],
             ['contacts', '0.8', 'monthly'],
-            ['photo-gallery', '0.8', 'monthly'],
 
+            // Services
+            ['office-shifting', '0.8', 'monthly'],
+            ['household-shifting', '0.8', 'monthly'],
+            ['local-shifting', '0.8', 'monthly'],
+            ['domestic-shifting', '0.8', 'monthly'],
+            ['international-shifting', '0.8', 'monthly'],
+            ['car-transportation-service', '0.8', 'monthly'],
+            ['bike-transportation-service', '0.8', 'monthly'],
+            ['loading-and-unloading', '0.7', 'monthly'],
+            ['warehouse-and-storage-services', '0.7', 'monthly'],
+            ['packers-and-movers-indore', '0.7', 'monthly'],
+            ['our-location', '0.7', 'weekly'],
 
+            // Content
+            ['blog', '0.7', 'weekly'],
+            ['reviews', '0.7', 'weekly'],
+            ['photo-gallery', '0.6', 'monthly'],
+            ['faqs', '0.6', 'monthly'],
+            ['avoid-fraud-packers-and-movers', '0.6', 'monthly'],
+
+            // Legal. Low priority but worth indexing: their absence is a trust
+            // signal Google weighs for a business handling customers' goods.
+            ['privacy-and-policy', '0.3', 'yearly'],
+            ['terms-and-conditions', '0.3', 'yearly'],
+            ['refund-policy', '0.3', 'yearly'],
+            ['disclaimer', '0.3', 'yearly'],
+            ['payment-mode', '0.4', 'yearly'],
         ];
 
         foreach ($static_pages as $page) {

@@ -2,11 +2,17 @@
 application/logs/*.php
 application/cache/*
 !application/cache/index.html
+admin/logs/*.php
+admin/cache/*
+!admin/cache/index.html
 assets/temp/*
 !assets/temp/index.html
 
-# Uploads are user content, not source
-assets/uploads/
+# Uploads are user content, not source -- except the two files that stop PHP
+# executing in there, which are part of the site's hardening.
+assets/uploads/*
+!assets/uploads/.htaccess
+!assets/uploads/index.html
 
 # Archives
 oldwebsiteJuly2025.zip
@@ -17,3 +23,12 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Deployment secrets. deploy-config.php holds the live database and mailbox
+# passwords; only the template is tracked. Copy it and fill it in:
+#   cp deploy-config.example.php deploy-config.php
+deploy-config.php
+
+# Generated at deploy time by /generate-sitemap — 400 KB that changes on every
+# run and would otherwise churn the diff.
+/sitemap.xml

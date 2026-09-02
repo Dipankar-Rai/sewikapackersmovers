@@ -226,46 +226,13 @@ CREATE TABLE IF NOT EXISTS `emotions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- ---------------------------------------------------------------------------
--- Shipment / consignment header  (admin/modules/ship_main)
--- tracking_id and lr_no are both accepted by the public tracking lookup.
+-- Shipment tracking (`ship_main`, `ship_tracking`) was removed along with the
+-- /track-shipment page and its two admin modules. Databases created before
+-- that change still carry the tables; they are unused and can be dropped:
+--
+--   DROP TABLE IF EXISTS `ship_tracking`, `ship_main`;
+--
 -- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `ship_main` (
-    `id`            INT(11)      NOT NULL AUTO_INCREMENT,
-    `tracking_id`   VARCHAR(50)  DEFAULT NULL,
-    `lr_no`         VARCHAR(50)  NOT NULL,
-    `gr_no`         VARCHAR(50)  DEFAULT NULL,
-    `c_name`        VARCHAR(150) DEFAULT NULL,
-    `ship_from`     VARCHAR(150) DEFAULT NULL,
-    `ship_to`       VARCHAR(150) DEFAULT NULL,
-    `ship_type`     VARCHAR(100) DEFAULT NULL,
-    `date`          VARCHAR(30)  DEFAULT NULL,
-    `ex_del_date`   VARCHAR(30)  DEFAULT NULL,
-    `vendor_no`     VARCHAR(30)  DEFAULT NULL,
-    `driver_no`     VARCHAR(30)  DEFAULT NULL,
-    PRIMARY KEY (`id`),
-    KEY `idx_ship_tracking_id` (`tracking_id`),
-    KEY `idx_ship_lr_no` (`lr_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
--- ---------------------------------------------------------------------------
--- Shipment status timeline  (admin/modules/ship_tracking)
--- type: 1 = booked, 2 = in transit, 3 = out for delivery, 4 = delivered
--- (the four values Ship_tracking::view_data filters on).
--- No FK to ship_main: Ship_main::delete_data clears children itself, and the
--- public tracking query LEFT JOINs on sh_id.
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `ship_tracking` (
-    `id`       INT(11)      NOT NULL AUTO_INCREMENT,
-    `sh_id`    INT(11)      NOT NULL,
-    `type`     TINYINT(2)   NOT NULL DEFAULT 1,
-    `date`     VARCHAR(30)  DEFAULT NULL,
-    `time`     VARCHAR(30)  DEFAULT NULL,
-    `place`    VARCHAR(150) DEFAULT NULL,
-    `remarks`  TEXT         DEFAULT NULL,
-    PRIMARY KEY (`id`),
-    KEY `idx_track_ship` (`sh_id`),
-    KEY `idx_track_type` (`type`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- ---------------------------------------------------------------------------
 -- Admin activity log  (admin/modules/logs)

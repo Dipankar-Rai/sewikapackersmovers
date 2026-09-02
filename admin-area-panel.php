@@ -1,5 +1,19 @@
 <?php
-define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'production');
+/*
+ * Environment.
+ *
+ * Derived from deploy-config.php, which decides local-vs-live from the
+ * hostname. Previously this defaulted to 'production' everywhere, so errors
+ * were suppressed on XAMPP too and any local mistake showed up as a blank
+ * white page instead of a message.
+ *
+ * The live site still resolves to 'production', so display_errors stays off
+ * where it matters. An explicit CI_ENV server variable overrides both.
+ */
+require_once __DIR__ . '/deploy-config.php';
+define('ENVIRONMENT', isset($_SERVER['CI_ENV'])
+    ? $_SERVER['CI_ENV']
+    : (SEWIKA_IS_LIVE ? 'production' : 'development'));
 switch (ENVIRONMENT)
 {
     case 'development':

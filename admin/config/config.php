@@ -22,9 +22,19 @@
  | a PHP script and you can easily do that on your own.
  |
  */
-//$config['base_url'] = 'https://move4u.com/';http://127.0.0.1/move4u/
+// Shares deploy-config.php with the public site so both applications agree
+// on the domain. Edit the domain and credentials there, not here.
+$sewikaDeployConfig = dirname(dirname(__DIR__)) . '/deploy-config.php';
+if (! is_file($sewikaDeployConfig)) {
+    // Without this the site dies with a bare PHP fatal, which renders as a
+    // blank white page in production and gives no clue what is wrong.
+    header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
+    exit('Missing deploy-config.php — copy deploy-config.example.php to '
+       . 'deploy-config.php and fill in the database credentials.');
+}
+require_once $sewikaDeployConfig;
 
-$config['base_url'] = 'http://localhost/sewikapackersmovers/';
+$config['base_url'] = SEWIKA_BASE_URL;
 /*
  |--------------------------------------------------------------------------
  | Index File 
@@ -223,7 +233,8 @@ $config['allow_get_array'] = TRUE;
  | your log files will fill up very fast.
  |
  */
-$config['log_threshold'] = 0;
+// 1 = errors only. admin/logs/ must be writable (755).
+$config['log_threshold'] = 1;
 
 /*
  |--------------------------------------------------------------------------
@@ -324,7 +335,11 @@ $config['cache_query_string'] = FALSE;
  | https://codeigniter.com/user_guide/libraries/encryption.html
  |
  */
-$config['encryption_key'] = 'erg45t4g354g454g43g46g3h56h6h56hrdths@#@$';
+// Distinct from the public site's key: the admin panel signs its logged-in
+// session with it, so a shared key would let a public-site cookie be
+// replayed against the admin. The old value was a keyboard-mash literal
+// that shipped with the original template.
+$config['encryption_key'] = '970d30898c17daa0d31468d02f34b174';
 
 /*
  |--------------------------------------------------------------------------
@@ -378,7 +393,10 @@ $config['encryption_key'] = 'erg45t4g354g454g43g46g3h56h6h56hrdths@#@$';
  |
  */
 $config['sess_driver'] = 'files';
-$config['sess_cookie_name'] = 'ci_session';
+// MUST differ from the public site's 'ci_session'. Both applications serve
+// from the same domain and cookie path, so a shared name means whichever
+// app writes last destroys the other's session.
+$config['sess_cookie_name'] = 'sewika_admin_session';
 $config['sess_expiration'] = 7200;
 $config['sess_save_path'] = NULL;
 $config['sess_match_ip'] = FALSE;
@@ -403,8 +421,8 @@ $config['sess_regenerate_destroy'] = FALSE;
 $config['cookie_prefix']    = '';
 $config['cookie_domain']    = '';
 $config['cookie_path']      = '/';
-$config['cookie_secure']    = FALSE;
-$config['cookie_httponly']  = FALSE;
+$config['cookie_secure']    = SEWIKA_IS_HTTPS;
+$config['cookie_httponly']  = TRUE;
 
 /*
  |--------------------------------------------------------------------------

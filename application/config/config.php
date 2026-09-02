@@ -22,8 +22,19 @@
 | a PHP script and you can easily do that on your own.
 |
 */
-// LOCAL DEVELOPMENT. Set this to the live domain before deploying.
-$config['base_url'] = 'http://localhost/sewikapackersmovers/';
+// Resolved by deploy-config.php from the hostname the request arrived on, so
+// the same files run on localhost and on the live domain with nothing to edit
+// before an upload. Change the domain or the DB credentials THERE, not here.
+$sewikaDeployConfig = dirname(dirname(__DIR__)) . '/deploy-config.php';
+if (! is_file($sewikaDeployConfig)) {
+    // Without this the site dies with a bare PHP fatal, which renders as a
+    // blank white page in production and gives no clue what is wrong.
+    header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
+    exit('Missing deploy-config.php — copy deploy-config.example.php to '
+       . 'deploy-config.php and fill in the database credentials.');
+}
+require_once $sewikaDeployConfig;
+$config['base_url'] = SEWIKA_BASE_URL;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,7 +46,11 @@ $config['base_url'] = 'http://localhost/sewikapackersmovers/';
 | variable so that it is blank.
 |
 */
-$config['index_page'] = 'index.php';
+// Blank because .htaccess rewrites every request into index.php for us. This
+// makes site_url() emit clean URLs ("/about") that match the canonical tag and
+// the sitemap, instead of "/index.php/about" — two URLs for one page reads as
+// duplicate content to a crawler.
+$config['index_page'] = '';
 
 /*
 |--------------------------------------------------------------------------
@@ -213,7 +228,9 @@ $config['directory_trigger'] = 'd';
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 0;
+// 1 = errors only. Enough to diagnose a live failure without the log file
+// growing without bound. application/logs/ must be writable (755).
+$config['log_threshold'] = 1;
 
 /*
 |--------------------------------------------------------------------------
@@ -314,7 +331,9 @@ $config['cache_query_string'] = FALSE;
 | https://codeigniter.com/user_guide/libraries/encryption.html
 |
 */
-$config['encryption_key'] = '';
+// Required by the Session and CSRF libraries. Generated once for this
+// install; changing it logs out every admin and invalidates open forms.
+$config['encryption_key'] = '8c8b4b7fa91ea72ab1e570e6d4e9e4d7';
 
 /*
 |--------------------------------------------------------------------------
@@ -393,8 +412,11 @@ $config['sess_regenerate_destroy'] = FALSE;
 $config['cookie_prefix']    = '';
 $config['cookie_domain']    = '';
 $config['cookie_path']      = '/';
-$config['cookie_secure']    = FALSE;
-$config['cookie_httponly']  = FALSE;
+// Follows the connection: TRUE on the live HTTPS site, FALSE on plain-http
+// localhost, where a secure cookie would never be stored and sessions
+// would silently fail to persist.
+$config['cookie_secure']    = SEWIKA_IS_HTTPS;
+$config['cookie_httponly']  = TRUE;
 
 /*
 |--------------------------------------------------------------------------

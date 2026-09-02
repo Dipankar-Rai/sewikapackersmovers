@@ -1,8 +1,8 @@
 -- ---------------------------------------------------------------------------
 -- Sewika Packers and Movers — demo content for local development
 -- ---------------------------------------------------------------------------
--- Run AFTER db/sewikapm-schema.sql. Gives the reviews, blog, gallery and
--- tracking pages something to display, so they can be checked visually.
+-- Run AFTER db/sewikapm-schema.sql. Gives the reviews, blog and gallery
+-- pages something to display, so they can be checked visually.
 --
 --   mysql -u root < db/seed-demo.sql
 --
@@ -41,18 +41,3 @@ INSERT INTO `gallery` (`album_name`, `title`, `image`) VALUES
   ('gallery', 'Packing in progress', 'about1.webp'),
   ('gallery', 'Loading the truck',   'gallery1.webp'),
   ('gallery', 'Vehicle transport',   'car.jpg');
-
--- --- shipment tracking -----------------------------------------------------
--- Try tracking id SEW20260801_120000 (or LR number LR1001) on /track-shipment
-DELETE FROM `ship_tracking` WHERE `sh_id` IN (SELECT `id` FROM `ship_main` WHERE `tracking_id` = 'SEW20260801_120000');
-DELETE FROM `ship_main` WHERE `tracking_id` = 'SEW20260801_120000';
-
-INSERT INTO `ship_main` (`tracking_id`, `lr_no`, `c_name`, `ship_from`, `ship_to`, `ship_type`, `date`, `ex_del_date`)
-VALUES ('SEW20260801_120000', 'LR1001', 'Ananya Sharma', 'Kolkata', 'Pune', 'Household', '2026-08-01', '2026-08-05');
-
-INSERT INTO `ship_tracking` (`sh_id`, `type`, `date`, `time`, `place`, `remarks`)
-SELECT `id`, 1, '2026-08-01', '09:00', 'Kolkata', 'Consignment picked up' FROM `ship_main` WHERE `tracking_id` = 'SEW20260801_120000'
-UNION ALL
-SELECT `id`, 2, '2026-08-02', '18:30', 'Nagpur', 'In transit' FROM `ship_main` WHERE `tracking_id` = 'SEW20260801_120000'
-UNION ALL
-SELECT `id`, 3, '2026-08-04', '11:15', 'Pune', 'Out for delivery' FROM `ship_main` WHERE `tracking_id` = 'SEW20260801_120000';

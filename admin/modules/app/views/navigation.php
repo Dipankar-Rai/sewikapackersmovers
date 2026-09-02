@@ -4,8 +4,8 @@
  *
  * The menu was a flat 11-item list. It is grouped here by what the item is
  * for — enquiries first, since that is what the panel is opened for daily,
- * then operations, then content. Grouping is presentational only; every
- * href and route name is unchanged.
+ * then content, then system. Grouping is presentational only; every href
+ * and route name is unchanged.
  *
  * Note: the <aside> previously carried an inline `height:50px; overflow:scroll`
  * that clipped the whole menu to a single row. It is gone.
@@ -38,13 +38,6 @@ $admin_name = $this->session->userdata('name');
 						class="menu-text">Contacts</span><span class="selected"></span></a></li>
 			<li class="sidepadding"><a href="#/newsletter"><i class="fa fa-paper-plane-o"></i><span
 						class="menu-text">Newsletter</span><span class="selected"></span></a></li>
-
-			<li class="sa-nav-group-label">Operations</li>
-
-			<li class="sidepadding"><a href="#/ship_main"><i class="fa fa-truck"></i><span
-						class="menu-text">Shipment Orders</span><span class="selected"></span></a></li>
-			<li class="sidepadding"><a href="#/ship_tracking"><i class="fa fa-location-arrow"></i><span
-						class="menu-text">Shipment Tracking</span><span class="selected"></span></a></li>
 
 			<li class="sa-nav-group-label">Content</li>
 

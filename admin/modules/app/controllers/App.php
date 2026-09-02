@@ -42,8 +42,6 @@ class App extends MX_Controller
             $this->load->view('gallery/ctrl_gallery.js');
             $this->load->view('album/ctrl_album.js');
             $this->load->view('branches/ctrl_branches.js');
-            $this->load->view('ship_main/ctrl_ship_main.js');
-            $this->load->view('ship_tracking/ctrl_ship_tracking.js');
         }
         else redirect('login');
     }

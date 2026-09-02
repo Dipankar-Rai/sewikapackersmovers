@@ -52,15 +52,6 @@
         <span class="sa-stat-link">Open enquiries <i class="fa fa-arrow-right"></i></span>
     </a>
 
-    <a class="sa-stat" href="#/ship_main">
-        <div class="sa-stat-top">
-            <span class="sa-stat-icon sa-stat-icon--success"><i class="fa fa-truck"></i></span>
-        </div>
-        <span class="sa-stat-label">Shipment orders</span>
-        <span class="sa-stat-value">{{ship_main || 0}}</span>
-        <span class="sa-stat-link">Open orders <i class="fa fa-arrow-right"></i></span>
-    </a>
-
     <a class="sa-stat" href="#/newsletter">
         <div class="sa-stat-top">
             <span class="sa-stat-icon"><i class="fa fa-paper-plane-o"></i></span>
@@ -132,7 +123,6 @@
                 <div class="sa-action-grid" style="grid-template-columns: 1fr;">
                     <a class="sa-action" href="#/blog"><i class="fa fa-newspaper-o"></i> Write a blog post</a>
                     <a class="sa-action" href="#/offers"><i class="fa fa-tags"></i> Publish an offer</a>
-                    <a class="sa-action" href="#/ship_tracking"><i class="fa fa-location-arrow"></i> Update tracking</a>
                     <a class="sa-action" href="#/gallery"><i class="fa fa-picture-o"></i> Upload photos</a>
                 </div>
             </div>

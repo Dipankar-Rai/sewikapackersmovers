@@ -101,7 +101,6 @@ $this->load->view('contacts/quotemodal');
             </ul>
           </li>
 
-          <li class="nav-item"><a class="nav-link" href="<?= site_url('track-shipment') ?>">Track</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('photo-gallery') ?>">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('blog') ?>">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('reviews') ?>">Reviews</a></li>

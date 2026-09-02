@@ -114,15 +114,6 @@ class About extends MX_Controller
     }
 
 
-    function tracking()
-    {
-        $data['title'] = "Track Shipment | Sewika Packers and Movers – Real-Time Consignment Status";
-        $data['description'] = "Sewika Packers and Movers provides professional packers and movers services including home relocation, office shifting, car and bike transportation, and safe logistics solutions across India.";
-        $data['keywords'] = "";
-        $data['module'] = "about";
-        $data['view_file'] = "tracking";
-        echo Modules::run('template/layout2', $data);
-    }
     function payment()
     {
         $data['title'] = "Payment Methods | Sewika Packers and Movers – Safe and Secure Payment Options";

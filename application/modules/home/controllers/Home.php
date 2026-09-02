@@ -5,8 +5,17 @@ class Home extends MX_Controller
 {
     function error()
     {
+        // Handles legacy .php URLs first: those 301 away and never reach the
+        // status header below.
         $this->oldurl_to_newurl();
-        $data['title'] = "Error";
+
+        // Send a real 404. Without this the error page is served with HTTP 200,
+        // which Google treats as a "soft 404" — it indexes the error page as a
+        // genuine one, and every mistyped URL becomes a thin duplicate page
+        // competing with the real content.
+        $this->output->set_status_header(404);
+
+        $data['title'] = "Page Not Found | " . $this->comp['company3'];
         $data['description'] = "Error Page";
         $data['module'] = "home";
         $data['view_file'] = "error";

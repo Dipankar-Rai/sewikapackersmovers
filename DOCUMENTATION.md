@@ -146,7 +146,7 @@ c:\xampp\htdocs\courier\
 │       ├── services/             10 service pages
 │       ├── packers_movers/       city/state SEO engine + data/*.php (44 files)
 │       ├── slimcity/             14 service×city page generators
-│       ├── contacts/             all form endpoints + shipment tracking API
+│       ├── contacts/             all form endpoints
 │       ├── reviews/              customer reviews, pagination, submission
 │       ├── blog/                 blog list + single post
 │       ├── gallery/              photo gallery
@@ -159,8 +159,7 @@ c:\xampp\htdocs\courier\
 │       ├── login/                authentication, change password
 │       ├── dashboard/            count cards
 │       ├── blog/ city/ branches/ contact/ newsletter/ reviews/
-│       ├── gallery/ album/ offers/ logs/
-│       └── ship_main/ ship_tracking/
+│       └── gallery/ album/ offers/ logs/
 │
 └── assets/
     ├── css/      440 KB   bootstrap.min.css, all.min.css, style.css
@@ -355,7 +354,6 @@ $route["local-shifting"]="services/localshifting";
 $route["warehouse-and-storage-services"]="services/warehouse";
 $route["our-location"]="packers_movers/state";
 $route["packers-movers-(:any)-india"]="packers_movers/state_services/$1";
-$route["track-shipment"]="about/tracking";
 $route["packers-and-movers-indore"]="services/packers_indore";
 $route["(:any)-packers-movers-(:any)"]="packers_movers/city/$2/$1";
 $route["bihar"]="packers_movers/state_services/bihar";
@@ -556,10 +554,10 @@ Every public controller action builds this array before rendering:
 `niram@gmail.com`, `https://www.niram.com/`). Never loaded anywhere. Recorded so you know it is
 baseline cruft, not something that went missing.
 
-### 9.3 `about` — 13 static pages, all `layout2`
+### 9.3 `about` — 12 static pages, all `layout2`
 
 `index`→about · `choose`→why-choose-us · `certificate` · `branch` · `fraud` · `mission` ·
-`faq` · `iba` · `privacy` · `disclaimer` · `terms` · `refund` · `tracking` · `payment`
+`faq` · `iba` · `privacy` · `disclaimer` · `terms` · `refund` · `payment`
 
 Every method has the same 5-line shape. `iba()` was copy-pasted from `faq()` and still carries
 the FAQ title and description. Views `infrastructure.php` and `homecertificate.php` exist;
@@ -622,7 +620,7 @@ Each takes `($city, $state)`, normalises slugs, sets SEO strings, renders via `l
 Several default `$state` to `"Chandigarh"`. `carshifting()` special-cases the misspelling
 `coimbature` → 301 to `car-transportation-in-coimbatore`.
 
-### 9.7 `contacts` — forms and tracking
+### 9.7 `contacts` — forms
 
 | Method | Validation | Action |
 |---|---|---|
@@ -631,13 +629,8 @@ Several default `$state` to `"Chandigarh"`. `carshifting()` special-cases the mi
 | `contact()` | name, phone | insert `contacts` + email |
 | `faq()` | name, phone | insert `faq` |
 | `newsletter()` | email required | insert `newsletter` |
-| `tracking()` | trackingNumber required | JSON shipment status |
 
-Responses are bare `"1"` / `"0"` or an HTML alert div — **not** JSON, except `tracking()`.
-
-`tracking()` joins `ship_main` ← `ship_tracking` on `ship_main.id = ship_tracking.sh_id`,
-matching `tracking_id` **or** `lr_no`, ordered by `ship_tracking.type`, returning
-`{status, main:{...}, timeline:[...]}`.
+Responses are bare `"1"` / `"0"` or an HTML alert div — **not** JSON.
 
 `Contacts_mdl::bookings()` also POSTs to `https://app.vpmaxpackersandmovers.com/contact/insert_enquiry`
 via `call_app_api()`. The cURL response is captured but never inspected.
@@ -704,12 +697,6 @@ Models are near-identical: `private $table` + `view_data / add_data / update_dat
 | `album` | `album` | albums |
 | `offers` | `offers` | promotions |
 | `logs` | `logs` | audit trail; `add_data($title,$object)` stores user/date/time |
-| `ship_main` | `ship_main` | consignments; `tracking_id = "VPM".date("Ymd_His")` |
-| `ship_tracking` | `ship_tracking` | timeline rows keyed by `sh_id` |
-
-`Ship_main::save_data()` creates the consignment and immediately inserts the first tracking row
-(`type = 1`) — the two tables are always written together. `delete_data()` removes tracking rows
-before the parent row.
 
 **Authentication** (`admin/modules/login/models/Mdl_login.php`):
 
@@ -799,8 +786,6 @@ defaults, or unused columns. **Export the live schema and keep the dump alongsid
 | `branches` | — | branch fields incl. `image` |
 | `offers` | — | offer fields |
 | `logs` | `auto_id` | `data`, `data_title`, `date`, `time`, `user` |
-| `ship_main` | `id` | `tracking_id`, `lr_no`, `c_name`, `ship_from`, `ship_to`, `ship_type`, `date`, `ex_del_date` |
-| `ship_tracking` | — | `sh_id` → `ship_main.id`, `type`, `date`, `time`, `place`, `remarks` |
 | `emotions` | `e_id` | `b_id`, `r_id`, `user_id`, `likes` — written only by dead code |
 
 Primary keys are inconsistent across tables (`id`, `b_id`, `r_id`, `c_id`, `auto_id`), and dates
@@ -856,7 +841,7 @@ they are regressions.**
 
 | ID | Severity | Issue |
 |---|---|---|
-| S1 | Critical | 11 of 15 admin controllers have **no session check**: `album`, `blog`, `branches`, `city`, `contact`, `dashboard`, `gallery`, `newsletter`, `offers`, `ship_main`, `ship_tracking`. Their `view_data` / `save_data` / `delete_data` endpoints are reachable without logging in — unauthenticated read of customer PII plus write, delete and file upload. |
+| S1 | Critical | 11 of 15 admin controllers have **no session check**: `album`, `blog`, `branches`, `city`, `contact`, `dashboard`, `gallery`, `newsletter`, `offers`, and (at baseline) `ship_main`, `ship_tracking`. Their `view_data` / `save_data` / `delete_data` endpoints are reachable without logging in — unauthenticated read of customer PII plus write, delete and file upload. The two `ship_*` modules have since been deleted; the remaining 9 are still unguarded. |
 | S2 | Critical | Admin passwords hashed with **unsalted MD5** (`Mdl_login.php:11` and `:37`). |
 | S3 | Critical | Production DB credentials committed in both `database.php` files. |
 | S4 | Critical | SMTP password committed in `Contacts_mdl.php:15`. |
@@ -933,6 +918,22 @@ Add a row every time you intentionally change something, then re-baseline (§2.4
 | 2026-08-13 | `home/controllers/Home.php` | Page `title` / `description` **string literals only** for `index()` and `search()`. No logic changed. | "VP Max Packers and Movers Indore …" | Claude |
 | 2026-08-13 | **Deleted** | `assets/css/bootstrap.min.css`, `assets/css/all.min.css` (both superseded by CDN, referenced nowhere), `assets/js/jquery.min.js` (unreferenced), `home/views/home1.php`, `template/views/slider1.php` (dead duplicates) | see git | Claude |
 | 2026-08-13 | `.htaccess`, `application/config/config.php` | **LOCAL DEV.** Production host redirects commented out, `RewriteBase /courier/`, `base_url` → `http://localhost/courier/`. **Must be reverted before deploying.** | See §7, §4.1 | Claude |
+| 2026-08-16 | **Shipment tracking removed** | Public `/track-shipment` page, `About::tracking()`, `Contacts::tracking()` + model query, the "Track" nav item and track FAB, `.sw-fab-track`; admin `ship_main` and `ship_tracking` modules with their router states, JS registration, sidebar "Operations" group, dashboard card and quick action; `ship_main` / `ship_tracking` dropped from the schema and demo seed. Tables are **not** dropped automatically — see the note in `db/sewikapm-schema.sql`. | see git | Claude |
+| 2026-08-25 | `deploy-config.php`, `deploy-config.example.php` | **New.** Single source for base URL, DB credentials, SMTP and the sitemap token. Picks local-vs-live from the request hostname (or a `SEWIKA_ENV` env var), so the same files run on XAMPP and on GoDaddy with nothing to toggle. The real file is git-ignored; only the template is tracked. | did not exist | Claude |
+| 2026-08-25 | `application/config/config.php`, `admin/config/config.php` | `base_url` now `SEWIKA_BASE_URL`. `index_page` → `''` (clean URLs, matching the canonical tag and sitemap). Encryption keys set — the public one was **empty**, the admin one a keyboard-mash literal, and they are now distinct. `log_threshold` → `1`. `cookie_secure` follows the connection; `cookie_httponly` on. Admin `sess_cookie_name` → `sewika_admin_session`; it was `ci_session` in **both** apps, so on one domain each destroyed the other's session. | See §4.1 | Claude |
+| 2026-08-25 | `application/config/database.php`, `admin/config/database.php` | Credentials now come from `deploy-config.php`. `db_debug` and `save_queries` keyed to environment rather than to `ENVIRONMENT`, which was always `production`. | `root` / blank password | Claude |
+| 2026-08-25 | `.htaccess` | Rewritten. `RewriteBase /courier/` removed entirely — relative substitution resolves correctly at root and in a subfolder. HTTPS + non-www redirects now **live**, skipped for localhost by condition instead of being commented out, and proxy-aware so GoDaddy's SSL termination cannot cause a redirect loop. Front controller gained `QSA`; without it the `?` substitution discarded the incoming query string, so `/search?q=…` reached PHP with an empty `$_GET`. Added deny rules for `deploy-config.php`, `.sql`/`.md`/`.zip`/dotfiles, `/db`, `/.git`; security headers; `X-Robots-Tag: noindex` on the admin panel; asset caching. | See §7 | Claude |
+| 2026-08-25 | `index.php`, `admin-area-panel.php` | `ENVIRONMENT` derived from `deploy-config.php` instead of defaulting to `production` everywhere. Local work now shows real errors rather than blank pages; live is unchanged. | always `production` | Claude |
+| 2026-08-25 | `application/views/errors/html/error_db.php` | **New.** Was missing while `cli/error_db.php` existed, so a database outage made `Exceptions.php` fail to include its own error page — a blank white page with no clue. Shows a plain apology in production and a pointer to the `SEWIKA_DB_*` values otherwise. | did not exist | Claude |
+| 2026-08-25 | `home/controllers/Home.php` | `error()` now sends `set_status_header(404)`. It returned **HTTP 200** with an error page — a soft 404, which Google indexes as real content. Title changed from "Error" to a branded one. | see git | Claude |
+| 2026-08-25 | `template/controllers/Sitemap.php` | Static page list corrected: `home-shifting`, `privacy-policy`, `fraud-detect`, `car-transportation`, `international`, `automobile-relocation`, `warehousing` and `blog/view` were **not routes** and were being submitted to Google as 404s. Replaced with 29 verified slugs. `write_file()` now requires `SEWIKA_SITEMAP_TOKEN` over HTTP — it was an open endpoint that wrote a 400 KB file on demand. | see git | Claude |
+| 2026-08-25 | `robots.txt`, `sitemap.xml` | **New**, replacing `robots1.txt` / `sitemap1.xml`, which crawlers never fetch under those names and which still listed **1,872 URLs on `vpmaxpackersandmovers.com`**. Regenerated: 2,044 URLs on the correct domain. Legacy `.php` URLs deliberately left crawlable so their 301s can pass ranking on. | see git | Claude |
+| 2026-08-25 | `contacts/models/Contacts_mdl.php` | SMTP settings read from `deploy-config.php`; added `smtp_crypto` and a 10 s timeout so a stalled handshake cannot hold a page load open. | `smtp.example.com` / `CHANGE_ME` | Claude |
+| 2026-08-25 | **Deleted** | `contacts/models/Contacts_mdl1.php` — dead code containing a **working Hostinger SMTP password in plain text**; the credential is still in git history and must be rotated. `home/models/home_mdl.php` — dead code that emailed customers "Thanks for requesting a Quotation from **Niram Paint**". | see git | Claude |
+| 2026-08-25 | `assets/uploads/.htaccess` | **New.** Strips PHP handlers and denies script extensions in the visitor-upload directory, so a bypassed upload filter yields inert data rather than code execution. | did not exist | Claude |
+| 2026-08-25 | `system/libraries/Profiler.php` | Pre-PHP-8 `$this->_compile_{$section}` dynamic-property syntax replaced with `$this->{'_compile_'.$section}`. The file **would not compile on PHP 8 at all**; nothing loads it today, but enabling the profiler to debug a live issue would have killed the site. Matches the upstream 3.1.9 fix. | see git | Claude |
+| 2026-08-25 | `DEPLOYMENT.md` | **New.** GoDaddy runbook: cPanel database and mailbox setup, what not to upload, permissions, SSL ordering, a verification table, and the outstanding content issues. | did not exist | Claude |
+| 2026-08-25 | `third_party/MX/Controller.php` | **Real contact details.** All 24 placeholder phone values (head office, WhatsApp, and 19 branches) replaced with `7008699139`; all 9 role addresses (`info`/`sales`/`support`/`enquiries`/`cancellations`/`replyTo`/`mailfrom`) replaced with `d44911315@gmail.com`. Verified rendering in visible text, `tel:` / `wa.me` / `mailto:` links and the JSON-LD `telephone` / `email`. **Note:** `mailfrom` as a gmail.com address fails SPF/DMARC when sent from GoDaddy — documented inline and in `DEPLOYMENT.md`. Addresses, contact-person names and the branch list remain placeholder. | `9000000000`–`9000000018`, `*@sewikapackers.com` | Claude |
 
 ---
 

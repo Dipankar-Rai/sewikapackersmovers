@@ -7,17 +7,24 @@ class Contacts_mdl extends CI_Model
     {
         parent::__construct();
         $this->load->database();
-        // PLACEHOLDER MAIL SETTINGS — replace with Sewika's own SMTP account
-        // before go-live. Enquiries are stored in the database regardless of
-        // whether mail can be sent, so a failing send never loses a lead.
+        // Credentials live in deploy-config.php alongside the database ones, so
+        // there is a single file to fill in on the server and no password is
+        // duplicated across the codebase.
+        //
+        // Enquiries are written to the database before mail is attempted, so a
+        // failing SMTP account delays the notification but never loses a lead.
         $this->config = array(
-            'protocol' => 'smtp',
-            'smtp_host' => 'smtp.example.com',
-            'smtp_port' => 587,
-            'smtp_user' => MX_Controller::company('mailfrom'),
-            'smtp_pass' => 'CHANGE_ME',
-            'mailtype' => 'html',
-            'charset' => 'utf-8'
+            'protocol'  => 'smtp',
+            'smtp_host' => SEWIKA_SMTP_HOST,
+            'smtp_port' => SEWIKA_SMTP_PORT,
+            'smtp_user' => SEWIKA_SMTP_USER,
+            'smtp_pass' => SEWIKA_SMTP_PASS,
+            'smtp_crypto' => 'tls',
+            // Shared hosting is oversubscribed; without a timeout a stalled SMTP
+            // handshake holds the visitor's page load open until PHP gives up.
+            'smtp_timeout' => 10,
+            'mailtype'  => 'html',
+            'charset'   => 'utf-8'
         );
 
     }
@@ -75,22 +82,6 @@ class Contacts_mdl extends CI_Model
 
 
         return $inserted_id ? true : false;
-    }
-    public function tracking()
-    {
-        $trackingNumber = $this->input->post('trackingNumber');
-
-        $this->db->select('ship_main.*, ship_tracking.*');
-        $this->db->from('ship_main');
-        $this->db->join('ship_tracking', 'ship_main.id = ship_tracking.sh_id', 'left');
-        $this->db->group_start()
-            ->where('ship_main.tracking_id', $trackingNumber)
-            ->or_where('ship_main.lr_no', $trackingNumber)
-            ->group_end();
-        $this->db->order_by('ship_tracking.type');
-        $query = $this->db->get();
-
-        return $query->result_array();
     }
     public function newsletter()
     {

@@ -882,7 +882,6 @@ a { text-decoration: none; }
 .sw-fab:hover { transform: scale(1.07); color: var(--sw-white); }
 .sw-fab-whatsapp { background: #25d366; }
 .sw-fab-call     { background: var(--sw-orange); }
-.sw-fab-track    { background: var(--sw-navy-700); }
 
 /* Ping ring on the WhatsApp button only, so it reads as the primary action. */
 .sw-fab-whatsapp::after {
