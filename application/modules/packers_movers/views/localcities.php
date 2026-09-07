@@ -22,7 +22,7 @@ $state = ucwords($state);
         $cty = $city;
         foreach ($cities as $ct) {
             $link = urlencode(strtolower(str_replace(" ", "-", $ct['nm'])));
-            $new_link = $link . "-packers-movers-" . strtolower(str_replace(" ", "-", $cty));
+            $new_link = "packers-and-movers-in-" . $link . "-" . strtolower(str_replace(" ", "-", $cty));
         ?>
             <div class="city-card-wrapper">
                 <a href="<?= site_url('/') . $new_link; ?>" class="city-link">

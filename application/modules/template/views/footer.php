@@ -23,7 +23,7 @@ $this->load->view('template/call_widget');
         </p>
       </div>
       <div class="col-lg-4 text-lg-end">
-        <a class="btn btn-accent btn-lg" href="<?= $whatsapphtml ?>" target="_blank" rel="noopener">
+        <a class="btn btn-accent btn-lg" href="<?= $this->comp['whatsapphtml'] ?>" target="_blank" rel="noopener">
           <i class="fab fa-whatsapp me-2"></i>Message on WhatsApp
         </a>
       </div>
@@ -86,11 +86,11 @@ $this->load->view('template/call_widget');
         <ul class="sw-footer-contact">
           <li>
             <i class="fas fa-phone-alt"></i>
-            <span><a href="<?= $phonehtml ?>">+91 <?= $phone ?></a></span>
+            <span><a href="<?= $this->comp['phonehtml'] ?>">+91 <?= $this->comp['phone'] ?></a></span>
           </li>
           <li>
             <i class="fas fa-envelope"></i>
-            <span><a href="<?= $mailhtml ?>"><?= $mail ?></a></span>
+            <span><a href="<?= $this->comp['mailhtml'] ?>"><?= $this->comp['mail'] ?></a></span>
           </li>
           <li>
             <i class="fas fa-location-dot"></i>

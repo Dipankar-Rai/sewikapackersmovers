@@ -96,26 +96,26 @@ class MX_Controller
            lot of copy. Both come from here so they can never drift apart, and
            the experience figure does not go stale as years pass. */
         $this->comp['foundedYear']     = '2003';
-        $this->comp['yearsExperience'] = (int) date('Y') - 2003;
+        $this->comp['yearsExperience'] = (int) date('Y') - 2026;
         $this->comp['tagline']       = 'Packing, moving and transport across India';
 
         /* --- Head office contact ----------------------------------------- */
-        $this->comp['phone']        = '7008699139';
-        $this->comp['phonehtml']    = 'tel:+917008699139';
-        $this->comp['phone2']       = '7008699139';
-        $this->comp['phone2html']   = 'tel:+917008699139';
-        $this->comp['whatsapp']     = '7008699139';
-        $this->comp['whatsapphtml'] = 'https://wa.me/917008699139';
+        $this->comp['phone']        = '8918334785';
+        $this->comp['phonehtml']    = 'tel:+918918334785';
+        $this->comp['phone2']       = '8918334785';
+        $this->comp['phone2html']   = 'tel:+918918334785';
+        $this->comp['whatsapp']     = '8918334785';
+        $this->comp['whatsapphtml'] = 'https://wa.me/918918334785';
 
-        $this->comp['mail']        = 'd44911315@gmail.com';
-        $this->comp['mailhtml']    = 'mailto:d44911315@gmail.com';
-        $this->comp['salesmail']   = 'd44911315@gmail.com';
-        $this->comp['supportmail'] = 'd44911315@gmail.com';
-        $this->comp['replyToMail'] = 'd44911315@gmail.com';
+        $this->comp['mail']        = 'sewikapackers@gmail.com';
+        $this->comp['mailhtml']    = 'mailto:sewikapackers@gmail.com';
+        $this->comp['salesmail']   = 'sewikapackers@gmail.com';
+        $this->comp['supportmail'] = 'sewikapackers@gmail.com';
+        $this->comp['replyToMail'] = 'sewikapackers@gmail.com';
         /* Where website enquiries are DELIVERED. Correct as a Gmail address —
            the notification lands in the inbox that is actually read. */
-        $this->comp['enquirymail']  = 'd44911315@gmail.com';
-        $this->comp['cancelmail']   = 'd44911315@gmail.com';
+        $this->comp['enquirymail']  = 'sewikapackers@gmail.com';
+        $this->comp['cancelmail']   = 'sewikapackers@gmail.com';
 
         /* What enquiry mail is SENT FROM. This one is a sender identity, not a
            contact address, and the distinction matters:

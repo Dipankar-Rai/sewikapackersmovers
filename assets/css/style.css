@@ -2157,13 +2157,6 @@ p.d-none-1 {
   -moz-transition: 0.3s;
   transition: 0.3s;
 }
-nav {
-  height: auto;
-  padding: 10px 0;
-  display: flex;
-  background-color: #fff;
-  z-index: 99;
-}
 .top-logo-box {
   justify-content: center;
   text-align: center;
@@ -2652,8 +2645,7 @@ footer ul {
     left: 0;
     right: auto;
   }
-  .arrow_theme .owl-next,
-  nav {
+  .arrow_theme .owl-next {
     right: 0;
   }
   .second_righ:after {
@@ -2775,8 +2767,7 @@ footer ul {
   .section-bar {
     margin-top: 40px;
   }
-  .toggle_container,
-  nav {
+  .toggle_container {
     position: absolute;
     display: block;
   }
@@ -2797,11 +2788,6 @@ footer ul {
   .logo_design {
     padding: 20px 0;
     flex: 1;
-  }
-  nav {
-    width: 70%;
-    padding: 32px 25px;
-    top: 87px;
   }
   .menu_design1 {
     margin-top: 20px;
@@ -4358,9 +4344,6 @@ button.btn.price_button {
     align-items: center;
     gap: 10px;
     z-index: 1001;
-  }
-  nav {
-    position: static;
   }
   .menu_design1 {
     position: absolute;

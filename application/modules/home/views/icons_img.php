@@ -4,16 +4,12 @@ $icon_size = "trust-img";
 /* WhatsApp link built from the central number, not a literal. site_url() was
    also wrapping an absolute URL, which produced a broken double-prefixed href. */
 $call_link    = $whatsapphtml . '?text=' . rawurlencode('I am looking for shifting with your company');
-$call_img     = base_url('assets/images/icon/wh.jpg');
-$call_alt     = "Call Sewika Packers and Movers";
 
 $rating_link  = site_url('reviews');
 $rating_img   = base_url('assets/images/icon/googlerating_img.webp');
 $rating_alt   = "Sewika Packers and Movers Google Reviews";
 
 $gallery_link = site_url('photo-gallery');
-$gallery_img  = base_url('assets/images/icon/galleryimgicon.jpg');
-$gallery_alt  = "Sewika Packers and Movers Image Gallery";
 
 $video_link   = site_url('video-gallery');
 $video_img    = base_url('assets/images/icon/you.png');
@@ -26,7 +22,7 @@ $video_alt    = "Sewika Packers and Movers Video Gallery";
         <div class="col-6 col-md-3">
             <a href="<?= $call_link; ?>" class="d-flex flex-column align-items-center justify-content-center text-decoration-none custom-link">
                 <div class="img-wrapper d-flex align-items-center justify-content-center">
-                    <img src="<?= $call_img; ?>" class="img-fluid trust-img" alt="<?= $call_alt; ?>">
+                    <i class="fab fa-whatsapp trust-icon" style="color:#25D366;" aria-hidden="true"></i>
                 </div>
                 <span class="mt-2 custom-h6">WhatsApp</span>
             </a>
@@ -44,7 +40,7 @@ $video_alt    = "Sewika Packers and Movers Video Gallery";
         <div class="col-6 col-md-3">
             <a href="<?= $gallery_link; ?>" class="d-flex flex-column align-items-center justify-content-center text-decoration-none custom-link">
                 <div class="img-wrapper d-flex align-items-center justify-content-center">
-                    <img src="<?= $gallery_img; ?>" class="img-fluid trust-img" alt="<?= $gallery_alt; ?>">
+                    <i class="fa-solid fa-images trust-icon" style="color:#f0600c;" aria-hidden="true"></i>
                 </div>
                 <span class="mt-2 custom-h6">Image Gallery</span>
             </a>
@@ -75,6 +71,13 @@ $video_alt    = "Sewika Packers and Movers Video Gallery";
     object-fit: contain;
 }
 
+/* Icon-font versions (WhatsApp, Image Gallery) — just the glyph, no
+   background tile, sized to fill the wrapper the way the raster icons did. */
+.trust-icon {
+    font-size: 64px;
+    line-height: 1;
+}
+
 /* ---- Typography & Link alignment fixes ---- */
 .custom-link {
     color: #222 !important;
@@ -96,6 +99,10 @@ $video_alt    = "Sewika Packers and Movers Video Gallery";
     .img-wrapper {
         width: 80px;
         height: 80px;
+    }
+
+    .trust-icon {
+        font-size: 46px;
     }
 
     .custom-h6 {

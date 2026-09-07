@@ -101,8 +101,8 @@ $stateShortCode = $stateCodes[$state] ?? $companystate;
     "url": "<?= $url ?>",
     "logo": "<?= base_url('assets/images/brand/sewika-logo.png') ?>",
     "image": ["<?= $img ?>"],
-    "telephone": "+91<?= $phone ?>",
-    "email": "<?= $mail ?>",
+    "telephone": "+91<?= $this->comp['phone'] ?>",
+    "email": "<?= $this->comp['mail'] ?>",
     "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",

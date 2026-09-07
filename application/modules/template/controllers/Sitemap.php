@@ -242,7 +242,7 @@ class Sitemap extends MX_Controller
         $seen_urls = [];
         foreach ($cities as $city) {
             // Packers movers pages
-            $city_url = $base_url . '/' . $city['slug'] . '-packers-movers-' . $city['state'];
+            $city_url = $base_url . '/packers-and-movers-in-' . $city['slug'] . '-' . $city['state'];
             if (empty($seen_urls[$city_url])) {
                 $urls[] = [
                     'loc' => $city_url,

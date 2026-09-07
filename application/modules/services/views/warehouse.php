@@ -11,7 +11,7 @@
 <?php $this->load->view('contacts/quoteform.php'); ?>
 <div id="services-section" class="pt-80 pt-xs-60 service-page">
   <div class="container">
-    <div class="row">
+    <div class="row gy-4">
       <div class="col-lg-8 col-12">
         <div class="service-content">
           <h2 class="section-title themed-heading">Warehouse & <span>Storage Services</span></h2>

@@ -25,6 +25,19 @@ class App extends MX_Controller
 
         if ($this->session->userdata('username'))
         {
+            /* This action is loaded through <script src>, but CodeIgniter
+               defaults every response to text/html. Combined with the
+               "X-Content-Type-Options: nosniff" header set in .htaccess, the
+               browser refuses to execute it:
+
+                 Refused to execute script from '.../app/app_main' because its
+                 MIME type ('text/html') is not executable.
+
+               That leaves angular.module('groveusCms') undefined, so the app
+               fails to bootstrap with $injector:nomod and every screen renders
+               as an empty <div ui-view>. */
+            $this->output->set_content_type('application/javascript');
+
             //app
             $this->load->view('main/main.js');
             //controllers

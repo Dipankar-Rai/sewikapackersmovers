@@ -4,10 +4,6 @@
  *
  * The quote modal is loaded first so that the "Get a Quote" triggers below
  * have something to open. Its markup and submit handler are unchanged.
- *
- * NOTE: the city/location menu item is intentionally absent — city pages are
- * switched off for now. The routes and the packers_movers module are still in
- * place, so restoring the link is all that is needed to bring them back.
  */
 $this->load->view('contacts/quotemodal');
 ?>
@@ -21,11 +17,11 @@ $this->load->view('contacts/quotemodal');
       <div class="d-flex align-items-center gap-4">
         <span class="sw-topbar-item">
           <i class="fas fa-phone-alt"></i>
-          <a href="<?= $phonehtml ?>">+91 <?= $phone ?></a>
+          <a href="<?= $this->comp['phonehtml'] ?>">+91 <?= $this->comp['phone'] ?></a>
         </span>
         <span class="sw-topbar-item">
           <i class="fas fa-envelope"></i>
-          <a href="<?= $mailhtml ?>"><?= $mail ?></a>
+          <a href="<?= $this->comp['mailhtml'] ?>"><?= $this->comp['mail'] ?></a>
         </span>
         <span class="sw-topbar-item">
           <i class="fas fa-clock"></i>
@@ -101,6 +97,7 @@ $this->load->view('contacts/quotemodal');
             </ul>
           </li>
 
+          <li class="nav-item"><a class="nav-link" href="<?= site_url('our-location') ?>">Branches</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('photo-gallery') ?>">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('blog') ?>">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= site_url('reviews') ?>">Reviews</a></li>

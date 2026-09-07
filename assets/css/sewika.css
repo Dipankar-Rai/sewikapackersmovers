@@ -815,7 +815,10 @@ a { text-decoration: none; }
 .sw-footer-logo img { height: 40px; width: auto; }
 
 .sw-footer-links { list-style: none; padding: 0; margin: 0; }
-.sw-footer-links li { margin-bottom: .6rem; }
+/* style.css has a legacy `footer ul li { display: inline-block }` with higher
+   specificity than a bare `li` here, which ran these links together inline
+   instead of stacking them — override it explicitly. */
+.sw-footer-links li { display: block; margin-bottom: .6rem; }
 .sw-footer-links a {
   color: rgba(255, 255, 255, .72);
   transition: color .15s ease, padding-left .15s ease;

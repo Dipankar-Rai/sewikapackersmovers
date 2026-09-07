@@ -2,6 +2,26 @@
     exit('No direct script access allowed');
 class Packers_movers extends MX_Controller
 {
+    /**
+     * States with their own branch/city listing, used by city_by_slug() to
+     * split a packers-and-movers-in-{city}-{state} slug in two. Keep this in
+     * sync with the flat "$route[state-slug] = .../state_services/..." lines
+     * in application/config/routes.php — it is the same set of states, just
+     * tested here instead of matched one literal URL at a time.
+     *
+     * Two-word states are listed first so "madhya-pradesh" is tried as a
+     * whole before any shorter slug that could also match the tail of the
+     * same string.
+     */
+    private $stateSlugs = array(
+        'madhya-pradesh', 'uttar-pradesh', 'tamil-nadu', 'west-bengal',
+        'bihar', 'gurugram', 'haryana', 'telangana', 'nagaland', 'delhi',
+        'jharkhand', 'maharashtra', 'kerala', 'karnataka', 'odisha',
+        'rajasthan', 'chandigarh', 'chhattisgarh', 'indore', 'ujjain',
+        'dewas', 'sagar', 'jabalpur', 'pune', 'nagpur', 'wardha', 'mumbai',
+        'bhopal', 'ghaziabad', 'gujarat',
+    );
+
     function index()
     {
         $data['title'] = "All India Service " . $this->comp['company3'];
@@ -49,6 +69,10 @@ class Packers_movers extends MX_Controller
             "Bhopal" => array(
                 "title" => "Packers and Movers in Bhopal, MP | Home, Office & Vehicle Shifting",
                 "desc" => "Trusted packers and movers in Bhopal for home, office, car and bike transport. Safe packing, insured transit and transparent pricing. Call $phone."
+            ),
+            "Siliguri" => array(
+                "title" => "Packers and Movers in Siliguri | Best & Trusted Relocation Services",
+                "desc" => "Looking for the Best Packers and Movers in Siliguri? Sewika offers trusted, affordable home and office relocation, safe packing and on-time delivery across Siliguri, Darjeeling and North Bengal. Call $phone."
             ),
         );
         foreach ($seo as $k => $s) {
@@ -104,6 +128,60 @@ class Packers_movers extends MX_Controller
             "view_file" => "view_service",
         );
         echo Modules::run('template/layout2', $data);
+    }
+    /**
+     * City page: packers-and-movers-in-{city}-{state}.
+     *
+     * The route hands over one slug with no separator between the city and
+     * the state, and several states are themselves two words, so the split
+     * can't be found with a regex alone (see the route comment in
+     * routes.php). This tries each entry in $stateSlugs as a candidate
+     * suffix and keeps the first one whose remainder is an actual city in
+     * that state's data file, then hands off to city() to render the page
+     * exactly as the old URL did.
+     */
+    function city_by_slug($slug)
+    {
+        // $slug is the first (and only) route parameter, and
+        // $route['translate_uri_dashes'] — via MX_Router, which applies it to
+        // the module/method/first-param segments — has already turned every
+        // "-" in it into "_" before this method ever sees it. city() below
+        // hits the same thing on its own first parameter, hence the same
+        // fix-up there.
+        $slug = str_replace('_', '-', strtolower((string) $slug));
+        $slug = trim($slug, '-');
+
+        foreach ($this->stateSlugs as $stateSlug) {
+            $suffix = '-' . $stateSlug;
+            if (substr($slug, -strlen($suffix)) !== $suffix) {
+                continue;
+            }
+            $citySlug = substr($slug, 0, -strlen($suffix));
+            $dataFile = "./application/modules/packers_movers/views/data/$stateSlug.php";
+            if ($citySlug === '' || ! file_exists($dataFile)) {
+                continue;
+            }
+            include $dataFile;
+            $cityName = ucwords(str_replace('-', ' ', $citySlug));
+            foreach ($cities as $ct) {
+                if (strtolower(@$ct['nm']) === strtolower($cityName)) {
+                    return $this->city($stateSlug, $citySlug);
+                }
+            }
+        }
+
+        redirect('error?Invalid+Request');
+    }
+    /**
+     * Old city address: {city}-packers-movers-{state}. 301s straight to the
+     * packers-and-movers-in-{city}-{state} page above instead of rendering
+     * it, so old links and anything already indexed under the old address
+     * keep working, but only the new address is ever linked to or crawled
+     * from here on.
+     */
+    function city_old($citySlug, $stateSlug)
+    {
+        redirect("packers-and-movers-in-$citySlug-$stateSlug", 'location', 301);
     }
     function from_to($from = '', $to = '')
     {

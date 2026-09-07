@@ -13,12 +13,12 @@
 ?>
 <div class="sw-fab-stack">
 
-  <a class="sw-fab sw-fab-whatsapp" href="<?= $whatsapphtml ?>"
+  <a class="sw-fab sw-fab-whatsapp" href="<?= $this->comp['whatsapphtml'] ?>"
      target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <a class="sw-fab sw-fab-call" href="<?= $phonehtml ?>"
+  <a class="sw-fab sw-fab-call" href="<?= $this->comp['phonehtml'] ?>"
      aria-label="Call us" title="Call us">
     <i class="fas fa-phone-alt"></i>
   </a>

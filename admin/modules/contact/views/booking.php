@@ -35,6 +35,7 @@
 		<table class="table table-hover">
 			<thead>
 				<tr class="active">
+					<th class="sa-cell-nowrap" style="width:64px">Ref</th>
 					<th>Customer</th>
 					<th>Route</th>
 					<th class="sa-cell-nowrap">Phone</th>
@@ -44,6 +45,8 @@
 			</thead>
 			<tbody>
 				<tr dir-paginate="y in datadb | filter: search_text | itemsPerPage: 15" pagination-id="booking">
+
+					<td class="sa-cell-nowrap"><span class="sa-muted">#{{y.id}}</span></td>
 
 					<td>
 						<span class="sa-cell-name">{{y.name || '—'}}</span>
@@ -69,7 +72,10 @@
 
 					<td><span class="sa-cell-clamp">{{y.msg || '—'}}</span></td>
 
-					<td class="sa-cell-nowrap sa-muted">{{y.timestamp}}</td>
+					<td class="sa-cell-nowrap">
+						<span class="sa-cell-name">{{y.received | date:'d MMM y'}}</span>
+						<span class="sa-cell-meta">{{y.received | date:'h:mm a'}}</span>
+					</td>
 				</tr>
 			</tbody>
 		</table>

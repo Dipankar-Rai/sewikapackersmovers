@@ -32,7 +32,6 @@
                 <p>Those details matter more than advertisements.</p>
     </div>
 </section>
-<?php $this->load->view('home/coinflip.php'); ?>
 <div class="container mt-4">
     <div class="row align-items-center gx-4 gy-4">
         <div class="col-lg-8 col-md-7">

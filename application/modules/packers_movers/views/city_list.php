@@ -26,7 +26,7 @@ $state = ucwords($state);
                     $statename = urlencode(strtolower(str_replace(" ", "-", $st)));
                 ?>
                     <div class="col-lg-3 col-md-4 col-sm-6 col-6 mb-4">
-                        <a href="<?= site_url("$link-packers-movers-$statename") ?>" class="city-card-link">
+                        <a href="<?= site_url("packers-and-movers-in-$link-$statename") ?>" class="city-card-link">
                             <div class="city-card card border-0 shadow h-100">
                                 <div class="card-body d-flex align-items-center justify-content-between">
                                     <div class="icon">

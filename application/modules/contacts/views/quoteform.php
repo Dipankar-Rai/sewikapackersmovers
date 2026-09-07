@@ -1,8 +1,32 @@
+<?php
+/**
+ * Inline "moving cost estimate" form, loaded by the service, city and company
+ * pages.
+ *
+ * Only the city and location pages set $city and $state. The shared pages —
+ * Why Choose Us, the service pages, the single review page — load this form
+ * without either, so both are resolved to a local default here instead of
+ * being read straight out of the parent view's scope.
+ */
+$quoteCity  = isset($city)  ? trim($city)  : '';
+$quoteState = isset($state) ? trim($state) : '';
+
+// Carried over from the location pages: "India" is not a state, and the Delhi
+// pages label themselves nationally.
+if ($quoteState === 'India') {
+    $quoteState = '';
+} elseif ($quoteState === 'Delhi' || $quoteCity === 'Delhi') {
+    $quoteState = 'India';
+}
+
+// "Patna, Bihar" — or just whichever half is known, with no dangling comma.
+$quoteAddress = implode(', ', array_filter([$quoteCity, $quoteState]));
+?>
 <section class="container-fluid">
   <div class="form-containers">
     <div class="form-header-red text-center mb-4 d-flex align-items-center justify-content-center flex-wrap">
       <div class="text-start text-white">
-        <div class="fw-bold pb-3" style="font-size: 22px;">Get Your Free Moving Cost Estimate from <?= $city ?></div>
+        <div class="fw-bold pb-3" style="font-size: 22px;">Get Your Free Moving Cost Estimate<?= $quoteCity === '' ? '' : ' from ' . html_escape($quoteCity) ?></div>
       </div>
     </div>
   </div>
@@ -21,21 +45,15 @@
           <label for="email" class="form-label"><i class="fa fa-envelope"></i> Email</label>
           <input name="email" type="email" placeholder="Enter your email" class="form-control">
         </div> -->
-        <?php
-        if (@$state == 'India') {
-          $state = '';
-        } else if (@$state == 'Delhi' || @$city == 'Delhi') {
-          $state = 'India';
-        } ?>
         <div class="form-group col-12 col-md-6 col-lg-4">
           <label for="mfrom" class="form-label"><i class="fa fa-map-marker-alt"></i> Moving From</label>
           <input type="text" id="mf_input" placeholder="Moving From" class="form-control" autocomplete="off"
             >
           <div id="mf_suggestions" class="list-group" style="display:none;">
           </div>
-          <input type="hidden" name="mfcity" value="<?= @$city ?>" id="mfcity">
-          <input type="hidden" name="mfstate" value="<?= @$state ?>" id="mfstate">
-          <input type="hidden" name="mf_address" value="<?= @$city ?>, <?= @$state ?>" id="mf_address">
+          <input type="hidden" name="mfcity" value="<?= html_escape($quoteCity) ?>" id="mfcity">
+          <input type="hidden" name="mfstate" value="<?= html_escape($quoteState) ?>" id="mfstate">
+          <input type="hidden" name="mf_address" value="<?= html_escape($quoteAddress) ?>" id="mf_address">
         </div>
         <div class="form-group col-12 col-md-6 col-lg-4">
           <label for="mto" class="form-label"><i class="fa fa-location-dot"></i> Moving To</label>

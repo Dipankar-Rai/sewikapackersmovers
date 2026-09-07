@@ -38,8 +38,21 @@ $route["warehouse-and-storage-services"]="services/warehouse";
 $route["our-location"]="packers_movers/state";
 $route["packers-movers-(:any)-india"]="packers_movers/state_services/$1";
 $route["packers-and-movers-indore"]="services/packers_indore";
+
+/* City page. Canonical address: packers-and-movers-in-{city}-{state}. The
+   two slugs have no separator between them, and several states are
+   themselves two words ("madhya-pradesh", "west-bengal", ...), so the split
+   can't be done by the router with a second wildcard — it's resolved in
+   Packers_movers::city_by_slug() against the known state list instead.
+   [a-z0-9-]+ (rather than :any) also keeps this route from swallowing the
+   legacy "packers-and-movers-in-*.php" URLs that Home::oldurl_to_newurl()
+   still handles — those contain a literal "." that this pattern excludes. */
+$route["packers-and-movers-in-([a-z0-9-]+)"] = "packers_movers/city_by_slug/$1";
+
+// Old city address. Kept working as a permanent redirect to the one above —
+// see Packers_movers::city_old().
 // $route["(:any)-packers-movers-(:any)"]="packers_movers/city/$2/$1";
-$route["(:any)-packers-movers-(:any)"]="packers_movers/city/$2/$1";
+$route["(:any)-packers-movers-(:any)"]="packers_movers/city_old/$1/$2";
 $route["bihar"]="packers_movers/state_services/bihar";
 $route["gurugram"]="packers_movers/state_services/gurugram";
 $route["madhya-pradesh"]="packers_movers/state_services/madhya-pradesh";

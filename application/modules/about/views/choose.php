@@ -1,14 +1,16 @@
 <main class="main">
-  <div class="site-breadcrumb" style="background: url(<?= base_url() ?>assets/img/breadcrumb/01.jpg)">
-    <div class="container">
-      <h1 class="breadcrumb-title">Why Choose Us</h1>
-      <ul class="breadcrumb-menu">
-        <li><a href="<?= site_url() ?>">Home</a></li>
-        <li class="active">Why Choose Us</li>
+  <section class="page-title" style="background-image: url('<?= base_url('assets/images/breadcrumb.jpg'); ?>')">
+    <div class="auto-container">
+      <h1>Why Choose Us</h1>
+      <ul class="bread-crumb clearfix">
+        <li><a href="<?= site_url('') ?>">Home</a></li>
+        <li>Why Choose Us</li>
       </ul>
     </div>
-  </div>
-  <div class="about-area py-120">
+  </section>
+  <!-- py-5 clears the -45px pull-up on .form-containers, which is meant to tuck
+       the quote form under a full-width banner, not under a half-width column. -->
+  <div class="about-area py-5">
     <div class="container">
       <div class="row">
         <div class="col-lg-6">

@@ -1,13 +1,13 @@
 <main class="main">
-  <div class="site-breadcrumb" style="background: url(<?= base_url() ?>assets/img/breadcrumb/01.jpg)">
-    <div class="container">
-      <h1 class="breadcrumb-title">404 Error</h1>
-      <ul class="breadcrumb-menu">
-        <li><a href="<?= site_url() ?>">Home</a></li>
-        <li class="active">404 Error</li>
+  <section class="page-title" style="background-image: url('<?= base_url('assets/images/breadcrumb.jpg'); ?>')">
+    <div class="auto-container">
+      <h1>404 Error</h1>
+      <ul class="bread-crumb clearfix">
+        <li><a href="<?= site_url('') ?>">Home</a></li>
+        <li>404 Error</li>
       </ul>
     </div>
-  </div>
+  </section>
   <section class="error_section text-center mouse_move mt-3">
     <div class="container">
       <div class="error_image decoration_wrap text-center">
