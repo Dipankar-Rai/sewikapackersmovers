@@ -70,8 +70,12 @@ class About extends MX_Controller
     }
     function iba()
     {
-        $data['title'] = "Frequently Asked Questions | Sewika Packers and Movers";
-        $data['description'] = "Find answers to common questions about packing, moving charges, safety, insurance, house shifting, office relocation, and vehicle transport with Sewika Packers and Movers.";
+        // Title and description were copy-pasted from faq() above, so this
+        // page and /faqs went to Google under the same title and competed
+        // with each other. The view was always the right one -- only the
+        // metadata was wrong.
+        $data['title'] = "IBA Approved Packers and Movers | Sewika Packers and Movers";
+        $data['description'] = "Sewika is an IBA approved packers and movers company: GST invoices, insurance-ready documentation and verified service for bank, corporate and government relocations.";
         $data['module'] = "about";
         $data['view_file'] = "iba";
         echo Modules::run('template/layout2', $data);

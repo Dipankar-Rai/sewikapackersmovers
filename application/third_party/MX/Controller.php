@@ -100,22 +100,22 @@ class MX_Controller
         $this->comp['tagline']       = 'Packing, moving and transport across India';
 
         /* --- Head office contact ----------------------------------------- */
-        $this->comp['phone']        = '8918334785';
-        $this->comp['phonehtml']    = 'tel:+918918334785';
-        $this->comp['phone2']       = '8918334785';
-        $this->comp['phone2html']   = 'tel:+918918334785';
-        $this->comp['whatsapp']     = '8918334785';
-        $this->comp['whatsapphtml'] = 'https://wa.me/918918334785';
+        $this->comp['phone']        = '7050037105';
+        $this->comp['phonehtml']    = 'tel:+917050037105';
+        $this->comp['phone2']       = '7050037105';
+        $this->comp['phone2html']   = 'tel:+917050037105';
+        $this->comp['whatsapp']     = '7050037105';
+        $this->comp['whatsapphtml'] = 'https://wa.me/917050037105';
 
-        $this->comp['mail']        = 'sewikapackers@gmail.com';
-        $this->comp['mailhtml']    = 'mailto:sewikapackers@gmail.com';
-        $this->comp['salesmail']   = 'sewikapackers@gmail.com';
-        $this->comp['supportmail'] = 'sewikapackers@gmail.com';
-        $this->comp['replyToMail'] = 'sewikapackers@gmail.com';
+        $this->comp['mail']        = 'sewikapackersandmovers@gmail.com';
+        $this->comp['mailhtml']    = 'mailto:sewikapackersandmovers@gmail.com';
+        $this->comp['salesmail']   = 'sewikapackersandmovers@gmail.com';
+        $this->comp['supportmail'] = 'sewikapackersandmovers@gmail.com';
+        $this->comp['replyToMail'] = 'sewikapackersandmovers@gmail.com';
         /* Where website enquiries are DELIVERED. Correct as a Gmail address —
            the notification lands in the inbox that is actually read. */
-        $this->comp['enquirymail']  = 'sewikapackers@gmail.com';
-        $this->comp['cancelmail']   = 'sewikapackers@gmail.com';
+        $this->comp['enquirymail']  = 'sewikapackersandmovers@gmail.com';
+        $this->comp['cancelmail']   = 'sewikapackersandmovers@gmail.com';
 
         /* What enquiry mail is SENT FROM. This one is a sender identity, not a
            contact address, and the distinction matters:
@@ -256,109 +256,109 @@ class MX_Controller
                 'city' => 'Kolkata', 'state' => 'West Bengal', 'head' => TRUE,
                 'person' => 'Mr. Arindam Bose',
                 'address' => 'Plot 14, Transport Nagar, Ring Road, Kolkata, West Bengal 700001',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'delhi' => array(
                 'city' => 'Delhi', 'state' => 'Delhi',
                 'person' => 'Mr. Rakesh Malhotra',
                 'address' => 'Unit 8, Sector 2 Transport Hub, Narela, New Delhi, Delhi 110040',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'gurugram' => array(
                 'city' => 'Gurugram', 'state' => 'Haryana',
                 'person' => 'Mr. Kuldeep Verma',
                 'address' => 'Shop 3, Carterpuri Road, Sheetla Colony, Gurugram, Haryana 122001',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'mumbai' => array(
                 'city' => 'Mumbai', 'state' => 'Maharashtra',
                 'person' => 'Ms. Prerna Kulkarni',
                 'address' => 'Godown 11, Sakinaka Logistics Park, Andheri East, Mumbai, Maharashtra 400072',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'pune' => array(
                 'city' => 'Pune', 'state' => 'Maharashtra',
                 'person' => 'Mr. Pawan Choudhary',
                 'address' => 'House 35, Niranjan Madhav Road, Shaniwar Peth, Pune, Maharashtra 411030',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'bengaluru' => array(
                 'city' => 'Bengaluru', 'state' => 'Karnataka',
                 'person' => 'Mr. Sandeep Kumar',
                 'address' => 'Survey 65/1, Dasanapura Hobli, Bengaluru North, Karnataka 562162',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'hyderabad' => array(
                 'city' => 'Hyderabad', 'state' => 'Telangana',
                 'person' => 'Mr. Dusa Ram',
                 'address' => 'Plot 30, Kistamma Enclave, Old Alwal, Secunderabad, Telangana 500010',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'chennai' => array(
                 'city' => 'Chennai', 'state' => 'Tamil Nadu',
                 'person' => 'Mr. S. Venkatesan',
                 'address' => 'Warehouse 4, Madhavaram Truck Terminal, Chennai, Tamil Nadu 600060',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'indore' => array(
                 'city' => 'Indore', 'state' => 'Madhya Pradesh',
                 'person' => 'Mr. Nitin Chourasia',
                 'address' => 'RH 517, Scheme No. 78, Pink City, Indore, Madhya Pradesh 452010',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'bhopal' => array(
                 'city' => 'Bhopal', 'state' => 'Madhya Pradesh',
                 'person' => 'Mr. Ashish Tiwari',
                 'address' => 'Office 542, Transport Nagar, Patel Nagar, Bhopal, Madhya Pradesh 462022',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'jaipur' => array(
                 'city' => 'Jaipur', 'state' => 'Rajasthan',
                 'person' => 'Mr. Mahendra Singh',
                 'address' => 'Plot 22, Transport Nagar, Sitapura, Jaipur, Rajasthan 302022',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'ahmedabad' => array(
                 'city' => 'Ahmedabad', 'state' => 'Gujarat',
                 'person' => 'Mr. Balwan Choudhary',
                 'address' => '6, Sarvoday Estate, Narol, Ahmedabad, Gujarat 382405',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'lucknow' => array(
                 'city' => 'Lucknow', 'state' => 'Uttar Pradesh',
                 'person' => 'Mr. Devendra Yadav',
                 'address' => 'Shop 19, Transport Nagar, Kanpur Road, Lucknow, Uttar Pradesh 226012',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'chandigarh' => array(
                 'city' => 'Chandigarh', 'state' => 'Chandigarh',
                 'person' => 'Mr. Amit Kumar',
                 'address' => 'Plot 15, Sector 26 Transport Nagar, Chandigarh 160019',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'patna' => array(
                 'city' => 'Patna', 'state' => 'Bihar',
                 'person' => 'Mr. Sanjay Prasad',
                 'address' => 'Near Transport Nagar, Bypass Road, Patna, Bihar 800002',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'raipur' => array(
                 'city' => 'Raipur', 'state' => 'Chhattisgarh',
                 'person' => 'Mr. Soni Sahu',
                 'address' => 'Avanti Vihar, Sector 2, Raipur, Chhattisgarh 492001',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'bhubaneswar' => array(
                 'city' => 'Bhubaneswar', 'state' => 'Odisha',
                 'person' => 'Mr. Pradeep Mohanty',
                 'address' => 'Plot 27, Mancheswar Industrial Estate, Bhubaneswar, Odisha 751010',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
             'guwahati' => array(
                 'city' => 'Guwahati', 'state' => 'Assam',
                 'person' => 'Mr. Bhaskar Das',
                 'address' => 'Ganeshguri, GS Road, Guwahati, Assam 781005',
-                'phone' => '7008699139',
+                'phone' => '7050037105',
             ),
         );
 

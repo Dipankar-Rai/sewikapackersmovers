@@ -22,7 +22,7 @@
               <label for="name" class="form-label">Name</label>
               <div class="input-group">
                 <span class="input-group-text bg-white"><i class="fas fa-user text-danger"></i></span>
-                <input type="text" class="form-control rounded-end" id="name" name="name" placeholder="John Doe">
+                <input type="text" class="form-control rounded-end" id="name" name="name">
               </div>
             </div>
 
@@ -31,14 +31,14 @@
                 <label for="email" class="form-label">Email</label>
                 <div class="input-group">
                   <span class="input-group-text bg-white"><i class="fas fa-envelope text-danger"></i></span>
-                  <input type="email" class="form-control rounded-end" id="email" name="email" placeholder="you@example.com">
+                  <input type="email" class="form-control rounded-end" id="email" name="email">
                 </div>
               </div>
               <div class="col-md-6 mb-3">
                 <label for="phone" class="form-label">Phone</label>
                 <div class="input-group">
                   <span class="input-group-text bg-white"><i class="fas fa-phone text-danger"></i></span>
-                  <input type="text" class="form-control rounded-end" id="phone" name="phone" placeholder="+91-90000 00000">
+                  <input type="text" class="form-control rounded-end" id="phone" name="phone">
                 </div>
               </div>
             </div>
@@ -92,7 +92,7 @@
             </div>
             <div>
               <p class="mb-1 fw-semibold">Email</p>
-              <a href="<?=($mail)?>" class="text-dark text-decoration-none contact-font"><?=($mailhtml)?></a>
+              <a href="<?=($mailhtml)?>" class="text-dark text-decoration-none contact-font"><?=($mail)?></a>
             </div>
           </div>
 
