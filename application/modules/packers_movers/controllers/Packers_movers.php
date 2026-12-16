@@ -66,13 +66,29 @@ class Packers_movers extends MX_Controller
         $company = $this->comp['company3'];
 
         $seo = array(
-            "Bhopal" => array(
-                "title" => "Packers and Movers in Bhopal, MP | Home, Office & Vehicle Shifting",
-                "desc" => "Trusted packers and movers in Bhopal for home, office, car and bike transport. Safe packing, insured transit and transparent pricing. Call $phone."
-            ),
             "Siliguri" => array(
                 "title" => "Packers and Movers in Siliguri | Best & Trusted Relocation Services",
                 "desc" => "Looking for the Best Packers and Movers in Siliguri? Sewika offers trusted, affordable home and office relocation, safe packing and on-time delivery across Siliguri, Darjeeling and North Bengal. Call $phone."
+            ),
+            "Amarpur" => array(
+                "title" => "Packers and Movers in Amarpur | Best & Trusted Shifting in Banka",
+                "desc" => "Best Packers and Movers in Amarpur, Banka: house shifting, office relocation and car or bike transport to Bhagalpur, Patna and across India. Free quote. Call $phone."
+            ),
+            "Araria" => array(
+                "title" => "Packers and Movers in Araria | Best & Trusted Relocation Services",
+                "desc" => "Trusted Packers and Movers in Araria for house shifting, office relocation and vehicle transport along NH-27 to Purnia, Forbesganj, Siliguri and beyond. Call $phone."
+            ),
+            "Arrah" => array(
+                "title" => "Packers and Movers in Arrah | Best & Trusted Shifting in Bhojpur",
+                "desc" => "Best Packers and Movers in Arrah (Ara) for house shifting, office relocation and car or bike transport across Bhojpur, Patna and all of India. Free quote. Call $phone."
+            ),
+            "Arwal" => array(
+                "title" => "Packers and Movers in Arwal | Best & Trusted Relocation Services",
+                "desc" => "Trusted Packers and Movers in Arwal for door-to-door house shifting, office relocation and vehicle transport on NH-139 to Patna, Jehanabad and Gaya. Call $phone."
+            ),
+            "Asarganj" => array(
+                "title" => "Packers and Movers in Asarganj | Best & Trusted Shifting in Munger",
+                "desc" => "Best Packers and Movers in Asarganj, Munger: house shifting, office relocation and vehicle transport to Sultanganj, Bhagalpur, Munger and across India. Call $phone."
             ),
         );
         foreach ($seo as $k => $s) {

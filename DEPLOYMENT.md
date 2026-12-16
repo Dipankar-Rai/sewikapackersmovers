@@ -57,7 +57,6 @@ Then set, in the `SEWIKA_IS_LIVE` branch:
 | `SEWIKA_DB_USER` | the prefixed user name from cPanel |
 | `SEWIKA_DB_PASS` | that user's password |
 | `SEWIKA_SMTP_PASS` | the mailbox password |
-| `SEWIKA_SITEMAP_TOKEN` | `php -r "echo bin2hex(random_bytes(12));"` |
 
 Leave `SEWIKA_DB_HOST` as `localhost` — on cPanel, MySQL runs on the same
 machine as PHP.
@@ -164,15 +163,17 @@ If you get a blank white page, read `application/logs/` — that is why
 
 ## 5. After go-live
 
-Regenerate the sitemap once the site is running on the real domain:
+The sitemap needs no step. `https://sewikapackers.com/sitemap.xml` is built on
+every request from the page list in `template/controllers/Sitemap.php`, the
+states in `template/views/locations_list.php` and their cities in
+`packers_movers/views/data/{state}.php`, plus the blog table. Uncomment a
+state or a city and it is in the sitemap on the next request. `robots.txt`
+already points at it.
 
-```
-https://sewikapackers.com/generate-sitemap?key=YOUR_TOKEN
-```
+Do **not** upload a `sitemap.xml` file to the web root: Apache would serve
+the file instead of the live one, and it would go stale.
 
-It writes 2,044 URLs to `sitemap.xml`. `robots.txt` already points at it.
-
-Re-run this whenever you add pages or cities.
+Submit `https://sewikapackers.com/sitemap.xml` once in Google Search Console.
 
 ---
 

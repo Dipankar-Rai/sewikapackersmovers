@@ -1,9 +1,8 @@
-
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 $route['default_controller'] = 'home';
 $route['404_override'] = 'home/error';
-$route['generate-sitemap'] = 'template/sitemap/write_file';
+$route['sitemap\.xml'] = 'template/sitemap';   // built live from the page, location and city lists
 $route['search'] = 'home/search';
 $route["photo-gallery"]="gallery/photo_gallery";
 $route["video-gallery"]="gallery/video_gallery";

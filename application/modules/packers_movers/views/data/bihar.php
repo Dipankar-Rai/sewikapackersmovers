@@ -1,12 +1,12 @@
 <?php
 //SELECT name as nm,latitude as lat,longitude as lon,state_code as sc FROM `cities` WHERE state_code='BR'
 $cities = array(
-        array('nm' => 'Patna', 'lat' => '25.41667000', 'lon' => '85.16667000', 'sc' => 'BR'),
-        // array('nm' => 'Amarpur', 'lat' => '25.03967000', 'lon' => '86.90247000', 'sc' => 'BR'),
-        // array('nm' => 'Araria', 'lat' => '26.20000000', 'lon' => '87.40000000', 'sc' => 'BR'),
-        // array('nm' => 'Arrah', 'lat' => '25.55629000', 'lon' => '84.66335000', 'sc' => 'BR'),
-        // array('nm' => 'Arwal', 'lat' => '25.16158000', 'lon' => '84.69040000', 'sc' => 'BR'),
-        // array('nm' => 'Asarganj', 'lat' => '25.15046000', 'lon' => '86.68639000', 'sc' => 'BR'),
+        // array('nm' => 'Patna', 'lat' => '25.41667000', 'lon' => '85.16667000', 'sc' => 'BR'),
+        array('nm' => 'Amarpur', 'lat' => '25.03967000', 'lon' => '86.90247000', 'sc' => 'BR'),
+        array('nm' => 'Araria', 'lat' => '26.20000000', 'lon' => '87.40000000', 'sc' => 'BR'),
+        array('nm' => 'Arrah', 'lat' => '25.55629000', 'lon' => '84.66335000', 'sc' => 'BR'),
+        array('nm' => 'Arwal', 'lat' => '25.16158000', 'lon' => '84.69040000', 'sc' => 'BR'),
+        array('nm' => 'Asarganj', 'lat' => '25.15046000', 'lon' => '86.68639000', 'sc' => 'BR'),
         // array('nm' => 'Aurangabad', 'lat' => '24.75204000', 'lon' => '84.37420000', 'sc' => 'BR'),
         // array('nm' => 'Bagaha', 'lat' => '27.09918000', 'lon' => '84.09003000', 'sc' => 'BR'),
         // array('nm' => 'Bahadurganj', 'lat' => '26.26172000', 'lon' => '87.82443000', 'sc' => 'BR'),
@@ -51,7 +51,7 @@ $cities = array(
         //         array('nm' => 'Dumraon','lat' => '25.55265000','lon' => '84.15149000','sc' => 'BR'),
         // array('nm' => 'Fatwa', 'lat' => '25.50958000', 'lon' => '85.30504000', 'sc' => 'BR'),
         // array('nm' => 'Forbesganj', 'lat' => '26.30253000', 'lon' => '87.26556000', 'sc' => 'BR'),
-        array('nm' => 'Gaya', 'lat' => '24.79686000', 'lon' => '85.00385000', 'sc' => 'BR'),
+        // array('nm' => 'Gaya', 'lat' => '24.79686000', 'lon' => '85.00385000', 'sc' => 'BR'),
         // array('nm' => 'Ghoga', 'lat' => '25.21738000', 'lon' => '87.15710000', 'sc' => 'BR'),
         // array('nm' => 'Gopalganj', 'lat' => '26.50000000', 'lon' => '84.33333000', 'sc' => 'BR'),
         // array('nm' => 'Hilsa', 'lat' => '25.31642000', 'lon' => '85.28234000', 'sc' => 'BR'),

@@ -42,10 +42,9 @@ $sewikaLocalHosts = array('localhost', '127.0.0.1', '::1', 'sewika.test', 'sewik
 
 // An explicit environment variable wins over hostname detection. This is what
 // makes CLI work usable: a command line has no HTTP_HOST, so it would otherwise
-// fall through to "live" and try to reach the production database. Regenerate
-// the sitemap on this machine with:
+// fall through to "live" and try to reach the production database. For example:
 //
-//     SEWIKA_ENV=local php index.php template/sitemap/write_file
+//     SEWIKA_ENV=local php index.php template/sitemap
 //
 $sewikaForced = getenv('SEWIKA_ENV');
 
@@ -150,15 +149,3 @@ define('SEWIKA_SMTP_PORT', 587);
 define('SEWIKA_SMTP_USER', 'info@' . SEWIKA_DOMAIN);
 define('SEWIKA_SMTP_PASS', 'CHANGE_ME_mailbox_password');
 
-/* ---------------------------------------------------------------------------
- | 6. Sitemap regeneration token
- |
- | /generate-sitemap writes sitemap.xml to disk. Left open, any visitor could
- | trigger that write repeatedly. The route now requires this token:
- |
- |     https://sewikapackers.com/generate-sitemap?key=YOUR_TOKEN
- |
- | Running it from the command line needs no token.
- * ------------------------------------------------------------------------ */
-// Generate your own:  php -r "echo bin2hex(random_bytes(12));"
-define('SEWIKA_SITEMAP_TOKEN', 'CHANGE_ME_generate_a_random_token');

@@ -29,6 +29,6 @@ desktop.ini
 #   cp deploy-config.example.php deploy-config.php
 deploy-config.php
 
-# Generated at deploy time by /generate-sitemap — 400 KB that changes on every
-# run and would otherwise churn the diff.
+# /sitemap.xml is served live by template/sitemap. A file at this path would be
+# served by Apache instead and go stale, so never commit or upload one.
 /sitemap.xml
