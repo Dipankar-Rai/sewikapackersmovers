@@ -90,6 +90,26 @@ class Packers_movers extends MX_Controller
                 "title" => "Packers and Movers in Asarganj | Best & Trusted Shifting in Munger",
                 "desc" => "Best Packers and Movers in Asarganj, Munger: house shifting, office relocation and vehicle transport to Sultanganj, Bhagalpur, Munger and across India. Call $phone."
             ),
+            "Aurangabad" => array(
+                "title" => "Packers and Movers in Aurangabad, Bihar | Best & Trusted Shifting",
+                "desc" => "Best Packers and Movers in Aurangabad, Bihar: house shifting, office relocation and vehicle transport on NH-19 to Gaya, Patna, Varanasi and all India. Call $phone."
+            ),
+            "Bagaha" => array(
+                "title" => "Packers and Movers in Bagaha | Best & Trusted Shifting in West Champaran",
+                "desc" => "Trusted Packers and Movers in Bagaha for house shifting, office relocation and car or bike transport to Bettiah, Gorakhpur, Patna and across India. Call $phone."
+            ),
+            "Bahadurganj" => array(
+                "title" => "Packers and Movers in Bahadurganj | Best & Trusted Shifting in Kishanganj",
+                "desc" => "Best Packers and Movers in Bahadurganj, Kishanganj: house shifting, office relocation and vehicle transport to Siliguri, Purnia, Kolkata and beyond. Call $phone."
+            ),
+            "Bairagnia" => array(
+                "title" => "Packers and Movers in Bairagnia | Best & Trusted Shifting in Sitamarhi",
+                "desc" => "Trusted Packers and Movers in Bairagnia (Bairgania), Sitamarhi: house shifting, office relocation and vehicle transport to Muzaffarpur, Patna and India. Call $phone."
+            ),
+            "Baisi" => array(
+                "title" => "Packers and Movers in Baisi | Best & Trusted Shifting in Purnia",
+                "desc" => "Best Packers and Movers in Baisi, Purnia: house shifting, office relocation and vehicle transport to Purnia, Dalkola, Siliguri, Kolkata and all India. Call $phone."
+            ),
         );
         foreach ($seo as $k => $s) {
             if ($k == $city) {
